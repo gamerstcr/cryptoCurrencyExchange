@@ -1,0 +1,2186 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>{{ title }}</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, minimum-scale=1, user-scalable=no">
+    <meta name="keywords" content="" />
+    <meta name="description" content="" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="format-detection" content="telephone=no" />
+    <meta name="format-detection" content="address=no" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-touch-fullscreen" content="yes" />
+   
+    <link rel="apple-touch-icon" sizes="57x57" href="/images/favicons/apple-icon-57x57.png">
+    <link rel="apple-touch-icon" sizes="60x60" href="/images/favicons/apple-icon-60x60.png">
+    <link rel="apple-touch-icon" sizes="72x72" href="/images/favicons/apple-icon-72x72.png">
+    <link rel="apple-touch-icon" sizes="76x76" href="/images/favicons/apple-icon-76x76.png">
+    <link rel="apple-touch-icon" sizes="114x114" href="/images/favicons/apple-icon-114x114.png">
+    <link rel="apple-touch-icon" sizes="120x120" href="/images/favicons/apple-icon-120x120.png">
+    <link rel="apple-touch-icon" sizes="144x144" href="/images/favicons/apple-icon-144x144.png">
+    <link rel="apple-touch-icon" sizes="152x152" href="/images/favicons/apple-icon-152x152.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/images/favicons/apple-icon-180x180.png">
+    <link rel="icon" type="image/png" sizes="192x192"  href="/images/favicons/android-icon-192x192.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/images/favicons/images/favicons-32x32.png">
+    <link rel="icon" type="image/png" sizes="96x96" href="/images/favicons/images/favicons-96x96.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/images/favicons/images/favicons-16x16.png">
+    <link rel="manifest" href="/images/favicons/manifest.json">
+    <meta name="msapplication-TileColor" content="#ffffff">
+    <meta name="msapplication-TileImage" content="/images/favicons/ms-icon-144x144.png">
+    <meta name="theme-color" content="#ffffff">
+
+    <link rel="stylesheet" href="/css/base.css?321">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
+
+    <style>
+      .qr-adress{
+        text-align: center;
+      }
+
+      .qure-img{
+        border-radius: 12px !important;
+        padding: 12px;
+        background: white;
+      }
+
+      .qure-img img {
+        vertical-align: bottom;
+        max-width: 188px;
+        height: 188px;
+      }
+
+      .text-danger{
+        color: rgb(246, 70, 93);
+      }
+
+      .text-center{
+        text-align: center;
+      }
+
+      .qr-memo{
+        max-width: 280px;
+      }
+
+      .qr-memo em {
+        color: #F4F4F6;
+      }
+
+      .secondary-txt-color{
+        color: #969faf40;
+      }
+    </style>
+
+    {% include '/auth/translatorHeader.html.twig' %}
+  </head>
+  <body class="full__size">
+    {% if user.id %}
+      {% include '/headers/authorized.html.twig' %}
+    {% else %}
+      {% include '/headers/default.html.twig' %}
+    {% endif %}
+    <div class="portfolio-section">
+      <div class="portfolio-cover">
+        <div class="portfolio-sidebar" style="display: none;">
+          <div class="ps-body">
+            <div class="ps-header">
+              <h2>Accounts <i>2</i>
+              </h2>
+              <span class="arrow"></span>
+            </div>
+            <ul class="ps-list">
+              <li class="select">
+                <button class="ps-button">
+                  <div class="ps-info">
+                    <div class="psi-name">m</div>
+                    <div class="psi-short">
+                      <span class="psi-n">Main</span>
+                      <span class="psi-balance make-hide">{% if userSettings.mask_balance %}********{% else %}$0.00{% endif %}</span>
+                    </div>
+                  </div>
+                  <div class="ps-action"></div>
+                </button>
+              </li>
+              <li>
+                <button class="ps-button">
+                  <div class="ps-info">
+                    <div class="psi-name">d</div>
+                    <div class="psi-short">
+                      <span class="psi-n">Demo</span>
+                      <span class="psi-balance make-hide">{% if userSettings.mask_balance %}********{% else %}$0.00{% endif %}</span>
+                    </div>
+                  </div>
+                  <div class="ps-action"></div>
+                </button>
+              </li>
+              <li>
+                <button class="ps-button add">
+                  <div class="ps-add">
+                    <div class="ps-plus"></div> Add Subaccount
+                  </div>
+                </button>
+              </li>
+            </ul>
+          </div>
+        </div>
+        <div class="portfolio-main">
+          <div class="pm-table">
+            <div class="pm-screen">
+              <div class="pms-header">
+                <div class="ps-info">
+                  <div class="psi-name">M</div>
+                  <div class="psi-short">
+                    <span class="psi-n">Main</span>
+                  </div>
+                </div>
+                <div class="pms-nav">
+                  <button class="stats-resize"></button>
+                  <div class="pm-selected">
+                    <button class="a-overview checked">Account overview</button>
+                    <button class="performance">Performance</button>
+                  </div>
+                </div>
+              </div>
+              <div class="account-info">
+                <div class="account-top">
+                  <div class="account-balance">
+                    <div class="a-label">Account balance</div>
+                    <div class="a-balance">
+                      <div class="balance-data make-hide">
+                        {% if userSettings.mask_balance %}
+                          **********
+                        {% else %}
+                          ${% if balances_data.total_balance > 0 %}
+                            {{ balances_data.total_balance|number_format(2, ',', '') }}
+                          {% else %}
+                            0,00
+                          {% endif %}
+                        {% endif %}
+                      </div>
+                      <div class="balance-profit">
+                        <span>0,00 $</span>
+                        <span>0.00%</span>
+                      </div>
+                      {% if not userSettings.mask_balance %}
+                        <button id="action-hide"></button>
+                      {% endif %}
+                    </div>
+                  </div>
+                </div>
+                <div class="account-body visible">
+                  <div class="account-tablo">
+                    <ul class="at-list">
+                      <li>
+                        <div class="atl-cell">
+                          <div class="a-label">Net Equity</div>
+                          <div class="a-data">
+                            <div class="profit-cell make-hide">
+                              {% if userSettings.mask_balance %}
+                                **********
+                              {% else %}
+                                $0.00
+                              {% endif %}
+                            </div>
+                          </div>
+                        </div>
+                      </li>
+                      <li>
+                        <div class="atl-cell">
+                          <div class="a-label">Available Equity</div>
+                          <div class="a-data">
+                            <div class="profit-cell make-hide">
+                              {% if userSettings.mask_balance %}
+                                **********
+                              {% else %}
+                                $0.00
+                              {% endif %}
+                            </div>
+                          </div>
+                        </div>
+                      </li>
+                      <li>
+                        <div class="atl-cell">
+                          <div class="a-label">Open PnL</div>
+                          <div class="a-data">
+                            <div class="profit-cell make-hide">
+                              {% if userSettings.mask_balance %}
+                                **********
+                              {% else %}
+                                $0.00
+                              {% endif %}
+                            </div>
+                          </div>
+                        </div>
+                      </li>
+                      <li>
+                        <div class="atl-cell">
+                          <div class="a-label">Initial Margin</div>
+                          <div class="a-data">
+                            <div class="profit-cell">0%</div>
+                            <div class="profit-progress">
+                              <span></span>
+                            </div>
+                          </div>
+                        </div>
+                      </li>
+                      <li>
+                        <div class="atl-cell">
+                          <div class="a-label">Maintenance Margin</div>
+                          <div class="a-data">
+                            <div class="profit-cell">0%</div>
+                            <div class="profit-progress">
+                              <span style="width:0%"></span>
+                            </div>
+                          </div>
+                        </div>
+                      </li>
+                    </ul>
+                  </div>
+                  <div class="account-shedule">
+                    <svg class="recharts-surface" width="384" height="70" viewBox="0 0 384 70" style="width: 100%; height: 100%;">
+                      <title></title>
+                      <desc></desc>
+                      <defs>
+                        <clipPath id="recharts1556-clip">
+                          <rect x="5" y="5" height="60" width="374"></rect>
+                        </clipPath>
+                      </defs>
+                      <defs>
+                        <linearGradient id="colorBalances" x1="0" y1="0" x2="0" y2="1">
+                          <stop offset="0%" stop-color="#4c94ff" stop-opacity="0.3"></stop>
+                          <stop offset="100%" stop-color="#4c94ff" stop-opacity="0"></stop>
+                        </linearGradient>
+                      </defs>
+                      <g class="recharts-layer recharts-area">
+                        <g class="recharts-layer">
+                          <path fill="url(#colorBalances)" width="374" height="60" fill-opacity="0.6" stroke="none" class="recharts-curve recharts-area-area" d="M5,35L379,35"></path>
+                          <path stroke="#4c94ff" fill="none" width="374" height="60" fill-opacity="0.6" class="recharts-curve recharts-area-curve" d="M5,35L379,35"></path>
+                        </g>
+                      </g>
+                    </svg>
+                  </div>
+                </div>
+                <div class="performance-body">
+                  <div class="account-tablo">
+                    <ul class="at-list">
+                      {# <li>
+                        <div class="atl-cell">
+                          <div class="a-label">Futures PnL</div>
+                          <div class="a-data">
+                            <div class="profit-cell make-hide">$0.00</div>
+                          </div>
+                        </div>
+                      </li> #}
+                      <li>
+                        <div class="atl-cell">
+                          <div class="a-label">Volume</div>
+                          <div class="a-data">
+                            <div class="profit-cell make-hide">
+                              {% if userSettings.mask_balance %}
+                                **********
+                              {% else %}
+                                $0.00
+                              {% endif %}
+                            </div>
+                          </div>
+                        </div>
+                      </li>
+                      <li>
+                        <div class="atl-cell">
+                          <div class="a-label">Lending Yield</div>
+                          <div class="a-data">
+                            <div class="profit-cell make-hide active">
+                              {% if userSettings.mask_balance %}
+                                **********
+                              {% else %}
+                                $0.00
+                              {% endif %}
+                            </div>
+                          </div>
+                        </div>
+                      </li>
+                    </ul>
+                  </div>
+                  <div class="perfomance-nav">
+                    <div class="pn-list">
+                      <span class="pnl-selected">Pnl</span>
+                      <ul class="pnl-drop">
+                        <li>Pnl</li>
+                        <li>Volume</li>
+                        <li>Lending</li>
+                      </ul>
+                    </div>
+                    <div class="pn-checker">
+                      <input type="checkbox" class="check-cell" id="cmtv" />
+                      <label for="cmtv">Cumulative</label>
+                    </div>
+                    <div class="nav__time">
+                      <button class="nt-btn">1d</button>
+                      <button class="nt-btn">1w</button>
+                      <button class="nt-btn">1m</button>
+                      <button class="nt-btn check">All</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="main-pf">
+              <div class="clue-cell">
+                <i class="slash"></i>
+                <p>Earn yield on your idle assets collateral, and trading profits with Auto lend. <a href="#">Enable now</a>
+                </p>
+                <i class="close-clue"></i>
+              </div>
+              <div class="portfolio-tabs">
+                <button class="check" data-type="balance-tab">Balances</button>
+                <button data-type="transfers-tab">Transfers</button>
+                <!--<button data-type="tades-tab">Trades</button>-->
+              </div>
+              <div class="portfolio-tab-group">
+                <div class="ptg-tab-item visible" data-type="balance-tab">
+                  <div class="ptg-tab__header">
+                    <h2>Balances</h2>
+                    <div class="ptg-header-row">
+                      <div class="balances-tabs">
+                        <button data-type="assets-tab" class="check">Assets</button>
+                        <button data-type="statements-tab">Statements</button>
+                      </div>
+                      <button class="cash-deposit-btn">Cash Deposit</button>
+                    </div>
+                  </div>
+                  <div class="balance-tab-body">
+                    <div class="btb-item visible" data-type="assets-tab">
+                      <div class="portfolio-table-body">
+                        <div class="view-area">
+                          <table>
+                            <thead>
+                              <tr>
+                                <th class="wd220p">
+                                  <div class="table-head-cell">Asset</div>
+                                </th>
+                                <th class="wd20p">
+                                  <div class="table-head-cell right">Total Balance</div>
+                                </th>
+                                <th class="wd35p">
+                                  <div class="table-head-cell"></div>
+                                </th>
+                              </tr>
+                            </thead>
+                            <tbody>
+                              {% for currency in currencies %}
+                                <tr>
+                                  <th class="wd220p">
+                                    <div class="mt__cell">
+                                      <div class="mt__crypto">
+                                        <img src="/images/cryptocoins/{{ currency.code }}.svg" alt="{{ currency.code }}">
+                                        <div class="crypto-info">{{ currency.name }} <small>{{ currency.code }}</small>
+                                        </div>
+                                      </div>
+                                    </div>
+                                  </th>
+                                  <th class="wd20p">
+                                    <div class="mt__cell align-right balance">
+                                      {% if userSettings.mask_balance %}
+                                        **********
+                                      {% else %}
+                                        {{ balances_data.balances[currency.code] }} <small>${% if balances_data.balances_eq_usdt[currency.code] > 0 %}{{ balances_data.balances_eq_usdt[currency.code]|number_format(2, ',', '') }}{% else %}0,00{% endif %}</small>
+                                      {% endif %}
+                                    </div>
+                                  </th>
+                                  <th class="wd35p">
+                                    <div class="ptable-nav">
+                                      <div class="ptable-nav-btn">
+                                        <button class="ptable-deposit" onclick='openDepositModal("{{ currency.code }}", {{ currency.networks|json_encode|raw }})'>Deposit</button>
+                                        <button class="ptable-withdraw" onclick='openWithdrawModal("{{ currency.code }}", {{ currency.networks|json_encode|raw }})'>Withdraw</button>
+                                      </div>
+                                      <button class="ptable-more"></button>
+                                    </div>
+                                  </th>
+                                </tr>
+                              {% endfor %}
+                            </tbody>
+                          </table>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="btb-item" data-type="statements-tab">
+                      <div class="statemets-grid">
+                        <div class="sg-item">
+                          <h3>Account Notional Summary</h3>
+                          <ul class="sgi-list">
+                            <li>
+                              <span>Assets</span>
+                              <strong>{% if userSettings.mask_balance %}********{% else %}$8.55{% endif %}</strong>
+                            </li>
+                            <li>
+                              <span>Liabilities</span>
+                              <strong>{% if userSettings.mask_balance %}********{% else %}$0.00{% endif %}</strong>
+                            </li>
+                            <li>
+                              <span>Equity</span>
+                              <strong>{% if userSettings.mask_balance %}********{% else %}$8.55{% endif %}</strong>
+                            </li>
+                          </ul>
+                        </div>
+                        <div class="sg-item">
+                          <h3>Unsettled Assets Summary</h3>
+                          <ul class="sgi-list">
+                            <li>
+                              <span>USDC Reconciliation</span>
+                              <strong>{% if userSettings.mask_balance %}********{% else %}$0.00{% endif %}</strong>
+                            </li>
+                            <li>
+                              <span>Unrealized Profit and Loss</span>
+                              <strong>{% if userSettings.mask_balance %}********{% else %}$0.00{% endif %}</strong>
+                            </li>
+                            <li>
+                              <span>Total Unsettled Equity</span>
+                              <strong>{% if userSettings.mask_balance %}********{% else %}$0.00{% endif %}</strong>
+                            </li>
+                          </ul>
+                        </div>
+                        <div class="sg-item">
+                          <h3>Margin Fraction Summary</h3>
+                          <ul class="sgi-list">
+                            <li>
+                              <span>Current Margin Fraction</span>
+                              <strong>-</strong>
+                            </li>
+                            <li>
+                              <span>Initial Margin Requirement</span>
+                              <strong>{% if userSettings.mask_balance %}********{% else %}0.00{% endif %}</strong>
+                            </li>
+                            <li>
+                              <span>Maintenance Margin Requirement</span>
+                              <strong>{% if userSettings.mask_balance %}********{% else %}0.00{% endif %}</strong>
+                            </li>
+                          </ul>
+                        </div>
+                        <div class="sg-item">
+                          <h3>Net Equity Summary</h3>
+                          <ul class="sgi-list">
+                            <li>
+                              <span>Net Equity Locked</span>
+                              <strong>{% if userSettings.mask_balance %}********{% else %}$0.00{% endif %}</strong>
+                            </li>
+                            <li>
+                              <span>Net Equity Available</span>
+                              <strong>{% if userSettings.mask_balance %}********{% else %}$0.00{% endif %}</strong>
+                            </li>
+                            <li>
+                              <span>Net Equity</span>
+                              <strong>{% if userSettings.mask_balance %}********{% else %}$0.00{% endif %}</strong>
+                            </li>
+                          </ul>
+                        </div>
+                      </div>
+                      <div class="sg-item">
+                        <h3>Balance Sheet Summary</h3>
+                        <div class="sg__sub">
+                          <h4>Assets</h4>
+                          <div class="sub-view assets">
+                            <table class="assets-table">
+                              <thead>
+                                <tr>
+                                  <th class="wd10p">Spot</th>
+                                  <th class="wd13p">
+                                    <div class="asets-t-cell right">Available</div>
+                                  </th>
+                                  <th class="wd13p">
+                                    <div class="asets-t-cell right">Open Exposure</div>
+                                  </th>
+                                  <th class="wd13p">
+                                    <div class="asets-t-cell right">Lent</div>
+                                  </th>
+                                  <th class="wd13p">
+                                    <div class="asets-t-cell right">Haircut</div>
+                                  </th>
+                                  <th class="wd13p">
+                                    <div class="asets-t-cell right">Price</div>
+                                  </th>
+                                  <th class="wd13p">
+                                    <div class="asets-t-cell right">Notional</div>
+                                  </th>
+                                </tr>
+                              </thead>
+                              <tbody>
+                                <tr>
+                                  <th class="wd10p">USDT</th>
+                                  <th class="wd13p">
+                                    <div class="asets-t-cell right">{% if userSettings.mask_balance %}********{% else %}0.0{% endif %}</div>
+                                  </th>
+                                  <th class="wd13p">
+                                    <div class="asets-t-cell right">{% if userSettings.mask_balance %}********{% else %}0{% endif %}</div>
+                                  </th>
+                                  <th class="wd13p">
+                                    <div class="asets-t-cell right">{% if userSettings.mask_balance %}********{% else %}0{% endif %}</div>
+                                  </th>
+                                  <th class="wd13p">
+                                    <div class="asets-t-cell right active">{% if userSettings.mask_balance %}********{% else %}0.0{% endif %}</div>
+                                  </th>
+                                  <th class="wd13p">
+                                    <div class="asets-t-cell right">{% if userSettings.mask_balance %}********{% else %}0.0{% endif %}</div>
+                                  </th>
+                                  <th class="wd13p">
+                                    <div class="asets-t-cell right">{% if userSettings.mask_balance %}********{% else %}$0.00{% endif %}</div>
+                                  </th>
+                                </tr>
+                              </tbody>
+                            </table>
+                            <div class="unsettled-table">
+                              <h5>Unsettled</h5>
+                              <ul class="unsettled-list">
+                                <li>
+                                  <span>USDC Reconciliation</span>
+                                  <strong>{% if userSettings.mask_balance %}********{% else %}$0.00{% endif %}</strong>
+                                </li>
+                                <li class="total">
+                                  <span>Total Assets</span>
+                                  <strong>{% if userSettings.mask_balance %}********{% else %}$0.0{% endif %}</strong>
+                                </li>
+                              </ul>
+                            </div>
+                          </div>
+                        </div>
+                        <div class="sg__sub">
+                          <h4>Liabilities</h4>
+                          <div class="sub-view">
+                            <table class="liabilities-table">
+                              <thead>
+                                <tr>
+                                  <th class="wd25p">Borrows</th>
+                                  <th class="wd25p">
+                                    <div class="asets-t-cell right">Borrow Quantity</div>
+                                  </th>
+                                  <th class="wd25p">
+                                    <div class="asets-t-cell right">Price</div>
+                                  </th>
+                                  <th class="wd25p">
+                                    <div class="asets-t-cell right">Notional</div>
+                                  </th>
+                                </tr>
+                              </thead>
+                              <tbody>
+                                <tr>
+                                <tr>
+                                  <th class="wd25p">-</th>
+                                  <th class="wd25p">
+                                    <div class="asets-t-cell right">-</div>
+                                  </th>
+                                  <th class="wd25p">
+                                    <div class="asets-t-cell right">-</div>
+                                  </th>
+                                  <th class="wd25p">
+                                    <div class="asets-t-cell right">-</div>
+                                  </th>
+                                </tr>
+                                </tr>
+                              </tbody>
+                            </table>
+                            <ul class="unsettled-list">
+                              <li class="total">
+                                <span>Total Liabilities</span>
+                                <strong>{% if userSettings.mask_balance %}********{% else %}$0.00{% endif %}</strong>
+                              </li>
+                            </ul>
+                          </div>
+                        </div>
+                        <div class="sg__sub">
+                          <h4>Equity</h4>
+                          <div class="sub-view">
+                            <ul class="unsettled-list">
+                              <li class="total">
+                                <span>Net Equity <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-check h-[20px]">
+                                    <path d="M20 6 9 17l-5-5"></path>
+                                  </svg>
+                                </span>
+                                <strong>{% if userSettings.mask_balance %}********{% else %}$0.0{% endif %}</strong>
+                              </li>
+                            </ul>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="sg-item">
+                        <h3>Margin Requirement Summary</h3>
+                        <div class="sg__sub">
+                          <h4>Positions</h4>
+                          <div class="sub-view positions">
+                            <table class="positions-table">
+                              <thead>
+                                <tr>
+                                  <th class="wd170p">Borrows</th>
+                                  <th class="wd14p">
+                                    <div class="asets-t-cell right">IMF Base</div>
+                                  </th>
+                                  <th class="wd14p">
+                                    <div class="asets-t-cell right">IMF Factor</div>
+                                  </th>
+                                  <th class="wd14p">
+                                    <div class="asets-t-cell right">IMF Requirement</div>
+                                  </th>
+                                  <th class="wd14p">
+                                    <div class="asets-t-cell right">MMF Base</div>
+                                  </th>
+                                  <th class="wd14p">
+                                    <div class="asets-t-cell right">MMF Factor</div>
+                                  </th>
+                                  <th class="wd14p">
+                                    <div class="asets-t-cell right">MMF Requirementr</div>
+                                  </th>
+                                </tr>
+                              </thead>
+                              <tbody>
+                                <tr>
+                                <tr>
+                                  <th class="wd170p">-</th>
+                                  <th class="wd14p">
+                                    <div class="asets-t-cell right">-</div>
+                                  </th>
+                                  <th class="wd14p">
+                                    <div class="asets-t-cell right">-</div>
+                                  </th>
+                                  <th class="wd14p">
+                                    <div class="asets-t-cell right">-</div>
+                                  </th>
+                                  <th class="wd14p">
+                                    <div class="asets-t-cell right">-</div>
+                                  </th>
+                                  <th class="wd14p">
+                                    <div class="asets-t-cell right">-</div>
+                                  </th>
+                                  <th class="wd14p">
+                                    <div class="asets-t-cell right">-</div>
+                                  </th>
+                                </tr>
+                                </tr>
+                              </tbody>
+                            </table>
+                          </div>
+                        </div>
+                        <div class="sg__sub">
+                          <h4>Requirements</h4>
+                          <ul class="requirements-list">
+                            <li>
+                              <span>Initial Margin Requirement</span>
+                              <strong>-</strong>
+                            </li>
+                            <li>
+                              <span>Maintenance Margin Requirement</span>
+                              <strong>-</strong>
+                            </li>
+                          </ul>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="ptg-tab-item" data-type="transfers-tab">
+                  <div class="ptg-tab__header">
+                    <h2>Transfers</h2>
+                    <div class="ptg-header-row">
+                      <div class="transfers-tabs">
+                        <button data-type="deposits-tab" class="check">Deposits</button>
+                        <button data-type="withdraw-tab">Withdraw</button>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="transfers-boy-tabs">
+                    <div class="ttb-item visible" data-type="deposits-tab">
+                      <div class="transfers-view">
+                        <table>
+                          <thead>
+                            <tr>
+                              <th>
+                                <div class="table-head-cell">Assets</div>
+                              </th>
+                              <th>
+                                <div class="table-head-cell align-right">Quantity</div>
+                              </th>
+                              <th>
+                                <div class="table-head-cell align-right">Source</div>
+                              </th>
+                              {# <th>
+                                <div class="table-head-cell align-right">Source Address</div>
+                              </th> #}
+                              <th>
+                                <div class="table-head-cell align-right">Initiated</div>
+                              </th>
+                              <th>
+                                <div class="table-head-cell align-right">Transaction</div>
+                              </th>
+                              <th>
+                                <div class="table-head-cell align-right">Status</div>
+                              </th>
+                            </tr>
+                          </thead>
+                          <tbody>
+                            <!-- Депозиты -->
+                            {% for deposit in deposits %}
+                              <tr>
+                                <th>
+                                  <div class="mt__cell">
+                                    <div class="mt__crypto">
+                                      <img src="/images/cryptocoins/{{ deposit.currency }}.svg" alt="">
+                                      <div class="crypto-info">
+                                        {{ deposit.currency }} 
+                                        <small>{{  currencies_list[deposit.currency][deposit.currency_code] }}</small>
+                                      </div>
+                                    </div>
+                                  </div>
+                                </th>
+                                <th>
+                                  <div class="table-head-cell align-right">{{ deposit.amount }}</div>
+                                </th>
+                                <th>
+                                  <div class="table-head-cell align-right">{{ deposit.currency }}</div>
+                                </th>
+                                {# <th>
+                                  <div class="table-head-cell align-right">
+                                    <a href="#" target="_blank" class="transfer">{{ deposit.blockchain_hash|slice(0, 4) ~ '...' ~ deposit.blockchain_hash|slice(-4) }}</a>
+                                  </div>
+                                </th> #}
+                                <th>
+                                  <div class="table-head-cell align-right">
+                                    {% set now = "now"|date("U") %}
+                                    {% set created = deposit.created_at|date("U") %}
+                                    {% set diff = now - created %}
+
+                                    {% if diff < 60 %}
+                                        {{ diff }} sec. ago
+                                    {% elseif diff < 3600 %}
+                                        {{ (diff / 60) | round(0, 'floor') }} min. ago
+                                    {% elseif diff < 86400 %}
+                                        {{ (diff / 3600) | round(0, 'floor') }} hr. ago
+                                    {% else %}
+                                        {{ (diff / 86400) | round(0, 'floor') }} day{{ (diff / 86400) | round(0, 'floor') > 1 ? 's' : '' }} ago
+                                    {% endif %}
+                                  </div>
+                                </th>
+                                <th>
+                                  <div class="table-head-cell align-right">
+                                    {% set explorerUrl = explorerLinks[deposit.currency_code] ?? null %}
+
+                                    {% if explorerUrl %}
+                                        <a href="{{ explorerUrl }}/{{ deposit.blockchain_hash }}" target="_blank" class="transfer">{{ deposit.blockchain_hash|slice(0, 4) ~ '...' ~ deposit.blockchain_hash|slice(-4) }}</a>
+                                    {% else %}
+                                        <p class="transfer">{{ deposit.blockchain_hash|slice(0, 4) ~ '...' ~ deposit.blockchain_hash|slice(-4) }}</p>
+                                    {% endif %}
+                                  </div>
+                                </th>
+                                <th>
+                                  <div class="table-head-cell align-right">
+                                    {% if deposit.status == "pending" %}
+                                      <span class="transfer-status pending">Pending</span>
+                                    {% elseif deposit.status == "completed" %}
+                                      <span class="transfer-status success">Success</span>
+                                    {% endif %}
+                                  </div>
+                                </th>
+                              </tr>
+                            {% endfor %}
+                          </tbody>
+                        </table>
+                      </div>
+                    </div>
+                    <div class="ttb-item " data-type="withdraw-tab">
+                      <div class="transfers-view">
+                        <table>
+                          <thead>
+                            <tr>
+                              <th>
+                                <div class="table-head-cell">Assets</div>
+                              </th>
+                              <th>
+                                <div class="table-head-cell align-right">Quantity</div>
+                              </th>
+                              <th>
+                                <div class="table-head-cell align-right">Destination</div>
+                              </th>
+                              <th>
+                                <div class="table-head-cell align-right">Destination Address</div>
+                              </th>
+                              <th>
+                                <div class="table-head-cell align-right">Initiated</div>
+                              </th>
+                              <th>
+                                <div class="table-head-cell align-right">Transaction</div>
+                              </th>
+                              <th>
+                                <div class="table-head-cell align-right">Status</div>
+                              </th>
+                            </tr>
+                          </thead>
+                          <tbody>
+                            <!-- Выводы -->
+                            {% for withdrawal in withdrawals %}
+                              <tr>
+                                <th>
+                                  <div class="mt__cell">
+                                    <div class="mt__crypto">
+                                      <img src="/images/cryptocoins/{{ withdrawal.currency }}.svg" alt="">
+                                      <div class="crypto-info">
+                                        {{ withdrawal.currency }} 
+                                        <small>{{  currencies_list[withdrawal.currency][withdrawal.currency_code] }}</small>
+                                      </div>
+                                    </div>
+                                  </div>
+                                </th>
+                                <th>
+                                  <div class="table-head-cell align-right">{{ withdrawal.amount }}</div>
+                                </th>
+                                <th>
+                                  <div class="table-head-cell align-right">{{ withdrawal.currency }}</div>
+                                </th>
+                                <th>
+                                  <div class="table-head-cell align-right">
+                                    <span class="transfer">{{ withdrawal.address|slice(0, 8) ~ '...' ~ withdrawal.address|slice(-8) }}</span>
+                                  </div>
+                                </th>
+                                <th>
+                                  <div class="table-head-cell align-right">
+                                    {% set now = "now"|date("U") %}
+                                    {% set created = withdrawal.created_at|date("U") %}
+                                    {% set diff = now - created %}
+
+                                    {% if diff < 60 %}
+                                        {{ diff }} sec. ago
+                                    {% elseif diff < 3600 %}
+                                        {{ (diff / 60) | round(0, 'floor') }} min. ago
+                                    {% elseif diff < 86400 %}
+                                        {{ (diff / 3600) | round(0, 'floor') }} hr. ago
+                                    {% else %}
+                                        {{ (diff / 86400) | round(0, 'floor') }} day{{ (diff / 86400) | round(0, 'floor') > 1 ? 's' : '' }} ago
+                                    {% endif %}
+                                  </div>
+                                </th>
+                                <th>
+                                  <div class="table-head-cell align-right">
+                                    {% if withdrawal.blockchain_hash %}
+                                      {% set explorerUrl = explorerLinks[withdrawal.currency_code] ?? null %}
+                                      {% if explorerUrl %}
+                                          <a href="{{ explorerUrl }}/{{ withdrawal.blockchain_hash }}" target="_blank" class="transfer">{{ withdrawal.blockchain_hash|slice(0, 4) ~ '...' ~ withdrawal.blockchain_hash|slice(-4) }}</a>
+                                      {% else %}
+                                          <p class="transfer">{{ withdrawal.blockchain_hash|slice(0, 4) ~ '...' ~ withdrawal.blockchain_hash|slice(-4) }}</p>
+                                      {% endif %}
+                                    {% else %}
+                                      <span class="transfer">-</span>
+                                    {% endif %}
+                                  </div>
+                                </th>
+                                <th>
+                                  <div class="table-head-cell align-right">
+                                    {% set status = withdrawal.status|lower %}
+                                    {% if status == "pending" %}
+                                      <span class="transfer-status pending">Pending</span>
+                                    {% elseif status == "completed" or status == "success" %}
+                                      <span class="transfer-status success">Success</span>
+                                    {% elseif status == "failed" %}
+                                      <span class="transfer-status failed">Failed</span>
+                                    {% elseif status == "cancelled" or status == "canceled" %}
+                                      <span class="transfer-status cancelled">Cancelled</span>
+                                    {% else %}
+                                      <span class="transfer-status pending">{{ withdrawal.status|title }}</span>
+                                    {% endif %}
+                                  </div>
+                                </th>
+                              </tr>
+                            {% else %}
+                              <tr>
+                                <td colspan="7">
+                                  <div class="text-center" style="padding: 40px 0; color: #969faf;">
+                                    <p>No withdrawals found</p>
+                                  </div>
+                                </td>
+                              </tr>
+                            {% endfor %}
+                          </tbody>
+                        </table>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="ptg-tab-item" data-type="tades-tab">
+                  <div class="ptg-tab__header">
+                    <h2>Traders</h2>
+                    <div class="ptg-header-row">
+                      <div class="traders-tabs">
+                        <button data-type="open-orders-tab" class="check">Open Orders</button>
+                        <button data-type="conditional-tab">Conditional Orders</button>
+                        <button data-type="fils-tab">Fills</button>
+                        <button data-type="order-history-tab">Order History</button>
+                      </div>
+                      <div class="treds-sort-list">
+                        <div class="treds-sort-select">
+                          <span>All</span>
+                        </div>
+                        <ul class="treds-drop-list">
+                          <li>
+                            <span>All</span>
+                          </li>
+                          <li>
+                            <span>Perps Only</span>
+                          </li>
+                          <li>
+                            <span>Spot Only</span>
+                          </li>
+                          <li>
+                            <span>AAVE/USDC</span>
+                          </li>
+                          <li>
+                            <span>AAVE-PERP</span>
+                          </li>
+                          <li>
+                            <span>ACT/USDC</span>
+                          </li>
+                          <li>
+                            <span>ADA-PERP</span>
+                          </li>
+                          <li>
+                            <span>ANIME/USDC</span>
+                          </li>
+                          <li>
+                            <span>APE/USDC</span>
+                          </li>
+                          <li>
+                            <span>ARB-PERP</span>
+                          </li>
+                          <li>
+                            <span>AVAX-PERP</span>
+                          </li>
+                          <li>
+                            <span>BERA-PERP</span>
+                          </li>
+                          <li>
+                            <span>BLUR/USDC</span>
+                          </li>
+                          <li>
+                            <span>BNB-PERP</span>
+                          </li>
+                          <li>
+                            <span>BOME/USDC</span>
+                          </li>
+                          <li>
+                            <span>BONK/USDC</span>
+                          </li>
+                          <li>
+                            <span>BTC/USDC</span>
+                          </li>
+                          <li>
+                            <span>BTC-PERP</span>
+                          </li>
+                          <li>
+                            <span>CLOUD/USDC</span>
+                          </li>
+                          <li>
+                            <span>DBR/USDC</span>
+                          </li>
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="transfers-boy-tabs">
+                    <div class="trb-item visible" data-type="open-orders-tab">
+                      <div class="oot-view">
+                        <table>
+                        </table>
+                      </div>
+                    </div>
+                    <div class="trb-item" data-type="conditional-tab">
+                      <div class="treds-empty">
+                        <div class="te-header">
+                          <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-book-open text-base-icon">
+                            <path d="M12 7v14"></path>
+                            <path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"></path>
+                          </svg>
+                          <h2>No conditional orders</h2>
+                          <p>Place conditional orders for them to show up here.</p>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="trb-item" data-type="fils-tab">
+                      <div class="fils-view">
+                        <table>
+                          <thead>
+                            <tr>
+                              <th>
+                                <div class="table-head-cell">Market</div>
+                              </th>
+                              <th>
+                                <div class="table-head-cell align-right">Side</div>
+                              </th>
+                              <th>
+                                <div class="table-head-cell align-right">Marker/Taker</div>
+                              </th>
+                              <th>
+                                <div class="table-head-cell align-right">Quantity</div>
+                              </th>
+                              <th>
+                                <div class="table-head-cell align-right">Price</div>
+                              </th>
+                              <th>
+                                <div class="table-head-cell align-right">Notaonal Value</div>
+                              </th>
+                              <th>
+                                <div class="table-head-cell align-right">Fee</div>
+                              </th>
+                              <th>
+                                <div class="table-head-cell align-right">Created</div>
+                              </th>
+                            </tr>
+                          </thead>
+                          <tbody>
+                          </tbody>
+                        </table>
+                      </div>
+                    </div>
+                    <div class="trb-item" data-type="order-history-tab">
+                      <div class="oh-view">
+                        <table>
+                          <thead>
+                            <tr>
+                              <th>
+                                <div class="table-head-cell">Market</div>
+                              </th>
+                              <th>
+                                <div class="table-head-cell align-right">Type</div>
+                              </th>
+                              <th>
+                                <div class="table-head-cell align-right">Side</div>
+                              </th>
+                              <th>
+                                <div class="table-head-cell align-right">Status</div>
+                              </th>
+                              <th>
+                                <div class="table-head-cell align-right">Tif</div>
+                              </th>
+                              <th>
+                                <div class="table-head-cell align-right">Filled / Total</div>
+                              </th>
+                              <th>
+                                <div class="table-head-cell align-right">Price</div>
+                              </th>
+                              <th>
+                                <div class="table-head-cell align-right">Avg. Fill Price</div>
+                              </th>
+                              <th>
+                                <div class="table-head-cell align-right">Trigger Price</div>
+                              </th>
+                              <th>
+                                <div class="table-head-cell align-right">Trigger By</div>
+                              </th>
+                              <th>
+                                <div class="table-head-cell align-right">Created</div>
+                              </th>
+                            </tr>
+                          </thead>
+                          <tbody>
+                          </tbody>
+                        </table>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <footer>
+        <div class="footer__article">
+          <div class="f-column_left">
+            <div class="logotype">Exchange</div>
+            <div class="f-bottom">
+              <span class="copyright">Backpack Exchange © 2025</span>
+              <div class="f-nav">
+                <a href="#">Legal</a>
+                <a href="#">Privacy</a>
+              </div>
+            </div>
+          </div>
+          <div class="f-column_right">
+            <div class="fcr__nav-col">
+              <div class="frc__nav-title">Company</div>
+              <nav class="frc__nav-list">
+                <a href="#">About</a>
+                <a href="#">Careers</a>
+                <a href="#">Contact</a>
+              </nav>
+            </div>
+            <div class="fcr__nav-col">
+              <div class="frc__nav-title">Help & Support</div>
+              <nav class="frc__nav-list">
+                <a href="#">Learn</a>
+                <a href="#">Guide <a href="#">Support</a>
+                  <a href="#">Documentation</a>
+              </nav>
+            </div>
+            <div class="social-list">
+              <a href="#">
+                <svg>
+                  <use xlink:href="/images/icons.svg#twiter"></use>
+                </svg>
+              </a>
+              <a href="#">
+                <svg>
+                  <use xlink:href="/images/icons.svg#discord"></use>
+                </svg>
+              </a>
+              <a href="#">
+                <svg>
+                  <use xlink:href="/images/icons.svg#in"></use>
+                </svg>
+              </a>
+              <a href="#">
+                <svg>
+                  <use xlink:href="/images/icons.svg#redit"></use>
+                </svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      </footer>
+      <div class="modal">
+        <div class="modal__container modal-subaccount">
+          <div class="modal__body">
+            <div class="modal__inner">
+              <div class="modal__header">
+                <h2>Add Subaccount</h2>
+              </div>
+              <div class="subaccount-table">
+                <p>Use subaccounts to isolate margin and divide your portfolio. Each subaccount has separate wallets and transactions.</p>
+                <div class="modal-item-cell">
+                  <div class="mic__body">
+                    <input type="text" value="" placeholder="Subaccount name">
+                  </div>
+                </div>
+                <div class="subacc-action">
+                  <button class="modal-action cancel">Cancel</button>
+                  <button class="modal-action">Add Subaccount</button>
+                </div>
+              </div>
+            </div>
+          </div>
+      </div>
+        
+      {% include '/modals/deposit.html.twig' %}
+
+        <!-- Withdraw Modal -->
+        <div class="modal__container modal-withdraw">
+          <div class="modal__body">
+            <div class="modal-select-crypto">
+              <div class="msc__body">
+                <div class="mscb-header">
+                  <i class="mscb-back">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-left">
+                      <path d="m12 19-7-7 7-7"></path>
+                      <path d="M19 12H5"></path>
+                    </svg>
+                  </i>
+                  <h2>Select a token</h2>
+                </div>
+                <div class="mscb-search">
+                  <button class="mscb-btn">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-search text-base-icon h-4 w-4">
+                      <circle cx="11" cy="11" r="8"></circle>
+                      <path d="m21 21-4.3-4.3"></path>
+                    </svg>
+                  </button>
+                  <input type="text" value="" placeholder="Search token" />
+                </div>
+                <ul class="msc-search-list">
+                  {% for currency in currencies %}
+                    <li class="open-withdraw"
+                      data-coin="{{ currency.code }}"
+                      data-balance="{{ balances_data.balances[currency.code] }}"
+                      data-networks='{{ currency.networks|json_encode|raw }}'
+                      data-fee='{{ currency.fee }}'>
+
+                      <div class="mscs-crypto">
+                        <img src="/images/cryptocoins/{{ currency.code }}.svg" alt="" />
+                        <div class="mscs-c-name"> {{ currency.name }} <small>{{ currency.code }}</small>
+                        </div>
+                      </div>
+                      <div class="mscs-balance">
+                        {{ balances_data.balances[currency.code] }} 
+                        <small>${% if balances_data.balances_eq_usdt[currency.code] > 0 %}{{ balances_data.balances_eq_usdt[currency.code]|number_format(2, ',', '') }}{% else %}0,00{% endif %} USD</small>
+                      </div>
+                    </li>
+                  {% endfor %}
+                </ul>
+              </div>
+            </div>
+            <div class="modal__inner">
+              <div class="modal__header">
+                <h2>Withdraw</h2>
+                <div class="modal__tabs">
+                  <button class="external select">External</button>
+                  {# <button class="subaccounts">Subaccounts</button> #}
+                </div>
+              </div>
+              <div class="external-tab visible">
+                <div class="modal-item-cell">
+                  <div class="mic__top">
+                    <span class="mic__label">Amount</span>
+                    <span class="mic__right">Transferable: {{ balances_data.balances["USDT"] }} USDT</span>
+                  </div>
+                  <div class="mic__body">
+                    <input type="number" value="" placeholder="{{ balances_data.balances["USDT"] }}" placeholder="" />
+                    <div class="mic-select-crypto">
+                      <img src="/images/cryptocoins/usdt.webp" alt="" /> USDT
+                    </div>
+                  </div>
+                </div>
+                <div class="modal-item-cell">
+                  <div class="mic__top">
+                    <span class="mic__label">Network</span>
+                    <span class="mic__right" style="cursor:pointer;">Add memo</span>
+                  </div>
+                  <div class="mic__body">
+                    <div class="mic__selected">
+                      <span>Solana</span>
+                    </div>
+                    <ul class="mic-drop-list">
+                      <li>Solana</li>
+                      <li>Etherium</li>
+                    </ul>
+                  </div>
+                </div>
+                {# <div class="modal-item-cell">
+                  <div class="mic__top">
+                    <span class="mic__label">From</span>
+                    <span class="mic__right">Add memo</span>
+                  </div>
+                  <div class="mic__body">
+                    <div class="mic__selected">
+                      <span>Main</span>
+                      <span class="mic__amount">9.5 USDT</span>
+                    </div>
+                    <ul class="mic-drop-list">
+                      <li>Main <span class="mic__amount">9.5 USDT</span>
+                      </li>
+                      <li>Test <span class="mic__amount">0 USDT</span>
+                      </li>
+                    </ul>
+                  </div>
+                </div> #}
+                <div class="modal-item-cell">
+                  <div class="mic__top">
+                    <span class="mic__label">To</span>
+                    <span class="mic__right">Address book</span>
+                  </div>
+                  <div class="mic__body">
+                    <textarea class="mic__adress"></textarea>
+                    <button id="past__adress">Paste</button>
+                  </div>
+                </div>
+                <ul class="modal-withdraw-list">
+                  <li>
+                    <span>Network fee <svg width="13" height="13" viewBox="0 0 13 13" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <g clip-path="url(#clip0_9_5493)">
+                          <path d="M6.76044 11.5C9.52186 11.5 11.7604 9.26142 11.7604 6.5C11.7604 3.73858 9.52186 1.5 6.76044 1.5C3.99901 1.5 1.76044 3.73858 1.76044 6.5C1.76044 9.26142 3.99901 11.5 6.76044 11.5Z" stroke="#75798A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                          <path d="M6.76044 8.5V6.5" stroke="#75798A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                          <path d="M6.76044 4.5H6.76544" stroke="#75798A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                        </g>
+                        <defs>
+                          <clipPath id="clip0_9_5493">
+                            <rect width="12" height="12" fill="white" transform="translate(0.760437 0.5)" />
+                          </clipPath>
+                        </defs>
+                      </svg>
+                    </span>
+                    <strong id="withdraw_network_fee">0</strong>
+                  </li>
+                  <li>
+                    <span>Total</span>
+                    <strong>-</strong>
+                  </li>
+                </ul>
+                <div class="modal-item-cell">
+                  <button class="modal-action">Withdraw</button>
+                </div>
+              </div>
+              <div class="subaccounts-tab">
+                <div class="modal-item-cell">
+                  <div class="mic__top">
+                    <span class="mic__label">From</span>
+                    <span class="mic__right">Add memo</span>
+                  </div>
+                  <div class="mic__body">
+                    <div class="mic__selected">
+                      <span>Main</span>
+                      <span class="mic__amount">{{ balances_data.balances["USDT"] }} USDT</span>
+                    </div>
+                    <ul class="mic-drop-list">
+                      <li>
+                        Main <span class="mic__amount">{{ balances_data.balances["USDT"] }}  USDT</span>
+                      </li>
+                      <li>
+                        Sub account <span class="mic__amount">0 USDT</span>
+                      </li>
+                    </ul>
+                  </div>
+                </div>
+                <div class="modal-item-cell">
+                  <div class="mic__top">
+                    <span class="mic__label">To</span>
+                  </div>
+                  <div class="mic__body">
+                    <div class="mic__selected">
+                      <span>Main</span>
+                      <span class="mic__amount">{{ balances_data.balances["USDT"] }} USDT</span>
+                    </div>
+                    <ul class="mic-drop-list">
+                      <li>
+                        Main <span class="mic__amount">{{ balances_data.balances["USDT"] }} USDT</span>
+                      </li>
+                      <li>
+                        Sub account <span class="mic__amount">0 USDT</span>
+                      </li>
+                    </ul>
+                  </div>
+                </div>
+                <div class="modal-item-cell">
+                  <button class="modal-action">Continue</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="close-modal"></div>
+      </div>
+      <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+      <script src="js/slick.min.js"></script>
+      <script>
+        $(document).ready(function() {
+          const $pnList = $('.pn-list');
+          const $pnlSelected = $('.pnl-selected');
+          const $pnlDrop = $('.pnl-drop');
+          // Клик по .pn-list - открыть/закрыть список
+          $pnList.on('click', function(e) {
+            e.stopPropagation();
+            $(this).toggleClass('visible');
+          });
+          // Клик по пункту списка - выбрать значение и закрыть
+          $pnlDrop.on('click', 'li', function() {
+            $pnlSelected.text($(this).text());
+            $pnList.removeClass('visible');
+          });
+          // Клик вне списка - закрыть
+          $(document).on('click', function() {
+            $pnList.removeClass('visible');
+          });
+          // Не закрывать при клике внутри списка
+          $pnlDrop.on('click', function(e) {
+            e.stopPropagation();
+          });
+        });
+        $(document).on('click', '.nt-btn', function() {
+          $('.nt-btn').removeClass('check');
+          $(this).addClass('check');
+        });
+        $(document).ready(function() {
+          $('.pm-selected button').click(function() {
+            // 1. Обновляем кнопки
+            $('.pm-selected button').removeClass('checked');
+            $(this).addClass('checked');
+            // 2. Переключаем контент
+            const isOverview = $(this).hasClass('a-overview');
+            $('.account-body').toggleClass('visible', isOverview);
+            $('.performance-body').toggleClass('visible', !isOverview);
+          });
+        });
+        $('.stats-resize').on('click', function() {
+          $(this).toggleClass('check');
+          $('.account-body').toggleClass('column', $(this).hasClass('check'));
+        });
+        $(document).ready(function() {
+          $('#action-hide').on('click', function() {
+            const $btn = $(this);
+            $btn.toggleClass('check');
+            const isHidden = $btn.hasClass('check');
+            // Обработка .make-hide
+            $('.make-hide').each(function() {
+              const $block = $(this);
+              isHidden ? $block.data('original-text', $block.text()).text('*'.repeat($block.text().length)) : $block.text($block.data('original-text'));
+            });
+            // Обработка .balance-profit с анимацией
+            if (isHidden) {
+              $('.balance-profit').slideUp(0);
+            } else {
+              $('.balance-profit').slideDown(0);
+            }
+          });
+        });
+        $(document).ready(function() {
+          $('.ps-header').on('click', function() {
+            // Переключаем класс slim у заголовка
+            $(this).toggleClass('slim');
+            // Плавно скрываем/показываем список
+            $('.portfolio-sidebar .ps-list').stop().slideToggle(300);
+          });
+        });
+        $(document).ready(function() {
+          // Обработчик для всех текущих и будущих кнопок
+          $(document).on('click', '.portfolio-tabs button', function() {
+            const tabType = $(this).data('type');
+            // Обновляем активную кнопку
+            $('.portfolio-tabs button').removeClass('check');
+            $(this).addClass('check');
+            // Плавное переключение контента
+            $('.ptg-tab-item').stop(true, true).filter(`[data-type="${tabType}"]`).fadeIn(0).addClass('visible').siblings('.ptg-tab-item').fadeOut(0).removeClass('visible');
+          });
+          // Активируем таб по умолчанию
+          $('.portfolio-tabs button.check').click();
+        });
+        $(document).ready(function() {
+          // Обработчик для существующих элементов
+          $('.close-clue').on('click', function() {
+            $(this).closest('.clue-cell').remove();
+          });
+          // Для динамически добавленных элементов (делегирование)
+          $(document).on('click', '.close-clue', function() {
+            $(this).closest('.clue-cell').fadeOut(300, function() {
+              $(this).remove();
+            });
+          });
+        });
+
+        function initBalanceTabs() {
+          // Один обработчик для всех кнопок (работает с динамическими элементами)
+          $(document).on('click', '.balances-tabs button', function() {
+            const tabType = $(this).data('type');
+            // Обновляем UI
+            $('.balances-tabs button').removeClass('check');
+            $(this).addClass('check');
+            // Плавное переключение контента
+            $('.btb-item').stop(true, true).filter(`[data-type="${tabType}"]`).fadeIn(0).addClass('visible').siblings('.btb-item').fadeOut(0).removeClass('visible');
+          });
+          // Активируем таб по умолчанию
+          $('.balances-tabs button.check').trigger('click');
+        }
+        $(document).ready(initBalanceTabs);
+        // Создаем/удаляем список
+        function togglePtableList() {
+          const $nav = $(this).closest('.ptable-nav');
+          const $existingList = $nav.find('.ptable-list');
+          if ($existingList.length) {
+            $existingList.remove();
+          } else {
+            const listHTML = `
+      
+																													<ul class="ptable-list">
+																														<li>
+																															<button class="lend">
+																																<i></i>Lend
+																															</button>
+																														</li>
+																														<li>
+																															<button class="borrow">
+																																<i></i>Borrow
+																															</button>
+																														</li>
+																														<li>
+																															<button class="transfer-in">
+																																<i></i>Transfer in
+																															</button>
+																														</li>
+																														<li>
+																															<button class="transfer-out">
+																																<i></i>Transfer out
+																															</button>
+																														</li>
+																													</ul>`;
+            $nav.append(listHTML);
+            // Добавляем обработчики для новых кнопок
+            $nav.find('.ptable-list button').on('click', handleListActions);
+          }
+        }
+        // Обработка действий в списке
+        function handleListActions() {
+          const $list = $(this).closest('.ptable-list');
+          $list.remove();
+          if ($(this).hasClass('transfer-in')) {
+            $('.modal').addClass('visible');
+            $('.modal-deposit').addClass('visible');
+          } else if ($(this).hasClass('transfer-out')) {
+            $('.modal').addClass('visible');
+            $('.modal-withdraw').addClass('visible');
+          }
+        }
+        // Закрытие всех модальных окон
+        function closeAllModals() {
+          $('.modal').removeClass('visible');
+          $('.modal-deposit, .modal-withdraw').removeClass('visible');
+        }
+        // Инициализация
+        $(document).ready(function() {
+          // Клик по кнопке .ptable-more
+          $('.ptable-more').on('click', function(e) {
+            e.stopPropagation();
+            togglePtableList.call(this);
+          });
+          // Клик вне области для закрытия
+          $(document).on('click', function() {
+            $('.ptable-list').remove();
+          });
+          // Предотвращаем закрытие при клике внутри меню
+          $(document).on('click', '.ptable-nav', function(e) {
+            e.stopPropagation();
+          });
+          // Закрытие модальных окон (пример)
+          $('.modal-close').on('click', closeAllModals);
+        });
+        // Переключаем видимость выпадающего списка
+        function toggleDropdown() {
+          const $body = $(this).closest('.mic__body');
+          $body.toggleClass('visible');
+          $body.find('.mic-drop-list').toggleClass('visible');
+          // Закрываем другие открытые списки
+          $('.mic__body').not($body).removeClass('visible').find('.mic-drop-list').removeClass('visible');
+        }
+        // Выбираем элемент из списка
+        function selectDropdownItem() {
+          const $li = $(this);
+          const $body = $li.closest('.mic__body');
+          // Обновляем выбранное значение
+          const $selectedSpan = $body.find('.mic__selected > span:first');
+          const $selectedAmount = $body.find('.mic__selected .mic__amount');
+          // Копируем основной текст (игнорируя HTML элементы)
+          $selectedSpan.text($li.contents().filter(function() {
+            return this.nodeType === 3; // Только текстовые узлы
+          }).text().trim());
+          // Копируем сумму, если есть
+          const $liAmount = $li.find('.mic__amount');
+          if ($liAmount.length && $selectedAmount.length) {
+            $selectedAmount.text($liAmount.text());
+          }
+          // Закрываем список
+          closeAllDropdowns();
+        }
+        // Закрываем все выпадающие списки
+        function closeAllDropdowns() {
+          $('.mic__body').removeClass('visible').find('.mic-drop-list').removeClass('visible');
+        }
+        // Инициализация
+        $(document).ready(function() {
+          // Клик по выбранному элементу
+          $('.mic__selected').on('click', 'span', toggleDropdown);
+          // Клик по элементу списка
+          $('.mic-drop-list').on('click', 'li', selectDropdownItem);
+          // Клик вне блока для закрытия
+          $(document).on('click', function(e) {
+            if (!$(e.target).closest('.modal-item-cell').length) {
+              closeAllDropdowns();
+
+              const url = new URL(window.location);
+              url.searchParams.delete('modal');
+              window.history.replaceState({}, '', url);
+            }
+          });
+          // Предотвращаем закрытие при клике внутри списка
+          $('.mic-drop-list').on('click', function(e) {
+            e.stopPropagation();
+          });
+        });
+
+        function pasteFromClipboard(textarea) {
+          // Пытаемся использовать современный API
+          if (navigator.clipboard && navigator.clipboard.readText) {
+            navigator.clipboard.readText().then(text => {
+              $(textarea).val(text).trigger('input');
+            }).catch(error => {
+              console.error('Ошибка:', error);
+              fallbackPaste(textarea);
+            });
+          } else {
+            fallbackPaste(textarea);
+          }
+        }
+
+        function fallbackPaste(textarea) {
+          // Старый метод для браузеров без Clipboard API
+          $(textarea).focus();
+          try {
+            document.execCommand('paste');
+          } catch (e) {
+            alert('Используйте Ctrl+V для вставки. Браузер ограничивает прямой доступ к буферу.');
+          }
+        }
+        $('#past__adress').click(function() {
+          pasteFromClipboard($('.mic__adress')[0]);
+        });
+        $('.close-modal').on('click', function() {
+          $('.modal,.modal__container,.modal-subaccount').removeClass('visible');
+          $('body').removeClass('hidden');
+        });
+        
+
+        function initModalTabs() {
+          // Обработчик клика на табы
+          $('.modal__container').on('click', '.external, .subaccounts', function() {
+            const $button = $(this);
+            const $modal = $button.closest('.modal__container');
+            // 1. Переключаем активное состояние кнопок
+            $modal.find('.external, .subaccounts').removeClass('select');
+            $button.addClass('select');
+            // 2. Переключаем видимость табов
+            $modal.find('.external-tab, .subaccounts-tab').removeClass('visible');
+            if ($button.hasClass('external')) {
+              $modal.find('.external-tab').addClass('visible');
+            } else {
+              $modal.find('.subaccounts-tab').addClass('visible');
+            }
+          });
+          // Активируем первый таб по умолчанию в каждом контейнере
+          $('.modal__container').each(function() {
+            const $modal = $(this);
+            $modal.find('.external').addClass('select');
+            $modal.find('.subaccounts-tab').removeClass('visible');
+            $modal.find('.external-tab').addClass('visible');
+          });
+        }
+        // Инициализация при загрузке
+        $(document).ready(initModalTabs);
+        $(document).ready(function() {
+          $(document).on('click', '.mic-select-crypto', function() {
+            $(this).closest('.modal__body').addClass('visible-crypto');
+          }).on('click', '.mscb-back', function() {
+            $(this).closest('.modal__body').removeClass('visible-crypto');
+          });
+        });
+
+        {# $('.ptable-deposit,.cash-deposit-btn').on('click', function() {
+          $('.modal,.modal-deposit').toggleClass('visible');
+          $('body').toggleClass('hidden');
+        }); #}
+
+        function copyAddressToClipboard() {
+          // Получаем текст из элемента
+          const textToCopy = $('.qr-adress').text().trim();
+          // Создаем временный textarea для копирования
+          const $tempInput = $(' < textarea > ');
+            $('body').append($tempInput); $tempInput.val(textToCopy).select();
+            try {
+              // Пытаемся скопировать
+              document.execCommand('copy');
+              // Показываем уведомление (опционально)
+              showCopyNotification('Адрес скопирован!');
+            } catch (err) {
+              showCopyNotification('Ошибка копирования', true);
+            } finally {
+              // Удаляем временный элемент
+              $tempInput.remove();
+            }
+          }
+          // Функция для уведомления (можно настроить под ваш UI)
+          function showCopyNotification(message, isError = false) {
+            const $notification = $(' < div class = "copy-notification" > ' + message + ' < /div>');
+              $('body').append($notification); setTimeout(() => {
+                $notification.fadeOut(300, () => $notification.remove());
+              }, 2000);
+            }
+            // Инициализация
+            $(document).ready(function() {
+              $('.copy-adress').on('click', copyAddressToClipboard);
+              // Для динамически добавленных элементов
+              $(document).on('click', '.copy-adress', copyAddressToClipboard);
+            });
+
+            function toggleModals(show) {
+              const $modals = $('.modal, .modal-subaccount');
+              if (show) {
+                $modals.fadeIn(300).addClass('visible');
+              } else {
+                $modals.fadeOut(300).removeClass('visible');
+              }
+            }
+            $('.ps-button.add').on('click', function() {
+              $('.modal,.modal-subaccount').toggleClass('visible');
+              $('body').toggleClass('hidden');
+            });
+            $(document).ready(function() {
+                  // Обработчик клика на .ps-action.more
+                  $(document).on('click', '.ps-action.more', function(e) {
+                      e.stopPropagation(); // Предотвращаем всплытие, чтобы не сработал document.click сразу
+                      // Проверяем, есть ли уже список
+                      var parent = $(this).closest('.ps-button');
+                      if (parent.find('.ptable-list').length > 0) {
+                        return; // Если список уже есть, ничего не делаем
+                      }
+                      // Создаем список
+                      var list = $(' < ul class = "ptable-list" > < li > < button class = "transfer-in" > < i > < /i>Transfer in < /button> < /li> < li > < button class = "transfer-out" > < i > < /i>Transfer out < /button> < /li> < /ul>');
+                        // Добавляем список в родителя
+                        parent.append(list);
+                      });
+                    // Обработчик клика на кнопки внутри списка
+                    $(document).on('click', '.ptable-list button', function(e) {
+                      e.stopPropagation(); // Останавливаем всплытие
+                      // Удаляем список
+                      $(this).closest('.ptable-list').remove();
+                      // Обработка конкретных кнопок
+                      if ($(this).hasClass('transfer-in')) {
+                        $('.modal').addClass('visible');
+                        $('.modal-deposit').addClass('visible');
+                      } else if ($(this).hasClass('transfer-out')) {
+                        $('.modal').addClass('visible');
+                        $('.modal-withdraw').addClass('visible');
+                      }
+                    });
+                    // Обработчик клика вне области родителя
+                    $(document).on('click', function(e) {
+                      // Если клик не по .ps-action.more и не по .ptable-list
+                      if (!$(e.target).closest('.ps-action.more').length && !$(e.target).closest('.ptable-list').length) {
+                        // Удаляем все списки
+                        $('.ptable-list').remove();
+                      }
+                    });
+                  }); $(document).ready(function() {
+                  // Обработчик клика на .user-name
+                  $(document).on('click', '.user-name', function(e) {
+                    e.stopPropagation(); // Останавливаем всплытие
+                    // Находим связанное меню
+                    var dropNav = $(this).closest('.user-menu').find('.user__drop-nav');
+                    // Переключаем класс visible
+                    dropNav.toggleClass('visible');
+                    // Закрываем все другие открытые меню
+                    $('.user__drop-nav').not(dropNav).removeClass('visible');
+                  });
+                  // Обработчик клика в любом месте документа
+                  $(document).on('click', function(e) {
+                    // Если клик был не по .user-name и не внутри .user-menu
+                    if (!$(e.target).closest('.user-name').length && !$(e.target).closest('.user__drop-nav').length) {
+                      // Скрываем все выпадающие меню
+                      $('.user__drop-nav').removeClass('visible');
+                    }
+                  });
+                  // Предотвращаем закрытие при клике внутри меню
+                  $(document).on('click', '.user__drop-nav', function(e) {
+                    e.stopPropagation();
+                  });
+                }); $(document).ready(function() {
+                  // Обработчик клика на кнопки табов
+                  $('.transfers-tabs button').on('click', function() {
+                    // Получаем тип таба из data-атрибута
+                    var tabType = $(this).data('type');
+                    // Удаляем класс 'check' у всех кнопок и добавляем текущей
+                    $('.transfers-tabs button').removeClass('check');
+                    $(this).addClass('check');
+                    // Скрываем все таб-контенты и показываем нужный
+                    $('.ttb-item').removeClass('visible');
+                    $('.ttb-item[data-type="' + tabType + '"]').addClass('visible');
+                  });
+                }); $(document).ready(function() {
+                  // Общая функция для переключения табов
+                  function switchTabs(tabButtonsContainer, tabContentContainer, tabItemClass) {
+                    $(tabButtonsContainer + ' button').on('click', function() {
+                      // Получаем тип таба из data-атрибута
+                      var tabType = $(this).data('type');
+                      // Удаляем класс 'check' у всех кнопок и добавляем текущей
+                      $(tabButtonsContainer + ' button').removeClass('check');
+                      $(this).addClass('check');
+                      // Скрываем все таб-контенты и показываем нужный
+                      $(tabContentContainer + ' ' + tabItemClass).removeClass('visible');
+                      $(tabContentContainer + ' ' + tabItemClass + '[data-type="' + tabType + '"]').addClass('visible');
+                    });
+                  }
+                  // Инициализация табов для transfers
+                  switchTabs('.transfers-tabs', '.transfers-boy-tabs', '.ttb-item');
+                  // Инициализация табов для traders
+                  switchTabs('.traders-tabs', '.transfers-boy-tabs', '.trb-item');
+                }); $(document).ready(function() {
+                  // Функция для управления выпадающим списком сортировки
+                  function initTredsSortList() {
+                    const $sortList = $('.treds-sort-list');
+                    const $selectSpan = $('.treds-sort-select span');
+                    const $dropList = $('.treds-drop-list');
+                    // Обработчик клика на заголовок
+                    $('.treds-sort-select').on('click', function(e) {
+                      e.stopPropagation();
+                      $sortList.toggleClass('visible');
+                    });
+                    // Обработчик клика на пункты списка
+                    $dropList.on('click', 'li', function() {
+                      // Удаляем класс у всех пунктов и добавляем текущему
+                      $dropList.find('li').removeClass('selected');
+                      $(this).addClass('selected');
+                      // Копируем текст в заголовок
+                      const selectedText = $(this).find('span').text();
+                      $selectSpan.text(selectedText);
+                      // Скрываем список
+                      $sortList.removeClass('visible');
+                    });
+                    // Закрытие при клике вне области
+                    $(document).on('click', function(e) {
+                      if (!$(e.target).closest('.treds-sort-list').length) {
+                        $sortList.removeClass('visible');
+                      }
+                    });
+                  }
+                  // Функция для управления видимостью при клике на табы
+                  function handleTabsVisibility() {
+                    $('[data-type="open-orders-tab"], [data-type="conditional-tab"]').on('click', function() {
+                      $('.treds-sort-list').removeClass('view');
+                    });
+                    $('[data-type="fils-tab"], [data-type="order-history-tab"]').on('click', function() {
+                      $('.treds-sort-list').addClass('view');
+                    });
+                  }
+                  // Инициализация функций
+                  initTredsSortList();
+                  handleTabsVisibility();
+                }); $(document).ready(function() {
+                    // Функция для управления меню копирования
+                    function initOrderCopyMenus() {
+                      // Клик по кнопке "more" - открываем меню
+                      $(document).on('click', '.order-story-more', function(e) {
+                        e.stopPropagation();
+                        e.preventDefault();
+                        const $cell = $(this).closest('.adress-order-cell');
+                        const orderId = $cell.attr('data-order');
+                        // Закрываем все другие открытые меню
+                        $('.ptable-list').remove();
+                        // Если меню уже открыто - закрываем
+                        if ($cell.find('.ptable-list').length) {
+                          return;
+                        }
+                        // Создаем новое меню
+                        $cell.append(`
+        
+																														<ul class="ptable-list">
+																															<li>
+																																<button class="copy-id" data-order="${orderId}">
+																																	<i></i>Copy Order ID
+            
+																																</button>
+																															</li>
+																														</ul>
+      `);
+                      });
+                      // Клик по кнопке копирования
+                      $(document).on('click', '.copy-id', function(e) {
+                        e.stopPropagation();
+                        e.preventDefault();
+                        const orderId = $(this).attr('data-order');
+                        // Копируем в буфер обмена
+                        copyToClipboard(orderId);
+                        // Закрываем меню
+                        $(this).closest('.ptable-list').remove();
+                      });
+                      // Закрытие меню при клике вне
+                      $(document).on('click', function() {
+                        $('.ptable-list').remove();
+                      });
+                    }
+                    // Универсальная функция копирования
+                    function copyToClipboard(text) {
+                      // Создаем временный элемент
+                      const $temp = $(' < textarea > ');
+                        $('body').append($temp);
+                        // Устанавливаем значение и выделяем
+                        $temp.val(text).select();
+                        // Копируем
+                        try {
+                          document.execCommand('copy');
+                          showNotification('Copied: ' + text);
+                        } catch (err) {
+                          showNotification('Failed to copy');
+                          console.error('Copy error:', err);
+                        } finally {
+                          $temp.remove();
+                        }
+                      }
+                      // Показываем уведомление
+                      function showNotification(message) {
+                        const $notification = $(' < div class = "copy-notification" > ' + message + ' < /div>');
+                          $('body').append($notification); setTimeout(() => {
+                            $notification.fadeOut(() => $notification.remove());
+                          }, 2000);
+                        }
+                        // Инициализируем
+                        initOrderCopyMenus();
+                      });
+
+                    function initSearchDropToggle() {
+                      const $searchFormInput = $('.search__form input');
+                      const $searchDrop = $('.search__drop');
+                      // Показать при клике на input
+                      $searchFormInput.on('click', function(e) {
+                        e.stopPropagation(); // Предотвращаем всплытие, чтобы не сработал document.click
+                        $searchDrop.addClass('visible');
+                      });
+                      // Скрыть при клике в любом месте документа, кроме .search__form
+                      $(document).on('click', function(e) {
+                        if (!$(e.target).closest('.search__form').length) {
+                          $searchDrop.removeClass('visible');
+                        }
+                      });
+                      // Предотвращаем закрытие при клике внутри .search__drop
+                      $searchDrop.on('click', function(e) {
+                        e.stopPropagation();
+                      });
+                    }
+                    // Инициализация при загрузке страницы
+                    $(document).ready(function() {
+                      initSearchDropToggle();
+                    });
+
+                    function initSearchDropTabs() {
+                      // Обработчик клика на кнопки табов
+                      $('.sd-tab').on('click', function() {
+                        // Снимаем active со всех кнопок
+                        $('.sd-tab').removeClass('active');
+                        // Добавляем active текущей кнопке
+                        $(this).addClass('active');
+                        // Получаем data-type выбранной кнопки (tab01, tab02, tab03)
+                        const tabType = $(this).data('type');
+                        // Скрываем все табы
+                        $('.sd__tab-container').removeClass('visible');
+                        // Показываем только нужный таб
+                        $(`.sd__tab-container[data-type="${tabType}"]`).addClass('visible');
+                      });
+                    }
+                    // Инициализация при загрузке страницы
+                    $(document).ready(function() {
+                      initSearchDropTabs();
+                    });
+                    $('.nav-item.drop-nav').on('click', function() {
+                      $(this).toggleClass('visible');
+                    });
+                    $('.add-fav').on('click', function() {
+                      $(this).toggleClass('check');
+                    });
+                    $('#mobile-nav').on('click', function() {
+                      $('body').toggleClass('viewNav');
+                    });
+                    $('.nav-item.drop-nav').on('click', function() {
+                      $('.sub-nav-list').toggleClass('visible');
+                    });
+
+                    function handleSearchBarPosition() {
+                      const $searchBar = $('.search__bar');
+                      const $navigation = $('.navigation');
+                      const originalParent = $searchBar.parent(); // Запоминаем исходного родителя
+                      function checkScreenSize() {
+                        if ($(window).width() <= 960) {
+                          // Если экран <= 960px, переносим в .navigation
+                          if (!$searchBar.parent().is($navigation)) {
+                            $searchBar.prependTo($navigation);
+                          }
+                        } else {
+                          // Если экран > 960px, возвращаем на место
+                          if (!$searchBar.parent().is(originalParent)) {
+                            $searchBar.appendTo(originalParent);
+                          }
+                        }
+                      }
+                      // Проверяем при загрузке
+                      checkScreenSize();
+                      // Проверяем при ресайзе
+                      $(window).on('resize', checkScreenSize);
+                    }
+                    // Инициализация при загрузке страницы
+                    $(document).ready(function() {
+                      handleSearchBarPosition();
+                    });
+
+
+                    
+                   
+
+
+function openWithdrawModal(coinSymbol, networksObj = {}, balance = null) {
+  const modal = document.querySelector('.modal__container.modal-withdraw');
+  if (!modal) return;
+
+  $('.modal').addClass('visible');
+  $('.modal-withdraw').addClass('visible');
+
+  const cryptoSelectors = modal.querySelectorAll('.external-tab .mic-select-crypto, .subaccounts-tab .mic-select-crypto');
+  cryptoSelectors.forEach(el => {
+    el.innerHTML = `<img src="/images/cryptocoins/${coinSymbol}.svg" alt="" /> ${coinSymbol}`;
+  });
+
+  const amountRight = modal.querySelector('.external-tab .mic__right');
+  const amountInput = modal.querySelector('.external-tab input[type="number"]');
+  const cryptoTextSpans = modal.querySelectorAll('.external-tab .mic__amount');
+  const subaccountSpans = modal.querySelectorAll('.subaccounts-tab .mic__amount');
+  const networkList = modal.querySelector('.external-tab .mic-drop-list');
+  const networkSelected = modal.querySelector('.external-tab .mic__selected span');
+
+  // Показываем переданный balance сразу
+  if (balance !== null) {
+    if (amountRight) amountRight.textContent = `Transferable: ${balance} ${coinSymbol}`;
+    if (amountInput) amountInput.value = balance;
+    cryptoTextSpans.forEach(span => {
+      span.textContent = `${balance} ${coinSymbol}`;
+    });
+    subaccountSpans.forEach(span => {
+      span.textContent = `${balance} ${coinSymbol}`;
+    });
+  }
+
+  async function fetchWithdrawInfo(coin, networkKey) {
+    try {
+      const response = await fetch('/api/getWithdrawInfo', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ coin, network: networkKey })
+      });
+
+      const data = await response.json();
+
+      // Обновляем только комиссию
+      const feeEl = document.getElementById('withdraw_network_fee');
+      if (data.fee && feeEl) {
+        feeEl.textContent = `${data.fee} ${coin}`;
+      }
+    } catch (err) {
+      console.error('Error fetching withdraw info:', err);
+    }
+  }
+
+  if (networkList && networkSelected) {
+    networkList.innerHTML = '';
+    const entries = Object.entries(networksObj);
+
+    entries.forEach(([key, label]) => {
+      const li = document.createElement('li');
+      li.textContent = label;
+      li.dataset.key = key;
+
+      li.addEventListener('click', () => {
+        networkSelected.textContent = label;
+        networkSelected.dataset.key = key;
+        fetchWithdrawInfo(coinSymbol, key);
+      });
+
+      networkList.appendChild(li);
+    });
+
+    if (entries.length > 0) {
+      const [firstKey, firstLabel] = entries[0];
+      networkSelected.textContent = firstLabel;
+      networkSelected.dataset.key = firstKey;
+      fetchWithdrawInfo(coinSymbol, firstKey);
+    }
+  }
+
+  modal.scrollIntoView({ behavior: 'smooth' });
+}
+
+document.querySelectorAll('.open-withdraw').forEach(el => {
+  el.addEventListener('click', function () {
+    const coin = this.dataset.coin;
+    const networks = JSON.parse(this.dataset.networks);
+    const balance = parseFloat(this.dataset.balance || 0); // Берем баланс из data-атрибута
+
+    // Удаляем блок memo если он есть
+    const existingMemo = document.querySelector('.modal-item-cell.memo-cell');
+    if (existingMemo) {
+      existingMemo.remove();
+    }
+
+    // Сброс кнопки "Add memo"
+    document.querySelectorAll('.mic__top .mic__right').forEach(btn => {
+      if (btn.textContent.trim() === 'Memo added') {
+        btn.textContent = 'Add memo';
+        btn.style.pointerEvents = 'auto';
+        btn.style.opacity = '1';
+      }
+    });
+
+    // Передаем balance в модальное окно
+    openWithdrawModal(coin, networks, balance);
+
+    $(this).closest(".modal__body").removeClass("visible-crypto");
+  });
+});
+
+
+
+
+
+          document.querySelectorAll('.open-withdraw').forEach(el => {
+  el.addEventListener('click', function () {
+    const coin = this.dataset.coin;
+    const networks = JSON.parse(this.dataset.networks);
+    const balance = parseFloat(this.dataset.balance || 0); // Берем баланс из data-атрибута
+
+    // Удаляем блок memo если он есть
+    const existingMemo = document.querySelector('.modal-item-cell.memo-cell');
+    if (existingMemo) {
+      existingMemo.remove();
+    }
+
+    // Сброс кнопки "Add memo"
+    document.querySelectorAll('.mic__top .mic__right').forEach(btn => {
+      if (btn.textContent.trim() === 'Memo added') {
+        btn.textContent = 'Add memo';
+        btn.style.pointerEvents = 'auto';
+        btn.style.opacity = '1';
+      }
+    });
+
+    // Передаем balance в модальное окно
+    openWithdrawModal(coin, networks, balance);
+
+    $(this).closest(".modal__body").removeClass("visible-crypto");
+  });
+});
+
+document.addEventListener('click', function (event) {
+  const el = event.target;
+
+  // Проверка: кликаем по .mic__right с текстом "Add memo"
+  if (el.classList.contains('mic__right') && el.textContent.trim() === 'Add memo') {
+    const toCell = el.closest('.modal-item-cell');
+
+    // Проверка: если memo уже добавлено — не добавляем снова
+    if (document.querySelector('.modal-item-cell.memo-cell')) return;
+
+    // Создание блока memo
+    const memoCell = document.createElement('div');
+    memoCell.classList.add('modal-item-cell', 'memo-cell');
+    memoCell.innerHTML = `
+      <div class="mic__top">
+        <span class="mic__label">Memo</span>
+        <span class="mic__right mic__hide-memo" style="cursor:pointer; color:#e74c3c;">Remove</span>
+      </div>
+      <div class="mic__body">
+        <input type="text" placeholder="Enter memo" />
+      </div>
+    `;
+
+    // Вставляем memo после блока "To"
+    toCell.parentNode.insertBefore(memoCell, toCell.nextSibling);
+
+    // Обновляем кнопку
+    el.textContent = 'Memo added';
+    el.style.pointerEvents = 'none';
+    el.style.opacity = '0.6';
+  }
+
+  // Кнопка скрытия memo
+  if (el.classList.contains('mic__hide-memo')) {
+    const memoCell = el.closest('.modal-item-cell.memo-cell');
+    if (memoCell) memoCell.remove();
+
+    // Восстановить кнопку "Add memo"
+    const allMemoButtons = document.querySelectorAll('.mic__top .mic__right');
+    allMemoButtons.forEach(btn => {
+      if (btn.textContent.trim() === 'Memo added') {
+        btn.textContent = 'Add memo';
+        btn.style.pointerEvents = 'auto';
+        btn.style.opacity = '1';
+      }
+    });
+  }
+});
+
+    </script>
+
+    <script type="text/javascript" src="/js/translator.js" defer></script>
+  </body>
+</html>

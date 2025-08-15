@@ -1,0 +1,932 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>{{ title }}</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, minimum-scale=1, user-scalable=no">
+    <meta name="keywords" content="" />
+    <meta name="description" content="" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="format-detection" content="telephone=no" />
+    <meta name="format-detection" content="address=no" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-touch-fullscreen" content="yes" />
+    <link rel="apple-touch-icon" sizes="57x57" href="/images/favicons/apple-icon-57x57.png">
+    <link rel="apple-touch-icon" sizes="60x60" href="/images/favicons/apple-icon-60x60.png">
+    <link rel="apple-touch-icon" sizes="72x72" href="/images/favicons/apple-icon-72x72.png">
+    <link rel="apple-touch-icon" sizes="76x76" href="/images/favicons/apple-icon-76x76.png">
+    <link rel="apple-touch-icon" sizes="114x114" href="/images/favicons/apple-icon-114x114.png">
+    <link rel="apple-touch-icon" sizes="120x120" href="/images/favicons/apple-icon-120x120.png">
+    <link rel="apple-touch-icon" sizes="144x144" href="/images/favicons/apple-icon-144x144.png">
+    <link rel="apple-touch-icon" sizes="152x152" href="/images/favicons/apple-icon-152x152.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/images/favicons/apple-icon-180x180.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="/images/favicons/android-icon-192x192.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/images/favicons/images/favicons-32x32.png">
+    <link rel="icon" type="image/png" sizes="96x96" href="/images/favicons/images/favicons-96x96.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/images/favicons/images/favicons-16x16.png">
+    <link rel="manifest" href="/images/favicons/manifest.json">
+    <meta name="msapplication-TileColor" content="#ffffff">
+    <meta name="msapplication-TileImage" content="/images/favicons/ms-icon-144x144.png">
+    <meta name="theme-color" content="#ffffff">
+    <link rel="stylesheet" href="/css/base.css?321">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/AlertifyJS/1.13.1/alertify.min.js" integrity="sha512-JnjG+Wt53GspUQXQhc+c4j8SBERsgJAoHeehagKHlxQN+MtCCmFDghX9/AcbkkNRZptyZU4zC8utK59M5L45Iw==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/AlertifyJS/1.13.1/css/alertify.min.css" integrity="sha512-IXuoq1aFd2wXs4NqGskwX2Vb+I8UJ+tGJEu/Dc0zwLNKeQ7CW3Sr6v0yU3z5OQWe3eScVIkER4J9L7byrgR/fA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <style>
+      .qr-adress {
+        text-align: center;
+      }
+
+      .qure-img {
+        border-radius: 12px !important;
+        padding: 12px;
+        background: white;
+      }
+
+      .qure-img img {
+        vertical-align: bottom;
+        max-width: 188px;
+        height: 188px;
+      }
+
+      .text-danger {
+        color: rgb(246, 70, 93);
+      }
+
+      .text-center {
+        text-align: center;
+      }
+
+      .qr-memo {
+        max-width: 280px;
+      }
+
+      .qr-memo em {
+        color: #F4F4F6;
+      }
+
+      .secondary-txt-color {
+        color: #969faf40;
+      }
+
+      .nobreak {
+        white-space: nowrap;
+      }
+
+      .ajs-message{
+        color: #F4F4F6;
+      }
+
+      .text-success{
+        color: #00c278;
+      }
+
+      .text-primary{
+        color: #4C94FF;
+      }
+    </style>
+
+    {% include '/auth/translatorHeader.html.twig' %}
+  </head>
+  <body class="full__size">
+    {% if user.id %}
+        {% include '/headers/authorized.html.twig' %}
+    {% else %}
+        {% include '/headers/default.html.twig' %}
+    {% endif %}
+
+    <!-- Trade Page -->
+    <div class="trade-section">
+      <div class="trade-table">
+        <div class="trade-main-column">
+          <div class="trade-main-table">
+            <div class="tmt-top-bar">
+              <div class="tmt-bar-inner">
+                <div class="trading-pair-cell">
+                  <div class="trading-pair-select">
+                    <div class="tradingPair">
+                      <img src="/images/cryptocoins/{{ selected_pair|split('_')[0]|upper }}.svg" alt="" />
+                      <span>
+                        <strong>{{ selected_pair|split('_')[0]|upper }}</strong>/{{ selected_pair|split('_')[1]|upper }}</span>
+                    </div>
+                  </div>
+                  <div class="tranding-drop-table">
+                    <div class="tdt-table">
+                      <div class="main-article">
+                        <div class="tabs__row">
+                          <button class="tab-item-btn active" data-type="tab01">Spot</button>
+                          {# <button class="tab-item-btn" data-type="tab02">Futures</button>
+                          <button class="tab-item-btn" data-type="tab03">Lending</button> #}
+                        </div>
+                        <div class="trade-drop-search">
+                          <input type="text" value="" placeholder="Search markets" class="search-content" />
+                        </div>
+                        <div class="tabs__container">
+                          <div class="tab-article visible" data-type="tab01">
+                            <div class="view-area">
+                              <table>
+                                <thead>
+                                  <tr>
+                                    <th>
+                                      <div class="table-head-cell">Name</div>
+                                    </th>
+                                    <th class="wd17p">
+                                      <div class="table-head-cell align-right">Price</div>
+                                    </th>
+                                    <th class="wd17p">
+                                      <div class="table-head-cell align-right">24h Change</div>
+                                    </th>
+                                    <th class="wd17p">
+                                      <div class="table-head-cell align-right">24 Volume</div>
+                                    </th>
+                                    {# <th class="wd17p">
+                                      <div class="table-head-cell align-right">Market Cap</div>
+                                    </th> #}
+                                    <th class="wd17p">
+                                      <div class="table-head-cell align-right"></div>
+                                    </th>
+                                  </tr>
+                                </thead>
+                                <tbody>
+                                    {% for trading_pair in trading_pairs %}
+                                        <tr onclick="window.location.href='/trade/{{ trading_pair }}'" style="cursor: pointer;">
+                                        <th>
+                                            <div class="mt__cell">
+                                            <div class="mt__crypto">
+                                                <img src="/images/cryptocoins/{{ trading_pair|split('_')[0]|upper }}.svg" alt="" />
+                                                <div class="crypto-info">
+                                                    <small>{{ trading_pair|replace({'_': '/'}) }}</small>
+                                                </div>
+                                            </div>
+                                            </div>
+                                        </th>
+                                        <th class="wd17p">
+                                            <div class="mt__cell align-right">
+                                                ${{trading_pairs_data[trading_pair]["price_usd"]}}
+                                            </div>
+                                        </th>
+                                        <th class="wd17p">
+                                            <div class="mt__cell align-right {% if trading_pairs_data[trading_pair]["percent_change"] < 0 %}down{% else %}up{% endif %}">
+                                                {% if trading_pairs_data[trading_pair]["percent_change"] >= 0 %}+{% endif %}{{trading_pairs_data[trading_pair]["percent_change"]}}%
+                                            </div>
+                                        </th>
+                                        <th class="wd17p">
+                                            <div class="mt__cell align-right nobreak">
+                                                {% set volume = trading_pairs_data[trading_pair]["volume_24h"] %}
+
+                                                {% if volume >= 1000000000000 %}
+                                                    {{ (volume / 1000000000000)|number_format(2, '.', '') }}T
+                                                {% elseif volume >= 1000000000 %}
+                                                    {{ (volume / 1000000000)|number_format(2, '.', '') }}B
+                                                {% elseif volume >= 1000000 %}
+                                                    {{ (volume / 1000000)|number_format(2, '.', '') }}M
+                                                {% elseif volume >= 1000 %}
+                                                    {{ (volume / 1000)|number_format(2, '.', '') }}K
+                                                {% else %}
+                                                    {{ volume|number_format(2, '.', '') }}
+                                                {% endif %}
+
+                                                {{ trading_pair|split('_')[0]|upper }}
+                                            </div>
+                                        </th>
+                                        {# <th class="wd17p">
+                                            <div class="mt__cell align-right">$1.86T</div>
+                                        </th> #}
+                                        <th class="wd17p">
+                                            <div class="mt__cell align-right">
+                                                {# <button class="add-fav check"></button> #}
+                                            </div>
+                                        </th>
+                                        </tr>
+                                    {% endfor %}
+                                </tbody>
+                              </table>
+                            </div>
+                          </div>
+                          <div class="tab-article" data-type="tab02">
+                            <div class="view-area">
+                              <table>
+                                <thead>
+                                  <tr>
+                                    <th>
+                                      <div class="table-head-cell">Name</div>
+                                    </th>
+                                    <th class="wd17p">
+                                      <div class="table-head-cell align-right">Price</div>
+                                    </th>
+                                    <th class="wd17p">
+                                      <div class="table-head-cell align-right">24h Changes</div>
+                                    </th>
+                                    <th class="wd17p">
+                                      <div class="table-head-cell align-right">Funding Rate</div>
+                                    </th>
+                                    <th class="wd17p">
+                                      <div class="table-head-cell align-right">24h Volume</div>
+                                    </th>
+                                    <th class="wd17p">
+                                      <div class="table-head-cell align-right">Open ineterest</div>
+                                    </th>
+                                  </tr>
+                                </thead>
+                                <tbody>
+                                  <tr>
+                                    <th>
+                                      <div class="mt__cell">
+                                        <div class="mt__crypto">
+                                          <img src="images/cryptocoins/ada.webp" alt="" />
+                                          <div class="crypto-info">ADA-PERP</div>
+                                          <div class="mtc-labels">
+                                            <span>50x</span>
+                                          </div>
+                                        </div>
+                                    </th>
+                                    <th class="wd17p">
+                                      <div class="mt__cell align-right">93,783.8</div>
+                                    </th>
+                                    <th class="wd17p">
+                                      <div class="mt__cell align-right down">-0.47%</div>
+                                    </th>
+                                    <th class="wd17p">
+                                      <div class="mt__cell align-right">0.0088%</div>
+                                    </th>
+                                    <th class="wd17p">
+                                      <div class="mt__cell align-right ">$96.10M</div>
+                                    </th>
+                                    <th class="wd17p">
+                                      <div class="mt__cell align-right ">$25.5M</div>
+                                    </th>
+                                    <th class="wd17p">
+                                      <div class="mt__cell align-right">
+                                        <button class="add-fav check"></button>
+                                      </div>
+                                    </th>
+                                  </tr>
+                                  <tr>
+                                    <th>
+                                      <div class="mt__cell">
+                                        <div class="mt__crypto">
+                                          <img src="images/cryptocoins/link.svg" alt="" />
+                                          <div class="crypto-info">LINK</div>
+                                        </div>
+                                      </div>
+                                    </th>
+                                    <th class="wd17p">
+                                      <div class="mt__cell align-right">93,783.8</div>
+                                    </th>
+                                    <th class="wd17p">
+                                      <div class="mt__cell align-right down">-0.47%</div>
+                                    </th>
+                                    <th class="wd17p">
+                                      <div class="mt__cell align-right">0.0088%</div>
+                                    </th>
+                                    <th class="wd17p">
+                                      <div class="mt__cell align-right ">$96.10M</div>
+                                    </th>
+                                    <th class="wd17p">
+                                      <div class="mt__cell align-right ">$25.5M</div>
+                                    </th>
+                                    <th class="wd17p">
+                                      <div class="mt__cell align-right">
+                                        <button class="add-fav check"></button>
+                                      </div>
+                                    </th>
+                                  </tr>
+                                </tbody>
+                              </table>
+                            </div>
+                          </div>
+                          <div class="tab-article" data-type="tab03">
+                            <div class="view-area">
+                              <table>
+                                <thead>
+                                  <tr>
+                                    <th>
+                                      <div class="table-head-cell">Name</div>
+                                    </th>
+                                    <th class="wd17p">
+                                      <div class="table-head-cell align-right">Lend APY</div>
+                                    </th>
+                                    <th class="wd17p">
+                                      <div class="table-head-cell align-right">Borrow APY</div>
+                                    </th>
+                                    <th class="wd17p">
+                                      <div class="table-head-cell align-right">Total Lent</div>
+                                    </th>
+                                    <th class="wd17p">
+                                      <div class="table-head-cell align-right">Total Borrowed</div>
+                                    </th>
+                                    <th class="wd17p">
+                                      <div class="table-head-cell align-right">Utilization</div>
+                                    </th>
+                                  </tr>
+                                </thead>
+                                <tbody>
+                                  <tr>
+                                    <th>
+                                      <div class="mt__cell">
+                                        <div class="mt__crypto">
+                                          <img src="images/cryptocoins/eth.webp" alt="" />
+                                          <div class="crypto-info">Ethereum</div>
+                                        </div>
+                                      </div>
+                                    </th>
+                                    <th class="wd17p">
+                                      <div class="mt__cell align-right up">2.27 %</div>
+                                    </th>
+                                    <th class="wd17p">
+                                      <div class="mt__cell align-right down">5.21 %</div>
+                                    </th>
+                                    <th class="wd17p">
+                                      <div class="mt__cell align-right">2.6K</div>
+                                    </th>
+                                    <th class="wd17p">
+                                      <div class="mt__cell align-right">1.3K</div>
+                                    </th>
+                                    <th class="wd17p">
+                                      <div class="mt__cell align-right">51.35 %</div>
+                                    </th>
+                                  </tr>
+                                  <tr>
+                                    <th>
+                                      <div class="mt__cell">
+                                        <div class="mt__crypto">
+                                          <img src="images/cryptocoins/sol.webp" alt="" />
+                                          <div class="crypto-info">Solana</div>
+                                        </div>
+                                      </div>
+                                    </th>
+                                    <th class="wd17p">
+                                      <div class="mt__cell align-right up">2.05 %</div>
+                                    </th>
+                                    <th class="wd17p">
+                                      <div class="mt__cell align-right down">5.41 %</div>
+                                    </th>
+                                    <th class="wd17p">
+                                      <div class="mt__cell align-right">79.2K</div>
+                                    </th>
+                                    <th class="wd17p">
+                                      <div class="mt__cell align-right">35.3K</div>
+                                    </th>
+                                    <th class="wd17p">
+                                      <div class="mt__cell align-right">44.60 %</div>
+                                    </th>
+                                  </tr>
+                                </tbody>
+                              </table>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <ul class="tradingPair-list">
+                  <li>
+                    <div class="tP-cel">
+                      <span class="tP-num up" id="currentPriceNum">0.0</span>
+                      <span class="tP-price" id="currentPriceText">$0.0</span>
+                    </div>
+                  </li>
+                  <li>
+                    <div class="tP-cel">
+                      <div class="tP-label">24H Change</div>
+                      <div class="tP-data down" id="change24h">0.0 0.00%</div>
+                    </div>
+                  </li>
+                  <li>
+                    <div class="tP-cel">
+                      <div class="tP-label">24H Hight</div>
+                      <div class="tP-data" id="price24h_hight">0.0</div>
+                    </div>
+                  </li>
+                  <li>
+                    <div class="tP-cel">
+                      <div class="tP-label">24H Low</div>
+                      <div class="tP-data" id="price24h_low">0.0</div>
+                    </div>
+                  </li>
+                  <li>
+                    <div class="tP-cel">
+                      <div class="tP-label">24H Volume ({{ selected_pair|split('_')[1]|upper }})</div>
+                      <div class="tP-data" id="volume24h">0</div>
+                    </div>
+                  </li>
+                </ul>
+              </div>
+            </div>
+            <div class="tmt-main-area">
+              <div class="tmtm-body">
+                <div class="tmtb-cover">
+                  <div class="tmtbc-top-bar">
+                    <button class="tmt-chart-bnt check">Chart</button>
+                    {# <button class="tmt-chart-bnt">Depth</button>
+                    <button class="tmt-chart-bnt">Margin</button> #}
+                  </div>
+                  <div class="tmtbc-insert">
+                    <!-- TradingView Widget BEGIN -->
+                    <div class="tradingview-widget-container" style="height:100%;width:100%">
+                      <div class="tradingview-widget-container__widget" style="height:calc(100% - 32px);width:100%"></div>
+                      <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js" async>
+                        {
+                          "autosize": true,
+                          "symbol": "BINANCE:{{ selected_pair|split('_')[0]|upper }}{{ selected_pair|split('_')[1]|upper }}",
+                          "interval": "D",
+                          "timezone": "Etc/UTC",
+                          "theme": "dark",
+                          "style": "1",
+                          "locale": "en",
+                          "allow_symbol_change": true,
+                          "support_host": "https://www.tradingview.com"
+                        }
+                      </script>
+                    </div>
+                    <!-- TradingView Widget END -->
+                  </div>
+                </div>
+              </div>
+              <div class="tmtm-column">
+
+
+
+                <div class="trade-columns tr-book visible">
+                  <div class="tc-column-item">
+                    <div class="tcci-header">
+                      <button class="tc-column-btn book check">Book</button>
+                    </div>
+                    <div class="tcci-nav-bar">
+                      <div class="book-tabs">
+                        <button class="bt01-btn check">
+                          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <rect x="3" y="3" width="8" height="2" fill="#00c278"></rect>
+                            <rect x="3" y="11" width="8" height="2" fill="#00c278"></rect>
+                            <rect x="3" y="7" width="8" height="2" fill="#00c278"></rect>
+                            <rect x="3" y="15" width="8" height="2" fill="#00c278"></rect>
+                            <rect x="3" y="19" width="8" height="2" fill="#00c278"></rect>
+                            <rect x="13" y="3" width="8" height="2" fill="#75798a"></rect>
+                            <rect x="13" y="11" width="8" height="2" fill="#75798a"></rect>
+                            <rect x="13" y="7" width="8" height="2" fill="#75798a"></rect>
+                            <rect x="13" y="15" width="8" height="2" fill="#75798a"></rect>
+                            <rect x="13" y="19" width="8" height="2" fill="#75798a"></rect>
+                          </svg>
+                        </button>
+                        <button class="bt02-btn">
+                          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <rect x="3" y="3" width="8" height="2" fill="#75798a"></rect>
+                            <rect x="3" y="11" width="8" height="2" fill="#75798a"></rect>
+                            <rect x="3" y="7" width="8" height="2" fill="#75798a"></rect>
+                            <rect x="3" y="15" width="8" height="2" fill="#75798a"></rect>
+                            <rect x="3" y="19" width="8" height="2" fill="#75798a"></rect>
+                            <rect x="13" y="3" width="8" height="2" fill="#fd4b4e"></rect>
+                            <rect x="13" y="11" width="8" height="2" fill="#fd4b4e"></rect>
+                            <rect x="13" y="7" width="8" height="2" fill="#fd4b4e"></rect>
+                            <rect x="13" y="15" width="8" height="2" fill="#fd4b4e"></rect>
+                            <rect x="13" y="19" width="8" height="2" fill="#fd4b4e"></rect>
+                          </svg>
+                        </button>
+                        <button class="bt03-btn ">
+                          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <rect x="3" y="3" width="8" height="2" fill="#00c278"></rect>
+                            <rect x="3" y="11" width="8" height="2" fill="#00c278"></rect>
+                            <rect x="3" y="7" width="8" height="2" fill="#00c278"></rect>
+                            <rect x="3" y="15" width="8" height="2" fill="#00c278"></rect>
+                            <rect x="3" y="19" width="8" height="2" fill="#00c278"></rect>
+                            <rect x="13" y="3" width="8" height="2" fill="#fd4b4e"></rect>
+                            <rect x="13" y="11" width="8" height="2" fill="#fd4b4e"></rect>
+                            <rect x="13" y="7" width="8" height="2" fill="#fd4b4e"></rect>
+                            <rect x="13" y="15" width="8" height="2" fill="#fd4b4e"></rect>
+                            <rect x="13" y="19" width="8" height="2" fill="#fd4b4e"></rect>
+                          </svg>
+                        </button>
+                      </div>
+                      <div class="book-amount">
+                        <button class="ba-minus">
+                          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M5 12h14"></path>
+                          </svg>
+                        </button>
+                        <div class="ba-amount">0.01</div>
+                        <button class="ba-plus">
+                          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M5 12h14"></path>
+                            <path d="M12 5v14"></path>
+                          </svg>
+                        </button>
+                      </div>
+                    </div>
+                    <div class="selected-currency-pair">
+                      <div class="scp-name-column">Price ({{ selected_pair|split('_')[1]|upper }})</div>
+                      <div class="scp-right">
+                        <button class="scp-btn size">Size ({{ selected_pair|split('_')[0]|upper }})</button>
+                        <button class="scp-btn total">Total ({{ selected_pair|split('_')[1]|upper }})</button>
+                      </div>
+                    </div>
+                    <div class="tcci-body">
+                      <div class="book-tab01 visible">
+                        <ul class="book-list">
+                          <li class="bl-item-row">
+                            <div class="tcc-trade-price up" title="Last trade price">144.26</div>
+                            <ul class="bli-listing"></ul>
+                          </li>
+                        </ul>
+                      </div>
+                      <div class="book-tab02">
+                        <ul class="book-list">
+                          <li class="bl-item-row">
+                            <ul class="bli-listing"></ul>
+                            <div class="tcc-trade-price down" title="Last trade price">144.26</div>
+                          </li>
+                        </ul>
+                      </div>
+                      <div class="book-tab03">
+                        <ul class="book-list">
+                          <li class="bl-item-row">
+                            <ul class="bli-listing bli-listing__sells"></ul>
+                          </li>
+                          <li class="bl-item-row">
+                            <div class="bl-styky">
+                              <div class="tcc-trade-price up" title="Last trade price">144.26</div>
+                              <button class="recenter-btn">Recenter</button>
+                            </div>
+                          </li>
+                          <li class="bl-item-row">
+                            <ul class="bli-listing bli-listing__buys"></ul>
+                          </li>
+                        </ul>
+                      </div>
+                    </div>
+                    <div class="tcci-bottom">
+                      <div class="tcc-results">
+                        <div class="trade-progress-bar">
+                          <div class="tpb-info">
+                            <div class="tpb-up">46%</div>
+                            <div class="tpb-down">54%</div>
+                          </div>
+                          <div class="progress-line">
+                            <div class="pl-up-line" style="width:46%"></div>
+                            <div class="pl-down-line" style="width:54%"></div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="trade-columns tr-trade">
+                  <div class="tc-column-item">
+                    <div class="tcci-header">
+                      <button class="tc-column-btn trades check">Trades</button>
+                    </div>
+                    <div class="trades-body">
+                      <div class="trades-header">
+                        <span>Price ( <em>{{ selected_pair|split('_')[1]|upper }}</em>) </span>
+                        <span>Qty ( <em>{{ selected_pair|split('_')[0]|upper }}</em>) </span>
+                      </div>
+                      <ul class="trades-list"></ul>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="tmbm-bottom-row">
+            <div class="trade-tab-table">
+              <div class="tmb-top-head">
+                <div class="trade-tab-row">
+                  {# <button class="trade-tab-btn" data-type="trade-balance-tab">Balance</button> #}
+                  <button class="trade-tab-btn check" data-type="trade-open-order-tab">Open Orders</button>
+                  <button class="trade-tab-btn" data-type="trade-fill-history-tab">Fill History</button>
+                  <button class="trade-tab-btn" data-type="trade-order-history-tab">Order History</button>
+                  <button class="trade-tab-btn" data-type="trade-position-history-tab">Position History</button>
+                </div>
+                <div class="treds-sort-list">
+                  <div class="treds-sort-select">
+                    <span>All</span>
+                  </div>
+                  <ul class="treds-drop-list">
+                    <li>
+                      <span>All</span>
+                    </li>
+                    <li>
+                      <span>Spot Only</span>
+                    </li>
+                    <li>
+                      <span>Perps Only</span>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+              {% if user.id %}
+                <div class="trade-tab-body">
+                    <div class="tradeTab-item" data-type="trade-balance-tab">
+                    <div class="account-balance">
+                        <div class="a-label">Your balance</div>
+                        <div class="a-balance">
+                        <div class="balance-data make-hide">Loading...</div>
+                        <div class="balance-profit">
+                            <span>Loading...</span>
+                            <span>Loading...</span>
+                        </div>
+                        <button id="action-hide"></button>
+                        </div>
+                    </div>
+                    <div class="portfolio-table-body">
+                        <div class="view-area">
+                        <table>
+                            <thead>
+                            <tr>
+                                <th class="wd220p">
+                                <div class="table-head-cell">Asset</div>
+                                </th>
+                                <th class="wd20p">
+                                <div class="table-head-cell right">Total Balance</div>
+                                </th>
+                                <th class="wd20p">
+                                <div class="table-head-cell right">Available Balance</div>
+                                </th>
+                                <th class="wd17p">
+                                <div class="table-head-cell right">Lend &amp; Borrow</div>
+                                </th>
+                                <th class="wd17p">
+                                <div class="table-head-cell right">Open Orders</div>
+                                </th>
+                                <th class="wd35p">
+                                <div class="table-head-cell"></div>
+                                </th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            <tr>
+                                <th class="wd220p">
+                                  <div class="mt__cell">
+                                      <div class="mt__crypto">
+                                      <img src="images/cryptocoins/btc.png" alt="">
+                                      <div class="crypto-info">Bitcoin <small>BTC/USDC</small>
+                                      </div>
+                                      </div>
+                                  </div>
+                                </th>
+                                <th class="wd20p">
+                                <div class="mt__cell align-right balance">
+                                    <span class="make-hide">-</span>
+                                    <small class="make-hide">-</small>
+                                </div>
+                                </th>
+                                <th class="wd20p">
+                                <div class="mt__cell align-right balance">
+                                    <span class="make-hide">-</span>
+                                    <small class="make-hide">-</small>
+                                </div>
+                                </th>
+                                <th class="wd17p">
+                                <div class="mt__cell align-right">0</div>
+                                </th>
+                                <th class="wd17p">
+                                <div class="mt__cell align-right up">0</div>
+                                </th>
+                                <th class="wd35p">
+                                <div class="ptable-nav">
+                                    <div class="ptable-nav-btn">
+                                    <button class="ptable-deposit">Deposit</button>
+                                    <button class="ptable-withdraw">Withdraw</button>
+                                    </div>
+                                    <button class="ptable-more"></button>
+                                </div>
+                                </th>
+                            </tr>
+                            </tbody>
+                        </table>
+                        </div>
+                    </div>
+                    </div>
+                    <div class="tradeTab-item visible" data-type="trade-open-order-tab">
+                    <div class="ptg-header-row">
+                        <div class="traders-tabs">
+                        <button data-type="open-orders-tab" class="check">Open Orders</button>
+                        <button data-type="conditional-tab" class="">Conditional</button>
+                        </div>
+                    </div>
+                    <div class="transfers-boy-tabs">
+                        <div class="trb-item visible" data-type="open-orders-tab">
+                        <div class="oot-view">
+                            <table>
+                            <thead>
+                                <tr>
+                                <th>
+                                    <div class="table-head-cell">Market</div>
+                                </th>
+                                <th>
+                                    <div class="table-head-cell align-right">Type</div>
+                                </th>
+                                <th>
+                                    <div class="table-head-cell align-right">Status</div>
+                                </th>
+                                <th>
+                                    <div class="table-head-cell align-right">Side</div>
+                                </th>
+                                <th>
+                                    <div class="table-head-cell align-right">Price</div>
+                                </th>
+                                <th>
+                                    <div class="table-head-cell align-right">Quantity</div>
+                                </th>
+                                <th>
+                                    <div class="table-head-cell align-right">Value</div>
+                                </th>
+                                <th>
+                                    <div class="table-head-cell align-right">Filled</div>
+                                </th>
+                                <th>
+                                  <div class="table-head-cell align-right">Filled date</div>
+                                </th>
+                                <th>
+                                    <div class="table-head-cell align-right">Created date</div>
+                                </th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                              {% for order in orders %}
+                                <tr>
+                                  <th>
+                                      <div class="mt__cell">
+                                        <div class="mt__crypto">
+                                            <img src="/images/cryptocoins/{{ order.pair|split('_')[0]|upper }}.svg" alt="">
+                                            <div class="crypto-info">
+                                              <small>{{ order.pair|split('_')[0]|upper }}/<em>{{ order.pair|split('_')[1]|upper }}</em></small>
+                                            </div>
+                                        </div>
+                                      </div>
+                                  </th>
+                                  <th>
+                                      <div class="table-head-cell align-right">
+                                        {% if order.order_market == "false" %}
+                                          Limit
+                                        {% else %}
+                                          Market
+                                        {% endif %}
+                                      </div>
+                                  </th>
+                                  <th>
+                                      <div class="table-head-cell align-right">
+                                        {% if order.status == "new" %}
+                                          <span class="text-primary">New</span>
+                                        {% elseif order.status == "cancelled" %}
+                                          <span class="text-danger">Cancelled</span>
+                                        {% elseif order.status == "filled" %}
+                                          <span class="text-success">Filled</span>
+                                        {% endif %}
+                                      </div>
+                                  </th>
+                                  <th>
+                                    <div class="table-head-cell align-right {{ order.order_type }}">{{ order.order_type|upper }}</div>
+                                  </th>
+                                  <th>
+                                    <div class="table-head-cell align-right">{{ order.order_price }}</div>
+                                  </th>
+                                  <th>
+                                    <div class="table-head-cell align-right">{{ order.order_quantity }}</div>
+                                  </th>
+                                  <th>
+                                    <div class="table-head-cell align-right">{{ order.order_value }}</div>
+                                  </th>
+                                  <th>
+                                    <div class="table-head-cell align-right">{{ order.filled }}</div>
+                                  </th>
+                                  <th>
+                                    <div class="table-head-cell align-right">{{ order.created_at|date('H:i:s m.d.Y') }}</div>
+                                  </th>
+                                  <th>
+                                    <div class="table-head-cell align-right">{{ order.executed_at|date('H:i:s m.d.Y') }}</div>
+                                  </th>
+                                  <th>
+                                    {% if order.status == "new" %}
+                                      <div class="table-head-cell align-right">
+                                        <span class="cancel" data-order-id="{{ order.id }}">Cancel</span>
+                                      </div>
+                                    {% endif %}
+                                  </th>
+                                </tr>
+                              {% endfor %}
+                            </tbody>
+                            </table>
+                        </div>
+                        </div>
+                        <div class="trb-item" data-type="conditional-tab">
+                        <div class="treds-empty">
+                            <div class="te-header">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-book-open text-base-icon">
+                                <path d="M12 7v14"></path>
+                                <path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"></path>
+                            </svg>
+                            <h2>No conditional orders</h2>
+                            <p>Place conditional orders for them to show up here.</p>
+                            </div>
+                        </div>
+                        </div>
+                    </div>
+                    </div>
+                    <div class="tradeTab-item" data-type="trade-fill-history-tab">
+                    <div class="trb-item visible">
+                        <div class="treds-empty">
+                        <div class="te-header">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-book-open-check text-base-icon">
+                            <path d="M12 21V7"></path>
+                            <path d="m16 12 2 2 4-4"></path>
+                            <path d="M22 6V4a1 1 0 0 0-1-1h-5a4 4 0 0 0-4 4 4 4 0 0 0-4-4H3a1 1 0 0 0-1 1v13a1 1 0 0 0 1 1h6a3 3 0 0 1 3 3 3 3 0 0 1 3-3h6a1 1 0 0 0 1-1v-1.3"></path>
+                            </svg>
+                            <h2>No fill history</h2>
+                            <p>Once your orders have been filled on a market they will show up here.</p>
+                        </div>
+                        </div>
+                    </div>
+                    </div>
+                    <div class="tradeTab-item" data-type="trade-order-history-tab">
+                    <div class="trb-item visible">
+                        <div class="treds-empty">
+                        <div class="te-header">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-activity text-base-icon">
+                            <path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"></path>
+                            </svg>
+                            <h2>No order history</h2>
+                            <p>Trade, place orders, and manage your funds for activity to appear here.</p>
+                        </div>
+                        </div>
+                    </div>
+                    </div>
+                    <div class="tradeTab-item" data-type="trade-position-history-tab">
+                    <div class="trb-item visible">
+                        <div class="treds-empty">
+                        <div class="te-header">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-book-open-check text-base-icon">
+                            <path d="M12 21V7"></path>
+                            <path d="m16 12 2 2 4-4"></path>
+                            <path d="M22 6V4a1 1 0 0 0-1-1h-5a4 4 0 0 0-4 4 4 4 0 0 0-4-4H3a1 1 0 0 0-1 1v13a1 1 0 0 0 1 1h6a3 3 0 0 1 3 3 3 3 0 0 1 3-3h6a1 1 0 0 0 1-1v-1.3"></path>
+                            </svg>
+                            <h2>No position history</h2>
+                            <p>Position history will show up here.</p>
+                        </div>
+                        </div>
+                    </div>
+                </div>
+              </div>
+              {% else %}
+                    <div class="tradeTab-item visible" data-type="trade-balance-tab">
+                        <div class="no-auth">
+                        <p>Please <a href="/signin">sign in</a> or <a href="/signup">sign up</a> first </p>
+                        </div>
+                    </div>
+                    <div class="tradeTab-item" data-type="trade-open-order-tab">
+                        <div class="no-auth">
+                        <p>Please <a href="/signin">sign in</a> or <a href="/signup">sign up</a> first </p>
+                        </div>
+                    </div>
+                    <div class="tradeTab-item" data-type="trade-fill-history-tab">
+                        <div class="trb-item visible">
+                        <div class="no-auth">
+                            <p>Please <a href="/signin">sign in</a> or <a href="/signup">sign up</a> first </p>
+                        </div>
+                        </div>
+                    </div>
+                    <div class="tradeTab-item" data-type="trade-order-history-tab">
+                        <div class="trb-item visible">
+                        <div class="no-auth">
+                            <p>Please <a href="/signin">sign in</a> or <a href="/signup">sign up</a> first </p>
+                        </div>
+                        </div>
+                    </div>
+                    <div class="tradeTab-item" data-type="trade-position-history-tab">
+                        <div class="trb-item visible">
+                        <div class="no-auth">
+                            <p>Please <a href="/signin">sign in</a> or <a href="/signup">sign up</a> first </p>
+                        </div>
+                        </div>
+                    </div>
+                {% endif %} 
+            </div>
+          </div>
+        </div>
+        
+        {% include '/components/trade-form.html.twig' %}
+       
+      </div>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="/js/slick.min.js"></script>
+    <script src="/js/trade.js"></script>
+
+    <!-- SweetAlert2 CSS (опционально, для стилей) -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css">
+  
+    <!-- SweetAlert2 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <script src="/js/get.js"></script>
+
+    <script src="/js/forms.js"></script>
+
+    <script src="/js/trading-terminal.js"></script>
+
+    <script type="text/javascript" src="/js/translator.js" defer></script>
+  </body>
+</html>

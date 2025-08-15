@@ -1,0 +1,367 @@
+    <style>
+      .imagePreview{
+          width: 100%;
+          height: 180px;
+          background-position: center center;
+          background:url(/image/no-imgs.jpg);
+          background-color:#fff;
+          background-size: cover;
+          background-repeat:no-repeat;
+          display: inline-block;
+          box-shadow:0px -3px 6px 2px rgba(0,0,0,0.2);
+      }
+      .btn-primary{
+          display:block;
+          border-radius:0px;
+          box-shadow:0px 4px 6px 2px rgba(0,0,0,0.2);
+          margin-top:-5px;
+      }
+      .imgUp{
+      margin-bottom:15px;
+      }
+      .del{
+          position: relative;
+          top: -215px;
+          right: -155px;
+          width:30px;
+          height:30px;
+          text-align:center;
+          line-height:30px;
+          background-color:rgba(255,255,255,0.6);
+          cursor:pointer;
+      }
+      .imgAdd{
+          width:30px;
+          height:30px;
+          border-radius:50%;
+          background-color:#4bd7ef;
+          color:#fff;
+          box-shadow:0px 0px 2px 1px rgba(0,0,0,0.2);
+          text-align:center;
+          line-height:30px;
+          margin-top:0px;
+          cursor:pointer;
+          font-size:15px;
+      }
+      .fa-add:before, .fa-plus:before{
+          margin-left: -3px !important;
+      }
+    </style>
+    <form id="aplicationForm" enctype="multipart/form-data">
+      <div class="page-wrapper">
+        <!-- Page header -->
+        <div class="page-header d-print-none">
+          <div class="container-xl">
+            <div class="row g-2 align-items-center">
+              <div class="col">
+                <h2 class="page-title">
+                  Заявка
+                </h2>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- Page body -->
+        <div class="page-body">
+          <div class="container-xl">
+            <div class="card">
+              <div class="card-body">
+                <div class="mb-3">
+                  <hr>
+                  <label class="form-label">Статус:
+                    {% if aplication.status == "new" %}	
+                      <b class="text-success">Новая заявка</b>
+                    {% endif %}
+
+                    {% if aplication.status == "success" %}	
+                      <b class="text-danger">Завершена</b>
+                    {% endif %}
+                  </label>
+                </div>
+                <div class="mb-3">
+                  <hr>
+                  <label class="form-label">ID:
+                    {{ aplication.id }}
+                  </label>
+                </div>
+                <div class="mb-3">
+                  <hr>
+                  <label class="form-label">Email пользователя:
+                    {{ aplication.withdraw_user_email }}
+                  </label>
+                </div>
+                <div class="mb-3">
+                  <hr>
+                  <label class="form-label">Токен:
+                    {{ aplication.currency|upper }}
+                  </label>
+                </div>
+                <div class="mb-3">
+                  <hr>
+                  <label class="form-label">Адрес:
+                    {{ aplication.address }}
+                  </label>
+                </div>
+                <div class="mb-3">
+                  <hr>
+                  <label class="form-label">Сумма:
+                    {{ aplication.amount }}
+                  </label>
+                </div>
+                <div class="mb-3">
+                  <hr>
+                  <label class="form-label">Описание:
+                    {{ aplication.notify_cause }}
+                  </label>
+                </div>
+
+                {% if aplication.processed_by_manager %}
+                  {% if aplication.type == "auto_withdraw" %}
+                    <div class="mb-3">
+                      <label class="form-label text-danger">Действие</label>
+                      <select class="form-select" name="action" id="action">
+                        <option value="cancel" selected="">Отменить вывод</option>
+                        <option value="submit_withdraw">Подтвердить (ручной вывод)</option>
+                      </select>
+                    </div>
+                    <div class="mb-3">
+                      <hr>
+                      <label class="form-label">TX hash:</label>
+                      <input type="text" name="txhash" class="form-control col-6" value="{{ aplication.txhash }}">
+                    </div>
+                    
+                  {% elseif aplication.type == "investment_terminate" %}
+                    <div class="mb-3">
+                      <label class="form-label text-danger">Действие</label>
+                      <select class="form-select" name="action" id="action">
+                        <option value="recover" selected="">Восстановить инвестицию</option>
+                        <option value="withdraw">Закрыть и одобрить вывод</option>
+                      </select>
+                    </div>
+                  {% endif %}
+                {% endif %}
+                <div class="mb-3">
+                  <hr>
+                  <label class="form-label">Дата:
+                    {{ aplication.date|date('H:i:s d.m.Y') }}
+                  </label>
+                </div>
+                <hr><br>
+                {% if aplication.processed_by_manager %}
+                  <a href="?mode=save">
+                    <div class="mb-3">
+                      <button type="submit" class="btn btn-primary">Сохранить</button>
+                    </div>
+                  </a> 
+                {% elseif get.mode != "fulfill" %}
+                  <a href="?mode=fulfill">
+                    <div class="mb-3">
+                      <button type="button" class="btn btn-success">Взять в работу</button>
+                    </div>
+                  </a> 
+                {% endif %}
+            </div>
+          </div>
+        </div>
+        <footer class="footer footer-transparent d-print-none">
+          <div class="container-xl">
+            <div class="row text-center align-items-center flex-row-reverse">
+              <div class="col-12 col-lg-auto mt-3 mt-lg-0">
+                <ul class="list-inline list-inline-dots mb-0">
+                  <li class="list-inline-item">
+                    <script>document.write(new Date().getFullYear())</script>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </footer>
+      </div>
+    </form>
+  </div>
+
+  <!-- Modal -->
+  <form method="POST" id="manualDepositForm">
+    <div class="modal fade" id="manualTopUpModal" tabindex="-1" aria-labelledby="manualTopUpModalLabel" aria-hidden="true">
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="manualTopUpModalLabel">Ручное пополнение баланса</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
+            <form>
+              <!-- Currency Selection -->
+              <div class="mb-3">
+                <label for="currency" class="form-label">Выберите валюту</label>
+                <select class="form-select" id="currency" name="currency">
+                  <option value="BTC">Bitcoin (BTC)</option>
+                  <option value="ETH">Ethereum (ETH)</option>
+                  <option value="BNB">BNB (BEP-20)</option>
+                  <option value="ETC">Ethereum Classic</option>
+                  <option value="LTC">Litecoin (LTC)</option>
+                  <option value="TRX">Tron (TRX)</option>
+                  <option value="USDT-TRC-20">USDT (TRC20)</option>
+                </select>
+              </div>
+              
+              <!-- Amount Input -->
+              <div class="mb-3">
+                <label for="amount" class="form-label">Введите сумму</label>
+                <input type="number" class="form-control" id="amount" name="amount" placeholder="Введите сумму" min="0.0000001" max="100000" step="0.0000001">
+              </div>
+
+              <!-- Checkbox Notification -->
+              <div class="form-check">
+                <input class="form-check-input" type="checkbox" id="notifyBalance" name="notify" checked>
+                <label class="form-check-label" for="notifyBalance">
+                  Отправить уведомление о зачислении на баланс
+                </label>
+              </div>
+            </form>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Закрыть</button>
+            <button type="submit" class="btn btn-primary">Пополнить баланс</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </form>
+
+  <script>
+    $(document).ready(function() {
+        $("#aplicationForm").submit(function (e) {
+
+          e.preventDefault();
+
+          tinymce.triggerSave();
+          
+          var form_data = new FormData(this);
+
+        var data = $.ajax("/api/admin/application/edit/{{ aplication.id }}", {
+          method: "POST",
+          xhrFields: {
+            withCredentials: true,
+          },
+          crossDomain: true,
+          global: true,
+          data: form_data,
+          processData: false,
+          contentType: false,
+          beforeSend: function (data) {
+              $(".btn__submit").html(`<div class="spinner-border text-white" role="status"></div>`);
+          },
+          complete: function () {
+              $(".btn__submit").html('Сохранить');
+              $('html, body').animate({scrollTop: 0}, 'slow');
+          },
+          success: function (data) {
+              if(data["status"] == "success"){
+                  alertify
+                    .successAlert("<h1>"+data["msg"]+"</h1>", function(){
+                      if(data["action"] == "redirect"){
+                        window.location.href = '/admin/panel/users';
+                      }else{
+                        if(data["redirect"] != undefined){
+                          window.location.replace(data["redirect"]);
+                        }else{
+                          location.reload();
+                        }
+                      }
+                  });
+              }else if(data["status"] == "error"){
+                  alertify
+                    .errorAlert(data["msg"], function(){});
+              }else{
+                alertify
+                  .errorAlert(data["msg"], function(){});
+              }
+          }
+        }).responseText;
+      });
+
+      $("#manualDepositForm").submit(function (e) {
+
+          e.preventDefault();
+
+          tinymce.triggerSave();
+          
+          var form_data = new FormData(this);
+
+        var data = $.ajax("/api/admin/user/manualDeposit/{{ fuser.id }}", {
+          method: "POST",
+          xhrFields: {
+            withCredentials: true,
+          },
+          crossDomain: true,
+          global: true,
+          data: form_data,
+          processData: false,
+          contentType: false,
+          beforeSend: function (data) {
+              $(".btn__submit").html(`<div class="spinner-border text-white" role="status"></div>`);
+          },
+          complete: function () {
+              $(".btn__submit").html('Сохранить');
+              $('html, body').animate({scrollTop: 0}, 'slow');
+          },
+          success: function (data) {
+              if(data["status"] == "success"){
+                  alertify
+                    .successAlert("<h1>"+data["msg"]+"</h1>", function(){
+                      if(data["action"] == "redirect"){
+                        window.location.href = '/admin/panel/users';
+                      }else{
+                        if(data["redirect"] != undefined){
+                          window.location.replace(data["redirect"]);
+                        }else{
+                          location.reload();
+                        }
+                      }
+                  });
+              }else if(data["status"] == "error"){
+                  alertify
+                    .errorAlert(data["msg"], function(){});
+              }else{
+                alertify
+                  .errorAlert(data["msg"], function(){});
+              }
+          }
+        }).responseText;
+      });
+
+      {% set id = 1 %}
+      {% for image in product.images %}
+          addImg('{{ id }}', '{{ image }}', '{{ image }}');
+          {% set id = id + 1 %}
+      {% endfor %}
+
+    });
+
+    // @formatter:off
+    document.addEventListener("DOMContentLoaded", function () {
+      let options = {
+        selector: '.tinymce',
+        height: 600,
+        menubar: false,
+        statusbar: false,
+        plugins: [
+          'advlist autolink lists link image charmap print preview anchor',
+          'searchreplace visualblocks code fullscreen',
+          'insertdatetime media table paste code help wordcount'
+        ],
+        toolbar: 'undo redo | formatselect | ' +
+          'bold italic backcolor | alignleft aligncenter ' +
+          'alignright alignjustify | bullist numlist outdent indent | ' +
+          'removeformat',
+        content_style: 'body { font-family: -apple-system, BlinkMacSystemFont, San Francisco, Segoe UI, Roboto, Helvetica Neue, sans-serif; font-size: 14px; -webkit-font-smoothing: antialiased; }'
+      }
+      if (localStorage.getItem("tablerTheme") === 'dark') {
+        options.skin = 'oxide-dark';
+        options.content_css = 'dark';
+      }
+      tinyMCE.init(options);
+    });
+    // @formatter:on
+  </script>

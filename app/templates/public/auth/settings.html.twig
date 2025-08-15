@@ -1,0 +1,1295 @@
+<!DOCTYPE html>
+<html lang="en">
+   <head>
+      <meta charset="utf-8">
+      <title>{{ title }}</title>
+      <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, minimum-scale=1, user-scalable=no">
+      <meta name="keywords" content="" />
+      <meta name="description" content="" />
+      <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+      <meta name="format-detection" content="telephone=no" />
+      <meta name="format-detection" content="address=no" />
+      <meta name="apple-mobile-web-app-capable" content="yes" />
+      <meta name="apple-touch-fullscreen" content="yes" />
+      <link rel="icon" type="image/png" href="/images/favicons/favicon-96x96.png" sizes="96x96" />
+      <link rel="icon" type="image/svg+xml" href="/images/favicons/favicon.svg" />
+      <link rel="shortcut icon" href="/images/favicons/favicon.ico" />
+      <link rel="apple-touch-icon" sizes="180x180" href="/images/favicons/apple-touch-icon.png" />
+      <link rel="stylesheet" href="/css/base.css?321">
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+      <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
+
+      {% include '/auth/translatorHeader.html.twig' %}
+
+      <style>
+         .text-primary{
+            color: #4C94FF;
+         }
+
+         .success-notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #00c278;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 8px;
+            z-index: 10000;
+            box-shadow: 0 4px 12px rgba(0, 194, 120, 0.3);
+            font-size: 14px;
+            font-weight: 500;
+         }
+
+         .error-notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #fd4b4e;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 8px;
+            z-index: 10000;
+            box-shadow: 0 4px 12px rgba(253, 75, 78, 0.3);
+            font-size: 14px;
+            font-weight: 500;
+         }
+      </style>
+   </head>
+   <body class="full__size">
+      {% if user.id %}
+        {% include '/headers/authorized.html.twig' %}
+      {% else %}
+        {% include '/headers/default.html.twig' %}
+      {% endif %}
+      <div class="profile-section">
+         <div class="profile-header">
+            <div class="pheader-article">
+               <h1>Settings</h1>
+               <ul class="settings-tabs">
+                  <li><button class="setting-tab-btn select" data-type="account-tab" type="button">Account</button></li>
+                  <li><button class="setting-tab-btn" data-type="security-tab" type="button">Security</button></li>
+               </ul>
+            </div>
+         </div>
+         <div class="profile-article">
+            <div class="profile-body">
+               <form class="pbody-tab visible" data-type="account-tab">
+                  <div class="settings-table">
+                     <div class="st-iteRow">
+                        <div class="sitR-left">
+                           <div class="sitR-header">
+                              <h2>Preferences</h2>
+                              <p>General account preferences</p>
+                           </div>
+                        </div>
+                        <div class="sitR-right">
+                           <div class="settings-langRow">
+                              <div class="settings-label">Language</div>
+                              <div class="settingLangs">
+                                 <div class="selectLang notranslate" translate="no">
+                                    <span id="currenLanguage">English</span>
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                       <path d="m7 15 5 5 5-5"></path>
+                                       <path d="m7 9 5-5 5 5"></path>
+                                    </svg>
+                                 </div>
+                                 <ul class="settingsLangs-drop notranslate" translate="no">
+                                    <li class="select">
+                                       <span>English</span>
+                                       <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                          <path d="M20 6 9 17l-5-5"></path>
+                                       </svg>
+                                    </li>
+                                 </ul>
+                              </div>
+                           </div>
+                           <ul class="settings-groupList">
+                              <li>
+                                 <span class="sgL-left">
+                                    Order Notifications 
+                                    <div class="sgL-notification">
+                                       <div>When disabled, you will see fewer notifications for your orders.</div>
+                                       <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"  >
+                                          <circle cx="12" cy="12" r="10"></circle>
+                                          <path d="M12 16v-4"></path>
+                                          <path d="M12 8h.01"></path>
+                                       </svg>
+                                    </div>
+                                 </span>
+                                 <div class="checkbox-wrapper">
+                                    <input type="checkbox" id="orderNotification" {% if userSettings.order_notification %}checked{% endif %} name="order_notification">
+                                    <label class="checkbox-label" for="orderNotification"></label>
+                                 </div>
+                              </li>
+                              <li>
+                                 <span class="sgL-left">
+                                    Audio Notifications
+                                    <div class="sgL-notification">
+                                       <div>Play on audio notification after certain events.</div>
+                                       <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"   >
+                                          <circle cx="12" cy="12" r="10"></circle>
+                                          <path d="M12 16v-4"></path>
+                                          <path d="M12 8h.01"></path>
+                                       </svg>
+                                    </div>
+                                 </span>
+                                 <div class="checkbox-wrapper">
+                                    <input type="checkbox" id="autdioNotification" name="autdio_notification" {% if userSettings.audio_notification %}checked{% endif %}>
+                                    <label class="checkbox-label" for="autdioNotification"></label>
+                                 </div>
+                              </li>
+                              <li>
+                                 <span class="sgL-left">
+                                    Mask Balances & Info
+                                    <div class="sgL-notification">
+                                       <div>When enabled, balances and account info such as email adress wil be masked.</div>
+                                       <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"   >
+                                          <circle cx="12" cy="12" r="10"></circle>
+                                          <path d="M12 16v-4"></path>
+                                          <path d="M12 8h.01"></path>
+                                       </svg>
+                                    </div>
+                                 </span>
+                                 <div class="checkbox-wrapper">
+                                    <input type="checkbox" id="maskBalance" {% if userSettings.mask_balance %}checked{% endif %} name="mask_balance">
+                                    <label class="checkbox-label" for="maskBalance"></label>
+                                 </div>
+                              </li>
+                           </ul>
+                        </div>
+                     </div>
+                     <div class="st-iteRow">
+                        <div class="sitR-left">
+                           <div class="sitR-header">
+                              <h2>Leaderboards</h2>
+                              <p>Backpack leaderboard settings</p>
+                           </div>
+                        </div>
+                        <div class="sitR-right">
+                           <ul class="settings-groupList">
+                              <li class="column">
+                                 <span class="sgL-left">
+                                    Alias 
+                                    <div class="sgL-notification">
+                                       <div>This name will appear on leaderboards.</div>
+                                       <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"  >
+                                          <circle cx="12" cy="12" r="10"></circle>
+                                          <path d="M12 16v-4"></path>
+                                          <path d="M12 8h.01"></path>
+                                       </svg>
+                                    </div>
+                                 </span>
+                                 <p>{{user.email}}</p>
+                              </li>
+                              <li>
+                                 <span class="sgL-left">
+                                    Visibility
+                                    <div class="sgL-notification">
+                                       <div>Disabling hides your volume from leaderboards.</div>
+                                       <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"   >
+                                          <circle cx="12" cy="12" r="10"></circle>
+                                          <path d="M12 16v-4"></path>
+                                          <path d="M12 8h.01"></path>
+                                       </svg>
+                                    </div>
+                                 </span>
+                                 <div class="checkbox-wrapper">
+                                    <input type="checkbox" id="visibility" name="leaderboard_visibility" {% if userSettings.leaderboard_visibility %}checked{% endif %}>
+                                    <label class="checkbox-label" for="visibility"></label>
+                                 </div>
+                              </li>
+                           </ul>
+                        </div>
+                     </div>
+                     <div class="st-iteRow">
+                        <div class="sitR-left">
+                           <div class="sitR-header">
+                              <h2>Fees</h2>
+                              <p>Fee and volume settings</p>
+                           </div>
+                        </div>
+                        <div class="sitR-right">
+                           <ul class="settings-groupList">
+                              <li class="column">
+                                 <span class="sgL-left">
+                                    Spot Fee Tier 
+                                    <div class="sgL-notification">
+                                       <div>Your spot fee tier is determined by your spot trading volume. See the support page for more info.</div>
+                                       <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"  >
+                                          <circle cx="12" cy="12" r="10"></circle>
+                                          <path d="M12 16v-4"></path>
+                                          <path d="M12 8h.01"></path>
+                                       </svg>
+                                    </div>
+                                 </span>
+                                 <p>
+                                    Level 1 
+                                    <a href="#">
+                                       <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                          <path d="M21 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h6"></path>
+                                          <path d="m21 3-9 9"></path>
+                                          <path d="M15 3h6v6"></path>
+                                       </svg>
+                                    </a>
+                                 </p>
+                              </li>
+                              <li class="column">
+                                 <span class="sgL-left">
+                                    Futures Fee Tier
+                                    <div class="sgL-notification">
+                                       <div>Your futures fee tier is determined by your futures trading volume.</div>
+                                       <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"  >
+                                          <circle cx="12" cy="12" r="10"></circle>
+                                          <path d="M12 16v-4"></path>
+                                          <path d="M12 8h.01"></path>
+                                       </svg>
+                                    </div>
+                                 </span>
+                                 <p>
+                                    Level 1 
+                                    <a href="#">
+                                       <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                          <path d="M21 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h6"></path>
+                                          <path d="m21 3-9 9"></path>
+                                          <path d="M15 3h6v6"></path>
+                                       </svg>
+                                    </a>
+                                 </p>
+                              </li>
+                              <li class="column">
+                                 <span class="sgL-left">30 Day Spot Trading Volume</span>
+                                 <p>0,00 $</p>
+                              </li>
+                              <li class="column">
+                                 <span class="sgL-left">30 Day Futures Trading Volume</span>
+                                 <p>0,00 $</p>
+                              </li>
+                           </ul>
+                        </div>
+                     </div>
+                     <div class="st-iteRow">
+                        <div class="sitR-left">
+                           <div class="sitR-header">
+                              <h2>Contact Info</h2>
+                              <p>Add alternative contact info so we can reach you with important updates or exclusive benefits.</p>
+                           </div>
+                        </div>
+                        <div class="sitR-right">
+                           <ul class="settings-groupList">
+                              <li class="column">
+                                 <span class="sgL-left">Contact Platform</span>
+                                 <p data-type="contact-platform">{{ userSettings.contact_platform ?: 'None' }}</p>
+                                 <div class="contactPlatform-cell">
+                                    <div class="cPc-select">
+                                       <span>{{ userSettings.contact_platform ?: 'Telegram' }}</span>
+                                       <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                          <path d="m7 15 5 5 5-5"></path>
+                                          <path d="m7 9 5-5 5 5"></path>
+                                       </svg>
+                                    </div>
+                                    <ul class="cPc-droplist">
+                                       <li class="select">
+                                          <span>Telegram</span> 
+                                          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"   aria-hidden="true">
+                                             <path d="M20 6 9 17l-5-5"></path>
+                                          </svg>
+                                       </li>
+                                       <li><span>WhatsApp</span></li>
+                                       <li><span>Signal</span></li>
+                                       <li><span>WeChat</span></li>
+                                       <li><span>Phone Number</span></li>
+                                       <li><span>X (formerly Twitter)</span></li>
+                                    </ul>
+                                 </div>
+                              </li>
+                              <li class="column">
+                                 <span class="sgL-left">Contact Info</span>
+                                 <p data-type="contact-info">{{ userSettings.contact_info ?: 'None' }}</p>
+                                 <div class="contactInfo-cell">
+                                    <input type="text" value="{{ userSettings.contact_info ?: '' }}" placeholder="@username or phone number" class="contactinfo-input"/>
+                                 </div>
+                              </li>
+                           </ul>
+                           <div class="setting-action-row">
+                              <div class="sar-row"><button class="contact-edit">Edit</button></div>
+                              <div class="sar-row hide">
+                                 <button class="contact-cancel">Cancel</button>
+                                 <button class="contact-save">Save</button>
+                              </div>
+                           </div>
+                        </div>
+                     </div>
+                  </div>
+               </form>
+               <div class="pbody-tab" data-type="security-tab">
+                  <div class="security-article">
+                     <h2>Security</h2>
+                     <div class="security-group">
+                        <ul class="securityList">
+                           <li class="sL-item">
+                              <ul class="sLi-group">
+                                 <li class="sLig-labels">
+                                    <i>
+                                       <svg xmlns="http://www.w3.org/2000/svg" width="24" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                          <rect width="20" height="16" x="2" y="4" rx="2"></rect>
+                                          <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+                                       </svg>
+                                    </i>
+                                    <span>Email Authentication</span>
+                                 </li>
+                                 <li class="sLig-data">
+                                    <div class="sLigd-left">
+                                       <div class="sLig-status">
+                                          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="check">
+                                             <circle cx="12" cy="12" r="10"></circle>
+                                             <path d="m9 12 2 2 4-4"></path>
+                                          </svg>
+                                          <span>{{user.email}}</span>
+                                       </div>
+                                       <p>Your email will be used to send you important information regarding your account.</p>
+                                    </div>
+                                 </li>
+                              </ul>
+                           </li>
+                           {# <li class="sL-item">
+                              <ul class="sLi-group">
+                                 <li class="sLig-labels">
+                                    <i>
+                                       <svg xmlns="http://www.w3.org/2000/svg" width="24" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                          <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"></path>
+                                          <path d="M12 9v4"></path>
+                                          <path d="M12 17h.01"></path>
+                                       </svg>
+                                    </i>
+                                    <span>Identity Verification</span>
+                                 </li>
+                                 <li class="sLig-data">
+                                    <div class="sLigd-left">
+                                       <div class="sLig-status">
+                                          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                             <circle cx="12" cy="12" r="10"></circle>
+                                             <path d="M12 16v-4"></path>
+                                             <path d="M12 8h.01"></path>
+                                          </svg>
+                                          <span>Unverified</span>
+                                       </div>
+                                       <p>Verify your identity to trade</p>
+                                    </div>
+                                    <div class="sLigd-right">
+                                       <a href="#">Complete Identity Verification</a>
+                                    </div>
+                                 </li>
+                              </ul>
+                           </li> #}
+                           <li class="sL-item">
+                              <ul class="sLi-group">
+                                 <li class="sLig-labels">
+                                    <i>
+                                       <svg xmlns="http://www.w3.org/2000/svg" width="24" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" >
+                                          <rect width="18" height="11" x="3" y="11" rx="2" ry="2"></rect>
+                                          <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                                       </svg>
+                                    </i>
+                                    <span>Password</span>
+                                 </li>
+                                 <li class="sLig-data">
+                                    <div class="sLigd-left">
+                                       <div class="sLig-status">
+                                          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="check">
+                                             <circle cx="12" cy="12" r="10"></circle>
+                                             <path d="m9 12 2 2 4-4"></path>
+                                          </svg>
+                                          <span>Settings</span>
+                                       </div>
+                                       <p>Protect your account with a strong password</p>
+                                    </div>
+                                    <div class="sLigd-right">
+                                       <button class="change-pass">Change Password</button>
+                                    </div>
+                                 </li>
+                              </ul>
+                           </li>
+                           {# <li class="sL-item">
+                              <ul class="sLi-group">
+                                 <li class="sLig-labels">
+                                    <i>
+                                       <svg xmlns="http://www.w3.org/2000/svg" width="24" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" >
+                                          <rect width="18" height="11" x="3" y="11" rx="2" ry="2"></rect>
+                                          <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                                       </svg>
+                                    </i>
+                                    <span>2FA</span>
+                                 </li>
+                                 <li class="sLig-data">
+                                    <div class="sLigd-left">
+                                       <div class="sLig-status">
+                                          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                             <circle cx="12" cy="12" r="10"></circle>
+                                             <path d="M12 16v-4"></path>
+                                             <path d="M12 8h.01"></path>
+                                          </svg>
+                                          <span>Settings</span>
+                                       </div>
+                                       <p>Secure your account with two factor authentication.</p>
+                                    </div>
+                                    <div class="sLigd-right">
+                                       <button class="btn-2fa">Enable</button>
+                                    </div>
+                                 </li>
+                              </ul>
+                           </li> #}
+                        </ul>
+                     </div>
+                  </div>
+               </div>
+            </div>
+         </div>
+      </div>
+      <footer class="nomargin">
+         <div class="footer__article">
+            <div class="f-column_left">
+               <div class="logotype">Exchange</div>
+               <div class="f-bottom">
+                  <span class="copyright">Backpack Exchange © 2025</span>
+                  <div class="f-nav"><a href="#">Legal</a><a href="#">Privacy</a></div>
+               </div>
+            </div>
+            <div class="f-column_right">
+               <div class="fcr__nav-col">
+                  <div class="frc__nav-title">Company</div>
+                  <nav class="frc__nav-list">
+                     <a href="#">About</a>
+                     <a href="#">Careers</a>
+                     <a href="#">Contact</a>
+                  </nav>
+               </div>
+               <div class="fcr__nav-col">
+                  <div class="frc__nav-title">Help & Support</div>
+                  <nav class="frc__nav-list">
+                     <a href="#">Learn</a>
+                     <a href="#">Guide
+                     <a href="#">Support</a>
+                     <a href="#">Documentation</a>
+                  </nav>
+               </div>
+               <div class="social-list">
+                  <a href="#">
+                     <svg>
+                        <use xlink:href="/images/icons.svg#twiter"></use>
+                     </svg>
+                  </a>
+                  <a href="#">
+                     <svg>
+                        <use xlink:href="/images/icons.svg#discord"></use>
+                     </svg>
+                  </a>
+                  <a href="#">
+                     <svg>
+                        <use xlink:href="/images/icons.svg#in"></use>
+                     </svg>
+                  </a>
+                  <a href="#">
+                     <svg>
+                        <use xlink:href="/images/icons.svg#redit"></use>
+                     </svg>
+                  </a>
+               </div>
+            </div>
+         </div>
+      </footer>
+      <div class="modal">
+         <div class="modal__container modal-verify-email">
+            <div class="modal__body">
+               <div class="modal__inner">
+                  <div class="modal__header">
+                     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" >
+                        <path d="M22 13V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v12c0 1.1.9 2 2 2h8"></path>
+                        <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+                        <path d="m16 19 2 2 4-4"></path>
+                     </svg>
+                     <h2>Verify Your Email</h2>
+                  </div>
+                  <div class="subaccount-table">
+                     <p>Enter the 6-digit verification code sent to your email web@lexur-design.com to continue.</p>
+                     <div class="modal-item-cell">
+                        <div class="mic__body">
+                           <input type="text" value="" placeholder="Verification code">
+                        </div>
+                     </div>
+                     <div class="subacc-action">
+                        <button class="modal-action">Submit</button>
+                     </div>
+                  </div>
+               </div>
+            </div>
+         </div>
+         <div class="modal__container modal-change-pass">
+            <div class="modal__body">
+               <div class="modal__inner">
+                  <div class="modal__header">
+                     <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" alt="icon-password">
+                        <path d="M19 10h1a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V11a1 1 0 0 1 1-1h1V9a7 7 0 0 1 14 0v1ZM5 12v8h14v-8H5Zm6 2h2v4h-2v-4Zm6-4V9A5 5 0 0 0 7 9v1h10Z" fill="currentcolor"></path>
+                     </svg>
+                     <h2>Change Password</h2>
+                  </div>
+                  <div class="subaccount-table">
+                     <p>Please enter your current password and then confirm the new one.</p>
+                     <div class="modal-item-cell">
+                        <div class="mic__body">
+                           <input type="paswword" value="" placeholder="Old Password">
+                        </div>
+                     </div>
+                     <div class="modal-item-cell">
+                        <div class="mic__body">
+                           <input type="paswword" value="" placeholder="New Password">
+                        </div>
+                     </div>
+                     <div class="modal-item-cell">
+                        <div class="mic__body">
+                           <input type="paswword" value="" placeholder="Confirm New Password">
+                        </div>
+                     </div>
+                     <div class="subacc-action">
+                        <button class="modal-action">Save</button>
+                     </div>
+                  </div>
+               </div>
+            </div>
+         </div>
+         <div class="modal__container modal-subaccount">
+            <div class="modal__body">
+               <div class="modal__inner">
+                  <div class="modal__header">
+                     <h2>Add Subaccount</h2>
+                  </div>
+                  <div class="subaccount-table">
+                     <p>Use subaccounts to isolate margin and divide your portfolio. Each subaccount has separate wallets and transactions.</p>
+                     <div class="modal-item-cell">
+                        <div class="mic__body">
+                           <input type="text" value="" placeholder="Subaccount name">
+                        </div>
+                     </div>
+                     <div class="subacc-action">
+                        <button class="modal-action cancel">Cancel</button><button class="modal-action">Add Subaccount</button>
+                     </div>
+                  </div>
+               </div>
+            </div>
+         </div>
+         <div class="modal__container modal-deposit">
+            <div class="modal__body">
+               <div class="modal-select-crypto">
+                  <div class="msc__body">
+                     <div class="mscb-header">
+                        <i class="mscb-back">
+                           <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-left">
+                              <path d="m12 19-7-7 7-7"></path>
+                              <path d="M19 12H5"></path>
+                           </svg>
+                        </i>
+                        <h2>Select a token</h2>
+                     </div>
+                     <div class="mscb-search">
+                        <button class="mscb-btn">
+                           <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-search text-base-icon h-4 w-4">
+                              <circle cx="11" cy="11" r="8"></circle>
+                              <path d="m21 21-4.3-4.3"></path>
+                           </svg>
+                        </button>
+                        <input type="text" value="" placeholder="Search token" />
+                     </div>
+                     <ul class="msc-search-list">
+                        <li>
+                           <div class="mscs-crypto">
+                              <img src="/images/cryptocoins/usdt.webp" alt="" />
+                              <div class="mscs-c-name">
+                                 USDT <small>USDT</small>
+                              </div>
+                           </div>
+                           <div class="mscs-balance">9,5 <small>9,50 USD</small></div>
+                        </li>
+                        <li>
+                           <div class="mscs-crypto">
+                              <img src="/images/cryptocoins/eth.webp" alt="" />
+                              <div class="mscs-c-name">
+                                 ETH <small>ETH</small>
+                              </div>
+                           </div>
+                           <div class="mscs-balance">100 <small>100,50 USD</small></div>
+                        </li>
+                        <li>
+                           <div class="mscs-crypto">
+                              <img src="/images/cryptocoins/btc.png" alt="" />
+                              <div class="mscs-c-name">
+                                 BTC <small>BTC</small>
+                              </div>
+                           </div>
+                           <div class="mscs-balance">100 <small>100,50 USD</small></div>
+                        </li>
+                        <li>
+                           <div class="mscs-crypto">
+                              <img src="/images/cryptocoins/sol.webp" alt="" />
+                              <div class="mscs-c-name">
+                                 SOL <small>SOL</small>
+                              </div>
+                           </div>
+                           <div class="mscs-balance">100 <small>100,50 USD</small></div>
+                        </li>
+                        <li>
+                           <div class="mscs-crypto">
+                              <img src="/images/cryptocoins/link.svg" alt="" />
+                              <div class="mscs-c-name">
+                                 LINK <small>LINK</small>
+                              </div>
+                           </div>
+                           <div class="mscs-balance">100 <small>100,50 USD</small></div>
+                        </li>
+                     </ul>
+                  </div>
+               </div>
+               <div class="modal__inner">
+                  <div class="modal__header">
+                     <h2>Deposit</h2>
+                     <div class="modal__tabs">
+                        <button class="external select">External</button>
+                        <button class="subaccounts">Subaccounts</button>
+                     </div>
+                  </div>
+                  <div class="external-tab visible">
+                     <div class="modal-item-cell">
+                        <div class="mic__top"><span class="mic__label">Asset</span></div>
+                        <div class="mic__body">
+                           <div class="mic-select-crypto fullsize"><img src="/images/cryptocoins/usdt.webp" alt="" /> USDT</div>
+                        </div>
+                     </div>
+                     <div class="modal-item-cell">
+                        <div class="mic__top"><span class="mic__label">Network</span></div>
+                        <div class="mic__body">
+                           <div class="mic__selected"><span>Solana</span></div>
+                           <ul class="mic-drop-list">
+                              <li>Solana</li>
+                              <li>Etherium</li>
+                           </ul>
+                        </div>
+                     </div>
+                     <div class="qurecode-table">
+                        <div class="qure-img"><img src="/images/qurecode.png" alt="" /></div>
+                        <div class="qr-adress"><em>5xkY</em>cvt3G5CgC53fyki88k9JTar4Snwb4qA3CWVh<em>Rbsy</em></div>
+                     </div>
+                     <div class="attention-cell">
+                        <p>This address is for MELANIA on Solana only. Do not send any other crypto, or it may be lost and unretrievable.</p>
+                     </div>
+                     <div class="modal-item-cell">
+                        <button class="modal-action copy-adress">Copy address</button>
+                     </div>
+                  </div>
+                  <div class="subaccounts-tab">
+                     <div class="modal-item-cell">
+                        <div class="mic__top"><span class="mic__label">Amount</span> <span class="mic__right">Transferable: 9.5 USDT</span></div>
+                        <div class="mic__body">
+                           <input type="number" value="9.5" placeholder="">
+                           <div class="mic-select-crypto"><img src="/images/cryptocoins/usdt.webp" alt=""> USDT</div>
+                        </div>
+                     </div>
+                     <div class="modal-item-cell">
+                        <div class="mic__top"><span class="mic__label">From</span><span class="mic__right">Add memo</span></div>
+                        <div class="mic__body">
+                           <div class="mic__selected"><span>Main</span><span class="mic__amount">9.5 USDT</span></div>
+                           <ul class="mic-drop-list">
+                              <li>Main <span class="mic__amount">9.5 USDT</span></li>
+                              <li>Test <span class="mic__amount">0 USDT</span></li>
+                           </ul>
+                        </div>
+                     </div>
+                     <div class="modal-item-cell">
+                        <div class="mic__top"><span class="mic__label">To</span></div>
+                        <div class="mic__body">
+                           <div class="mic__selected"><span>Main</span><span class="mic__amount">9.5 USDT</span></div>
+                           <ul class="mic-drop-list">
+                              <li>Main <span class="mic__amount">9.5 USDT</span></li>
+                              <li>Test <span class="mic__amount">0 USDT</span></li>
+                           </ul>
+                        </div>
+                     </div>
+                     <div class="modal-item-cell">
+                        <button class="modal-action">Continue</button>
+                     </div>
+                  </div>
+               </div>
+            </div>
+         </div>
+         <div class="modal__container modal-withdraw">
+            <div class="modal__body">
+               <div class="modal-select-crypto">
+                  <div class="msc__body">
+                     <div class="mscb-header">
+                        <i class="mscb-back">
+                           <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-left">
+                              <path d="m12 19-7-7 7-7"></path>
+                              <path d="M19 12H5"></path>
+                           </svg>
+                        </i>
+                        <h2>Select a token</h2>
+                     </div>
+                     <div class="mscb-search">
+                        <button class="mscb-btn">
+                           <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-search text-base-icon h-4 w-4">
+                              <circle cx="11" cy="11" r="8"></circle>
+                              <path d="m21 21-4.3-4.3"></path>
+                           </svg>
+                        </button>
+                        <input type="text" value="" placeholder="Search token" />
+                     </div>
+                     <ul class="msc-search-list">
+                        <li>
+                           <div class="mscs-crypto">
+                              <img src="/images/cryptocoins/usdt.webp" alt="" />
+                              <div class="mscs-c-name">
+                                 USDT <small>USDT</small>
+                              </div>
+                           </div>
+                           <div class="mscs-balance">9,5 <small>9,50 USD</small></div>
+                        </li>
+                        <li>
+                           <div class="mscs-crypto">
+                              <img src="/images/cryptocoins/eth.webp" alt="" />
+                              <div class="mscs-c-name">
+                                 ETH <small>ETH</small>
+                              </div>
+                           </div>
+                           <div class="mscs-balance">100 <small>100,50 USD</small></div>
+                        </li>
+                        <li>
+                           <div class="mscs-crypto">
+                              <img src="/images/cryptocoins/btc.png" alt="" />
+                              <div class="mscs-c-name">
+                                 BTC <small>BTC</small>
+                              </div>
+                           </div>
+                           <div class="mscs-balance">100 <small>100,50 USD</small></div>
+                        </li>
+                        <li>
+                           <div class="mscs-crypto">
+                              <img src="/images/cryptocoins/sol.webp" alt="" />
+                              <div class="mscs-c-name">
+                                 SOL <small>SOL</small>
+                              </div>
+                           </div>
+                           <div class="mscs-balance">100 <small>100,50 USD</small></div>
+                        </li>
+                        <li>
+                           <div class="mscs-crypto">
+                              <img src="/images/cryptocoins/link.svg" alt="" />
+                              <div class="mscs-c-name">
+                                 LINK <small>LINK</small>
+                              </div>
+                           </div>
+                           <div class="mscs-balance">100 <small>100,50 USD</small></div>
+                        </li>
+                     </ul>
+                  </div>
+               </div>
+               <div class="modal__inner">
+                  <div class="modal__header">
+                     <h2>Withdraw</h2>
+                     <div class="modal__tabs">
+                        <button class="external select">External</button>
+                        <button class="subaccounts">Subaccounts</button>
+                     </div>
+                  </div>
+                  <div class="external-tab visible">
+                     <div class="modal-item-cell">
+                        <div class="mic__top"><span class="mic__label">Amount</span> <span class="mic__right">Transferable: 9.5 USDT</span></div>
+                        <div class="mic__body">
+                           <input type="number" value="9.5" placeholder="" />
+                           <div class="mic-select-crypto"><img src="/images/cryptocoins/usdt.webp" alt="" /> USDT</div>
+                        </div>
+                     </div>
+                     <div class="modal-item-cell">
+                        <div class="mic__top"><span class="mic__label">Network</span></div>
+                        <div class="mic__body">
+                           <div class="mic__selected"><span>Solana</span></div>
+                           <ul class="mic-drop-list">
+                              <li>Solana</li>
+                              <li>Etherium</li>
+                           </ul>
+                        </div>
+                     </div>
+                     <div class="modal-item-cell">
+                        <div class="mic__top"><span class="mic__label">From</span><span class="mic__right">Add memo</span></div>
+                        <div class="mic__body">
+                           <div class="mic__selected"><span>Main</span><span class="mic__amount">9.5 USDT</span></div>
+                           <ul class="mic-drop-list">
+                              <li>Main <span class="mic__amount">9.5 USDT</span></li>
+                              <li>Test <span class="mic__amount">0 USDT</span></li>
+                           </ul>
+                        </div>
+                     </div>
+                     <div class="modal-item-cell">
+                        <div class="mic__top"><span class="mic__label">To</span> <span class="mic__right">Address book</span></div>
+                        <div class="mic__body">
+                           <textarea class="mic__adress"></textarea>
+                           <button id="past__adress">Paste</button>
+                        </div>
+                     </div>
+                     <ul class="modal-withdraw-list">
+                        <li>
+                           <span>
+                              Platform fee
+                              <svg width="13" height="13" viewBox="0 0 13 13" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                 <g clip-path="url(#clip0_9_5493)">
+                                    <path d="M6.76044 11.5C9.52186 11.5 11.7604 9.26142 11.7604 6.5C11.7604 3.73858 9.52186 1.5 6.76044 1.5C3.99901 1.5 1.76044 3.73858 1.76044 6.5C1.76044 9.26142 3.99901 11.5 6.76044 11.5Z" stroke="#75798A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M6.76044 8.5V6.5" stroke="#75798A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M6.76044 4.5H6.76544" stroke="#75798A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                 </g>
+                                 <defs>
+                                    <clipPath id="clip0_9_5493">
+                                       <rect width="12" height="12" fill="white" transform="translate(0.760437 0.5)"/>
+                                    </clipPath>
+                                 </defs>
+                              </svg>
+                           </span>
+                           <strong>1.3 MELANIA</strong>
+                        </li>
+                        <li><span>Total</span><strong>-</strong></li>
+                     </ul>
+                     <div class="modal-item-cell">
+                        <button class="modal-action">Continue</button>
+                     </div>
+                  </div>
+                  <div class="subaccounts-tab">
+                     <div class="modal-item-cell">
+                        <div class="mic__top"><span class="mic__label">From</span><span class="mic__right">Add memo</span></div>
+                        <div class="mic__body">
+                           <div class="mic__selected"><span>Main</span><span class="mic__amount">9.5 USDT</span></div>
+                           <ul class="mic-drop-list">
+                              <li>Main <span class="mic__amount">9.5 USDT</span></li>
+                              <li>Test <span class="mic__amount">0 USDT</span></li>
+                           </ul>
+                        </div>
+                     </div>
+                     <div class="modal-item-cell">
+                        <div class="mic__top"><span class="mic__label">To</span></div>
+                        <div class="mic__body">
+                           <div class="mic__selected"><span>Main</span><span class="mic__amount">9.5 USDT</span></div>
+                           <ul class="mic-drop-list">
+                              <li>Main <span class="mic__amount">9.5 USDT</span></li>
+                              <li>Test <span class="mic__amount">0 USDT</span></li>
+                           </ul>
+                        </div>
+                     </div>
+                     <div class="modal-item-cell">
+                        <button class="modal-action">Continue</button>
+                     </div>
+                  </div>
+               </div>
+            </div>
+         </div>
+         <div class="close-modal"></div>
+      </div>
+      <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+      <script src="/js/slick.min.js"></script>  
+      <script>
+         $(document).ready(function() {
+            // Сохраняем исходные значения для отмены изменений
+            let originalValues = {
+                platform: $('[data-type="contact-platform"]').text(),
+                info: $('[data-type="contact-info"]').text(),
+                selectedPlatform: $('.cPc-droplist li.select').text().trim(),
+                inputValue: $('.contactinfo-input').val()
+            };
+
+            // Инициализация: устанавливаем правильный выбор в выпадающем списке
+            function initializeContactSelection() {
+                const currentPlatform = $('[data-type="contact-platform"]').text().trim();
+                if (currentPlatform && currentPlatform !== 'None') {
+                    // Убираем выделение у всех элементов
+                    $('.cPc-droplist li').removeClass('select');
+                    // Находим и выделяем нужный элемент
+                    $('.cPc-droplist li').each(function() {
+                        if ($(this).find('span').text().trim() === currentPlatform) {
+                            $(this).addClass('select');
+                        }
+                    });
+                    // Обновляем текст в селекторе
+                    $('.cPc-select span').text(currentPlatform);
+                    // Обновляем placeholder в input
+                    updateInputPlaceholder(currentPlatform);
+                }
+            }
+
+            // Вызываем инициализацию при загрузке
+            initializeContactSelection();
+         
+            // Обработчик кнопки Edit
+            $('.contact-edit').click(function(e) {
+                e.preventDefault();
+                
+                // Скрываем кнопку Edit (добавляем hide её родителю)
+                $(this).closest('.sar-row').addClass('hide');
+                // Показываем кнопки Cancel/Save (удаляем hide у их родителя)
+                $(this).closest('.setting-action-row').find('.sar-row').not($(this).closest('.sar-row')).removeClass('hide');
+                
+                // Показываем поля ввода
+                $('[data-type="contact-platform"], [data-type="contact-info"]').hide();
+                $('.contactPlatform-cell, .contactInfo-cell').addClass('visible');
+                
+                // Устанавливаем текущее значение в input
+                const currentInfo = $('[data-type="contact-info"]').text();
+                $('.contactinfo-input').val(currentInfo === 'None' ? '' : currentInfo);
+                
+                // Обновляем оригинальные значения
+                originalValues = {
+                    platform: $('[data-type="contact-platform"]').text(),
+                    info: $('[data-type="contact-info"]').text(),
+                    selectedPlatform: $('.cPc-droplist li.select').text().trim(),
+                    inputValue: currentInfo === 'None' ? '' : currentInfo
+                };
+            });
+         
+            // Обработчик кнопки Cancel
+            $('.contact-cancel').click(function(e) {
+                e.preventDefault();
+                
+                // Восстанавливаем оригинальные значения
+                $('[data-type="contact-platform"]').text(originalValues.platform).show();
+                $('[data-type="contact-info"]').text(originalValues.info).show();
+                $('.contactinfo-input').val(originalValues.inputValue);
+                
+                // Восстанавливаем выбранную платформу
+                $('.cPc-droplist li').removeClass('select');
+                $('.cPc-droplist li').each(function() {
+                    if ($(this).find('span').text().trim() === originalValues.selectedPlatform) {
+                        $(this).addClass('select');
+                        $('.cPc-select span').text(originalValues.selectedPlatform);
+                        updateInputPlaceholder(originalValues.selectedPlatform);
+                    }
+                });
+                
+                // Скрываем поля ввода
+                $('.contactPlatform-cell, .contactInfo-cell').removeClass('visible');
+                $('.cPc-select').removeClass('check');
+                $('.cPc-droplist').removeClass('visible');
+                
+                // Переключаем кнопки
+                $('.sar-row').addClass('hide');
+                $('.setting-action-row').find('.sar-row:has(.contact-edit)').removeClass('hide');
+            });
+         
+            // Обработчик кнопки Save
+            $('.contact-save').click(function(e) {
+                e.preventDefault();
+                
+                // Получаем выбранные значения
+                const platform = $('.cPc-select span').text().trim();
+                const info = $('.contactinfo-input').val().trim();
+                
+                // Обновляем данные
+                $('[data-type="contact-platform"]').text(platform).show();
+                $('[data-type="contact-info"]').text(info || 'None').show();
+                
+                // Скрываем поля ввода
+                $('.contactPlatform-cell, .contactInfo-cell').removeClass('visible');
+                $('.cPc-select').removeClass('check');
+                $('.cPc-droplist').removeClass('visible');
+                
+                // Переключаем кнопки
+                $('.sar-row').addClass('hide');
+                $('.setting-action-row').find('.sar-row:has(.contact-edit)').removeClass('hide');
+                
+                // Обновляем оригинальные значения
+                originalValues = {
+                    platform: platform,
+                    info: info || 'None',
+                    selectedPlatform: $('.cPc-droplist li.select').text().trim(),
+                    inputValue: info
+                };
+
+                // Автоотправка формы с контактными данными
+                submitContactData(platform, info);
+            });
+         
+            // Обработчик выбора платформы
+            $('.cPc-select').click(function(e) {
+                e.stopPropagation();
+                e.preventDefault();
+                $(this).toggleClass('check');
+                $('.cPc-droplist').toggleClass('visible');
+            });
+         
+            // Обработчик выбора элемента из списка
+            $('.cPc-droplist li').click(function(e) {
+                e.stopPropagation();
+                e.preventDefault();
+                
+                // Удаляем выделение у всех элементов
+                $('.cPc-droplist li').removeClass('select');
+                // Выделяем текущий элемент
+                $(this).addClass('select');
+                
+                // Обновляем выбранную платформу
+                const platform = $(this).find('span').text().trim();
+                $('.cPc-select span').text(platform);
+                
+                // Обновляем placeholder в input
+                updateInputPlaceholder(platform);
+                
+                // Закрываем выпадающий список
+                $('.cPc-select').removeClass('check');
+                $('.cPc-droplist').removeClass('visible');
+            });
+         
+            // Закрытие выпадающего списка при клике вне его области
+            $(document).click(function() {
+                $('.cPc-select').removeClass('check');
+                $('.cPc-droplist').removeClass('visible');
+            });
+         
+            // Предотвращаем закрытие при клике внутри выпадающего списка
+            $('.cPc-droplist').click(function(e) {
+                e.stopPropagation();
+            });
+         
+            // Функция для обновления placeholder в input
+            function updateInputPlaceholder(platform) {
+                let placeholder = '';
+                
+                switch(platform) {
+                    case 'Telegram':
+                    case 'X (formerly Twitter)':
+                        placeholder = '@username or phone number';
+                        break;
+                    case 'WhatsApp':
+                    case 'Phone Number':
+                        placeholder = 'Phone number';
+                        break;
+                    case 'Signal':
+                        placeholder = 'Username or phone number';
+                        break;
+                    case 'WeChat':
+                        placeholder = 'WeChat ID';
+                        break;
+                    default:
+                        placeholder = '';
+                }
+                
+                $('.contactinfo-input').attr('placeholder', placeholder);
+            }
+
+            // Функция для автоотправки контактных данных
+            function submitContactData(platform, info) {
+                const data = {
+                    contact_platform: platform,
+                    contact_info: info
+                };
+
+                $.ajax({
+                    url: '/api/settings/contact',
+                    method: 'POST',
+                    data: JSON.stringify(data),
+                    contentType: 'application/json',
+                    success: function(response) {
+                        if (response.status === 'success') {
+                            showNotification('Contact info saved successfully');
+                        } else {
+                            showNotification('Error saving contact info', true);
+                        }
+                    },
+                    error: function() {
+                        showNotification('Error saving contact info', true);
+                    }
+                });
+            }
+
+            // Функция для показа уведомлений
+            function showNotification(message, isError = false) {
+                const notificationClass = isError ? 'error-notification' : 'success-notification';
+                const $notification = $(`<div class="${notificationClass}">${message}</div>`);
+                $('body').append($notification);
+                
+                setTimeout(() => {
+                    $notification.fadeOut(300, () => $notification.remove());
+                }, 3000);
+            }
+         });
+
+         // Автоотправка настроек при изменении чекбоксов
+         $(document).ready(function() {
+            let settingsTimeout;
+
+            function submitSettings() {
+                const settings = {
+                    order_notification: $('#orderNotification').is(':checked'),
+                    audio_notification: $('#autdioNotification').is(':checked'),
+                    mask_balance: $('#maskBalance').is(':checked'),
+                    leaderboard_visibility: $('#visibility').is(':checked')
+                };
+
+                $.ajax({
+                    url: '/api/settings/preferences',
+                    method: 'POST',
+                    data: JSON.stringify(settings),
+                    contentType: 'application/json',
+                    success: function(response) {
+                        if (response.status === 'success') {
+                            showNotification('Settings saved successfully');
+                        } else {
+                            showNotification('Error saving settings', true);
+                        }
+                    },
+                    error: function() {
+                        showNotification('Error saving settings', true);
+                    }
+                });
+            }
+
+            // Обработчик изменения чекбоксов с задержкой
+            $('input[type="checkbox"]').on('change', function() {
+                clearTimeout(settingsTimeout);
+                settingsTimeout = setTimeout(submitSettings, 1000); // Задержка 1 секунда
+            });
+
+            // Функция для показа уведомлений
+            function showNotification(message, isError = false) {
+                const notificationClass = isError ? 'error-notification' : 'success-notification';
+                const $notification = $(`<div class="${notificationClass}">${message}</div>`);
+                $('body').append($notification);
+                
+                setTimeout(() => {
+                    $notification.fadeOut(300, () => $notification.remove());
+                }, 3000);
+            }
+         });
+
+         // Функция для переключения табов
+         $(document).ready(function() {
+            function switchTab(tabType) {
+                // Убираем класс 'select' у всех кнопок
+                $('.setting-tab-btn').removeClass('select');
+                // Добавляем класс 'select' только выбранной кнопке
+                $(`.setting-tab-btn[data-type="${tabType}"]`).addClass('select');
+                
+                // Скрываем все табы
+                $('.pbody-tab').removeClass('visible');
+                // Показываем только выбранный таб
+                $(`.pbody-tab[data-type="${tabType}"]`).addClass('visible');
+            }
+            
+            // Обработчик клика на кнопки табов
+            $('.setting-tab-btn').click(function() {
+                const tabType = $(this).data('type');
+                switchTab(tabType);
+            });
+            
+            // По умолчанию показываем первый таб
+            switchTab('account-tab');
+         });
+
+         // Обработчик клика по кнопке смены пароля
+         $(document).ready(function() {
+            $('.change-pass').click(function(e) {
+                e.preventDefault();
+                e.stopPropagation();
+                
+                // Показываем основное модальное окно и окно смены пароля
+                $('.modal').addClass('visible');
+                $('.modal-change-pass').addClass('visible');
+            });
+         });
+
+         // Обработчик клика по кнопке 2FA
+         $(document).ready(function() {
+            $('.btn-2fa').click(function(e) {
+                e.preventDefault();
+                
+                // Показываем основное модальное окно и окно верификации email
+                $('.modal').addClass('visible');
+                $('.modal-verify-email').addClass('visible');
+            });
+         });
+
+         // Общий обработчик для закрытия модальных окон
+         $(document).ready(function() {
+            // Закрытие модальных окон при клике на оверлей
+            $(document).on('click', '.close-modal', function() {
+                $('.modal').removeClass('visible');
+                $('.modal-change-pass').removeClass('visible');
+                $('.modal-verify-email').removeClass('visible');
+            });
+         
+            // Предотвращаем закрытие при клике внутри модального окна
+            $(document).on('click', '.modal__body', function(e) {
+                e.stopPropagation();
+            });
+         });
+
+      
+
+
+          $(document).ready(function() {
+                  // Обработчик клика на .user-name
+                  $(document).on('click', '.user-name', function(e) {
+                    e.stopPropagation(); // Останавливаем всплытие
+                    // Находим связанное меню
+                    var dropNav = $(this).closest('.user-menu').find('.user__drop-nav');
+                    // Переключаем класс visible
+                    dropNav.toggleClass('visible');
+                    // Закрываем все другие открытые меню
+                    $('.user__drop-nav').not(dropNav).removeClass('visible');
+                  });
+                  // Обработчик клика в любом месте документа
+                  $(document).on('click', function(e) {
+                    // Если клик был не по .user-name и не внутри .user-menu
+                    if (!$(e.target).closest('.user-name').length && !$(e.target).closest('.user__drop-nav').length) {
+                      // Скрываем все выпадающие меню
+                      $('.user__drop-nav').removeClass('visible');
+                    }
+                  });
+                  // Предотвращаем закрытие при клике внутри меню
+                  $(document).on('click', '.user__drop-nav', function(e) {
+                    e.stopPropagation();
+                  });
+                });
+
+// === ЯЗЫК: Открытие/закрытие и выбор ===
+$(document).ready(function() {
+    // Открытие/закрытие выпадающего списка языков
+    $('.selectLang').click(function(e) {
+        e.stopPropagation();
+        $(this).toggleClass('open');
+        $('.settingsLangs-drop').toggleClass('visible');
+    });
+
+    // Выбор языка из списка
+    $('.settingsLangs-drop li').click(function(e) {
+        e.stopPropagation();
+        // Удаляем выделение у всех
+        $('.settingsLangs-drop li').removeClass('select');
+        // Выделяем выбранный
+        $(this).addClass('select');
+        // Обновляем отображаемый язык
+        var lang = $(this).find('span').text();
+        $('#currenLanguage').text(lang);
+        // Закрываем дропдаун
+        $('.selectLang').removeClass('open');
+        $('.settingsLangs-drop').removeClass('visible');
+        // TODO: здесь можно добавить ajax для сохранения выбранного языка
+    });
+
+    // Закрытие выпадающего списка при клике вне его
+    $(document).click(function() {
+        $('.selectLang').removeClass('open');
+        $('.settingsLangs-drop').removeClass('visible');
+    });
+
+    // Предотвращаем закрытие при клике внутри выпадающего списка
+    $('.settingsLangs-drop').click(function(e) {
+        e.stopPropagation();
+    });
+});
+      </script>
+      <script type="text/javascript" src="/js/translator.js" defer></script>
+
+   </body>
+</html>

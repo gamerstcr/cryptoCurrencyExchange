@@ -1,0 +1,949 @@
+ <!-- Форма торгового терминала -->
+<form class="trade-sidebar" action-url="/api/spot" http-method="POST" captcha="false" modal="alertify">
+    <input type="hidden" name="pair" value="{{ selected_pair|upper }}">
+    <input type="hidden" name="order_type" id="order_type" value="buy">
+    <input type="hidden" name="order_market" id="order_market" value="false">
+    <div class="trade-action-table">
+    <div class="tat-inner">
+        <div class="tat-action-row">
+        <button class="trade-buy check" type="button">Buy</button>
+        <button class="trade-sell" type="button">Sell</button>
+        </div>
+        <div class="tat-tab-table">
+        <div class="tat__tabs">
+            <button class="tat__tab-btn check" data-type="tat__tab01" type="button">Limit</button>
+            <button class="tat__tab-btn" data-type="tat__tab02" type="button">Market</button>
+            {# <button class="tat__tab-btn" data-type="tat__tab03" type="button">Conditional</button> #}
+        </div>
+        <div class="tat-tabs-body">
+            <div class="tat-tab-article visible" data-type="tat__tab01">
+            <div class="tat-action-table">
+                <div class="tat-action-balance">
+                Balance 
+                <span class="tat-balance buy_balance" 
+                    data-sell-balance="{% if balances_data.balances[selected_pair|split('_')[0]|upper] %}{{ balances_data.balances[selected_pair|split('_')[0]|upper] }}{% else %}0{% endif %}"
+                    data-buy-balance="{% if balances_data.balances[selected_pair|split('_')[1]|upper] %}{{ balances_data.balances[selected_pair|split('_')[1]|upper] }}{% else %}0{% endif %}"
+                    data-sell-currency="{{ selected_pair|split('_')[0]|upper }}"
+                    data-buy-currency="{{ selected_pair|split('_')[1]|upper }}"
+                >
+                    {% if balances_data.balances[selected_pair|split('_')[1]|upper] %}
+                    {{ balances_data.balances[selected_pair|split('_')[1]|upper] }}
+                    {% else %}
+                    0
+                    {% endif %}
+                    {{ selected_pair|split('_')[1]|upper }}
+                </span>
+                </div>
+                <div class="tat-action-cell">
+                <div class="tat-a-top-row">
+                    <div class="tat-a-label">Price</div>
+                    {# <div class="tat-change">
+                    <button class="tat-mid">Mid</button>
+                    <button class="tat-bbo">BBO</button>
+                    </div> #}
+                </div>
+                <div class="tat-area-item">
+                    <input type="number" value="" placeholder="0" class="tat-input" id="price_input" name="limit_order_price" step="any" />
+                    <div class="tat-item-coin">
+                    <img src="/images/cryptocoins/{{ selected_pair|split('_')[1]|upper }}.svg" alt="" />
+                    </div>
+                </div>
+                </div>
+                {# <div class="tat-action-cell">
+                <div class="tat-a-top-row">
+                    <div class="tat-a-label">Limit price</div>
+                </div>
+                <div class="tat-area-item">
+                    <input type="number" value="0" class="tat-input" />
+                    <div class="tat-item-coin">
+                    <img src="/images/cryptocoins/{{ selected_pair|split('_')[0]|upper }}.svg" alt="" />
+                    </div>
+                </div>
+                </div> #}
+                <div class="tat-action-cell">
+                <div class="tat-a-top-row">
+                    <div class="tat-a-label">Quantity</div>
+                </div>
+                <div class="tat-area-item">
+                    <input type="number" value="" placeholder="0" class="tat-input" id="quantity_input" name="limit_order_quantity" step="any" />
+                    <div class="tat-item-coin">
+                    <img src="/images/cryptocoins/{{ selected_pair|split('_')[0]|upper }}.svg" alt="" />
+                    </div>
+                </div>
+                </div>
+                <!-- Limit Quantity Slider -->
+                <div class="tat-change-row">
+                <div class="tat-change-line">
+                    <div class="tatc-line">
+                    <div class="changer-line"></div>
+                    <button class="change-dot" type="button"></button>
+                    <i class="tatc-dot"></i>
+                    <i class="tatc-dot"></i>
+                    <i class="tatc-dot"></i>
+                    <i class="tatc-dot"></i>
+                    <i class="tatc-dot"></i>
+                    </div>
+                    <input type="hidden" class="balance_percentage_slider" name="limit_balance_percentage_slider" value="0">
+                </div>
+                <div class="tat-change-labels">
+                    <span>0%</span>
+                    <span>100%</span>
+                </div>
+                </div>
+                <div class="tat-action-cell">
+                <div class="tat-a-top-row">
+                    <div class="tat-a-label">Order Value</div>
+                </div>
+                <div class="tat-area-item">
+                    <input type="number" value="" placeholder="0" class="tat-input" id="total_input" name="limit_order_value" step="any" />
+                    <div class="tat-item-coin">
+                    <img src="/images/cryptocoins/{{ selected_pair|split('_')[1]|upper }}.svg" alt="" />
+                    </div>
+                </div>
+                </div>
+            </div>
+            </div>
+            <div class="tat-tab-article" data-type="tat__tab02">
+            <div class="tat-action-table">
+                <div class="tat-action-balance">
+                Balance 
+                <span class="tat-balance">
+                    {% if balances_data.balances[selected_pair|split('_')[1]|upper] %}
+                    {{ balances_data.balances[selected_pair|split('_')[1]|upper] }}
+                    {% else %}
+                    0
+                    {% endif %}
+                    {{ selected_pair|split('_')[1]|upper }}
+                </span>
+                </div>
+                <div class="tat-action-cell">
+                <div class="tat-a-top-row">
+                    <div class="tat-a-label">
+                    <span>Quantity <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-left-right text-med-emphasis ml-1 h-4 w-4">
+                        <path d="M8 3 4 7l4 4"></path>
+                        <path d="M4 7h16"></path>
+                        <path d="m16 21 4-4-4-4"></path>
+                        <path d="M20 17H4"></path>
+                        </svg>
+                    </span>
+                    <span id="market_total">≈ 0.0 USDC</span>
+                    </div>
+                </div>
+                <div class="tat-area-item">
+                    <input type="hidden" value="" id="market_order_second_currency_amount_input" name="market_order_second_currency_value">
+
+                    <input type="number" value="" placeholder="0" class="tat-input" id="market_amount_input" name="market_order_value" step="any">
+                    <div class="tat-item-coin">
+                    <img src="/images/cryptocoins/{{ selected_pair|split('_')[0]|upper }}.svg" alt="">
+                    </div>
+                </div>
+                </div>
+                <!-- Market Quantity Slider -->
+                <div class="tat-change-row">
+                <div class="tat-change-line">
+                    <div class="tatc-line">
+                    <div class="changer-line"></div>
+                    <button class="change-dot" type="button"></button>
+                    <i class="tatc-dot"></i>
+                    <i class="tatc-dot"></i>
+                    <i class="tatc-dot"></i>
+                    <i class="tatc-dot"></i>
+                    <i class="tatc-dot"></i>
+                    </div>
+                    <input type="hidden" class="balance_percentage_slider" name="market_balance_percentage_slider" value="0">
+                </div>
+                <div class="tat-change-labels">
+                    <span>0%</span>
+                    <span>100%</span>
+                </div>
+                </div>
+                <div class="tat-change-labels">
+                <span>Max Slippage</span>
+                <div class="tat-change">
+                    <button class="tatc-percent">2%</button>
+                </div>
+                </div>
+            </div>
+            </div>
+            <div class="tat-tab-article" data-type="tat__tab03">
+            <div class="tat-action-table">
+                <div class="tat-action-balance">Balance <span class="tat-balance">0 USDC</span>
+                </div>
+                <div class="tat-action-cell">
+                <div class="tat-a-top-row">
+                    <div class="tat-a-label">Price</div>
+                </div>
+                <div class="tat-area-item">
+                    <input type="number" value="0" class="tat-input">
+                    <div class="tat-item-coin">
+                    <img src="images/cryptocoins/eth.webp" alt="">
+                    </div>
+                </div>
+                </div>
+                <div class="tat-action-cell">
+                <div class="tat-a-top-row">
+                    <div class="tat-a-label">Limit price</div>
+                </div>
+                <div class="tat-area-item">
+                    <input type="number" value="0" class="tat-input">
+                    <div class="tat-item-coin">
+                    <img src="images/cryptocoins/usdc.webp" alt="">
+                    </div>
+                </div>
+                </div>
+                <div class="tat-action-cell">
+                <div class="tat-a-top-row">
+                    <div class="tat-a-label">Quantity</div>
+                </div>
+                <div class="tat-area-item">
+                    <input type="number" value="0" class="tat-input">
+                    <div class="tat-item-coin">
+                    <img src="images/cryptocoins/btc.png" alt="">
+                    </div>
+                </div>
+                </div>
+                <div class="tat-change-row">
+                <div class="tat-change-line">
+                    <div class="tatc-line">
+                    <div class="changer-line"></div>
+                    <button class="change-dot" type="button"></button>
+                    <i class="tatc-dot"></i>
+                    <i class="tatc-dot"></i>
+                    <i class="tatc-dot"></i>
+                    <i class="tatc-dot"></i>
+                    <i class="tatc-dot"></i>
+                    </div>
+                </div>
+                <div class="tat-change-labels">
+                    <span>0%</span>
+                    <span>100%</span>
+                </div>
+                </div>
+                <div class="tat-action-cell">
+                <div class="tat-a-top-row">
+                    <div class="tat-a-label">Order Value</div>
+                </div>
+                <div class="tat-area-item">
+                    <input type="number" value="0" class="tat-input">
+                    <div class="tat-item-coin">
+                    <img src="images/cryptocoins/usdc.webp" alt="">
+                    </div>
+                </div>
+                </div>
+            </div>
+            </div>
+        </div>
+        {% if user.id %}
+            <!-- Пользователь авторизован -->
+            <div class="tat-bottom-action">
+                <div class="tatb-action">
+                    <button id="tatb-button" type="submit">Buy</button>
+                </div>
+            </div>
+        {% else %}
+            <!-- Пользователь не авторизован -->
+            <div class="tatb-action">
+                <a href="/signup">Sign up to trade</a>
+                <a href="/signin">Sign in to trade</a>
+            </div>
+        {% endif %}
+        </div>
+    </div>
+    </div>
+</form>
+<script>
+    const symbol = '{{ selected_pair|split('_')[0]|upper }}{{ selected_pair|split('_')[1]|upper }}';
+
+    document.addEventListener('DOMContentLoaded', () => {
+    // Класс для работы со временем
+    class TimeUtils {
+        static addLeadingZero(value) {
+        return value < 10 ? `0${value}` : value;
+        }
+        static timestampToTime(timestamp) {
+        const date = new Date(timestamp);
+        const hours = TimeUtils.addLeadingZero(date.getHours());
+        const minutes = TimeUtils.addLeadingZero(date.getMinutes());
+        const seconds = TimeUtils.addLeadingZero(date.getSeconds());
+        return `${hours}:${minutes}:${seconds}`;
+        }
+    }
+
+    // Класс для форматирования цен и количества
+    class PriceUtils {
+        static formatPrice(price) {
+        const floatValue = parseFloat(price);
+        if (!isNaN(floatValue)) {
+            return floatValue.toLocaleString('de-DE', {
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2,
+            });
+        }
+        return 'Invalid number format';
+        }
+
+        static formatQuantity(quantity) {
+        const floatValue = parseFloat(quantity);
+        if (!isNaN(floatValue)) {
+            return floatValue.toLocaleString('de-DE', {
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 8,
+            });
+        }
+        return 'Invalid number';
+        }
+    }
+
+    // WebSocket клиент
+    class WebSocketClient {
+        constructor({ onOpen, onMessage, onError }) {
+        this.ws = null;
+        this.onOpen = onOpen;
+        this.onMessage = onMessage;
+        this.onError = onError;
+        }
+
+        #handleWebSocketMessage = (event) => {
+        const trade = JSON.parse(event.data);
+        this.onMessage(trade);
+        };
+
+        connectToNewTokenPair(tokenPair) {
+        if (this.ws) {
+            this.ws.close();
+        }
+        this.ws = new WebSocket(`wss://stream.binance.com:9443/ws/${tokenPair}@trade`);
+        this.ws.addEventListener('message', this.#handleWebSocketMessage);
+        this.ws.addEventListener('open', this.onOpen);
+        this.ws.addEventListener('error', this.onError);
+        }
+    }
+
+    // Получаем список сделок <ul>
+    const $tradesList = document.querySelector('.trades-list');
+    const maxTrades = 30;
+
+    // Создание одного элемента сделки
+    function createListItemElement(price, quantity, time, isBuy) {
+        const priceClass = isBuy ? 'up' : 'down';
+        const $li = document.createElement('li');
+        $li.innerHTML = `
+        <span class="trade-iprice ${priceClass}">${price}</span>
+        <div class="trade-idetails">
+            <span class="trade-amount">${quantity}</span>
+            <span class="trade-time">${time}</span>
+        </div>
+        `;
+        return $li;
+    }
+
+    // Заполнение списка плейсхолдерами
+    function fillWithPlaceholderTrades() {
+        $tradesList.innerHTML = '';
+        for (let i = 0; i < maxTrades; i++) {
+        const $li = createListItemElement('–', '–', '–', false);
+        $tradesList.appendChild($li);
+        }
+    }
+
+    // Инициализация плейсхолдеров
+    fillWithPlaceholderTrades();
+
+    // Инициализация WebSocket клиента
+    const wsClient = new WebSocketClient({
+        onOpen: () => {
+        fillWithPlaceholderTrades();
+        },
+        onMessage: (trade) => {
+        const { m, p, q, T } = trade;
+        const time = TimeUtils.timestampToTime(T);
+        const price = PriceUtils.formatPrice(p);
+        const quantity = PriceUtils.formatQuantity(q);
+        const isBuy = !m; // m = true → sell, false → buy
+        const $li = createListItemElement(price, quantity, time, isBuy);
+        $tradesList.prepend($li);
+        if ($tradesList.children.length > maxTrades) {
+            $tradesList.removeChild($tradesList.lastElementChild);
+        }
+        },
+        onError: (error) => {
+        $tradesList.innerHTML = `<li>Error: ${error.message}</li>`;
+        },
+    });
+
+    // Подключаемся к торговой паре
+    wsClient.connectToNewTokenPair(symbol.toLowerCase());
+    });
+
+    let groupStep;
+    let tickSize;
+
+    // Utility function to get symbol precision from Binance API
+    async function getSymbolPrecision(symbol) {
+    try {
+        const response = await fetch(`https://api.binance.com/api/v3/exchangeInfo?symbol=${symbol}`);
+        const data = await response.json();
+        const symbolInfo = data.symbols[0];
+        const priceFilter = symbolInfo.filters.find(f => f.filterType === 'PRICE_FILTER');
+        return parseFloat(priceFilter.tickSize);
+    } catch (error) {
+        console.error('Error fetching symbol precision:', error);
+        return 0.0001; // Fallback tickSize
+    }
+    }
+
+    // Utility functions for formatting numbers and prices
+    function formatPrice(price, decimals) {
+    const floatPrice = parseFloat(price);
+    return floatPrice.toFixed(decimals);
+    }
+
+    function formatNumber(number, decimals) {
+        return parseFloat(number).toLocaleString('en-US', {
+            minimumFractionDigits: decimals,
+            maximumFractionDigits: decimals,
+            useGrouping: false
+        });
+    }
+
+    function createOrderItem(type, price, size, total, layoutWidth, layinWidth, decimals) {
+    const li = document.createElement('li');
+    li.className = 'blii-item';
+    li.innerHTML = `
+        <div class="blit-body">
+        <div class="blit-price ${type}">${formatPrice(price, decimals)}</div>
+        <div class="blit-data">
+            <span class="bli-size">${formatNumber(size, decimals)}</span>
+            <span class="bli-total">${formatNumber(total, 2)}</span>
+        </div>
+        </div>
+        <div class="blit-progrees">
+        <div class="blitp-layout ${type}" style="width: ${layoutWidth}%"></div>
+        <div class="blitp-layin ${type}" style="width: ${layinWidth}%"></div>
+        </div>
+    `;
+    return li;
+    }
+
+    async function fetchLastTradePrice(symbol, decimals) {
+    try {
+        const response = await fetch(`https://api.binance.com/api/v3/trades?symbol=${symbol}&limit=1`);
+        const data = await response.json();
+        return formatPrice(data[0].price, decimals);
+    } catch (error) {
+        console.error('Error fetching last trade price:', error);
+        return 'N/A';
+    }
+    }
+
+
+    // Function to update trading pair data
+    let priceSetOnce = false;
+
+    async function updateTradingPairData(symbol) {
+    try {
+        const response = await fetch(`https://api.binance.com/api/v3/ticker/24hr?symbol=${symbol}`);
+        const data = await response.json();
+
+        const lastPrice = parseFloat(data.lastPrice);
+        const priceChange = parseFloat(data.priceChange);
+        const priceChangePercent = parseFloat(data.priceChangePercent);
+        const highPrice = parseFloat(data.highPrice);
+        const lowPrice = parseFloat(data.lowPrice);
+        const volume = parseFloat(data.quoteVolume);
+
+        const decimals = Math.max(2, Math.ceil(-Math.log10(tickSize)));
+        const directionClass = priceChange >= 0 ? 'up' : 'down';
+
+        const formattedPrice = formatNumber(lastPrice, decimals);
+        const formattedChange = `${formatNumber(priceChange, decimals)} ${formatNumber(priceChangePercent, 2)}%`;
+        const formattedHigh = formatNumber(highPrice, decimals);
+        const formattedLow = formatNumber(lowPrice, decimals);
+        const formattedVolume = formatNumber(volume, 2);
+
+        const priceNum = document.querySelector('#currentPriceNum');
+        const priceText = document.querySelector('#currentPriceText');
+        const changeData = document.querySelector('#change24h');
+        const highData = document.querySelector('#price24h_hight');
+        const lowData = document.querySelector('#price24h_low');
+        const volumeData = document.querySelector('#volume24h');
+        const priceInput = document.querySelector('#price_input');
+
+        if (priceNum) {
+        priceNum.textContent = formattedPrice;
+        priceNum.className = `tP-num ${directionClass}`;
+
+        const pageTitleElement = document.querySelector('title');
+        if (pageTitleElement) {
+            const currentTitle = pageTitleElement.textContent;
+            if (currentTitle.includes(" | ")) {
+            pageTitleElement.textContent = currentTitle.replace(/.* \|/, `${formattedPrice} {{ selected_pair|split('_')[0]|upper }} |`);
+            } else {
+            pageTitleElement.textContent = `${formattedPrice} {{ selected_pair|split('_')[0]|upper }} | ${currentTitle}`;
+            }
+        }
+        }
+
+        if (priceText) {
+        priceText.textContent = `$${formattedPrice}`;
+        }
+        if (changeData) {
+        changeData.textContent = formattedChange;
+        changeData.className = `tP-data ${directionClass}`;
+        }
+        if (highData) {
+        highData.textContent = formattedHigh;
+        }
+        if (lowData) {
+        lowData.textContent = formattedLow;
+        }
+        if (volumeData) {
+        volumeData.textContent = formattedVolume;
+        }
+
+        if (priceInput && !priceSetOnce) {
+        priceInput.value = lastPrice; // ЧИСЛО, а не отформатированная строка
+        priceSetOnce = true;
+        }
+
+    } catch (error) {
+        console.error('Error updating trading pair data:', error);
+    }
+    }
+
+    // Function to group orders and aim for 30 levels
+    function groupOrders(orders, step) {
+    const grouped = {};
+
+    orders.forEach(([price, size]) => {
+        const roundedPrice = (Math.floor(parseFloat(price) / step) * step).toFixed(Math.ceil(-Math.log10(tickSize)));
+        if (!grouped[roundedPrice]) {
+        grouped[roundedPrice] = 0;
+        }
+        grouped[roundedPrice] += parseFloat(size);
+    });
+
+    return Object.entries(grouped)
+        .map(([price, size]) => [price, size.toString()])
+        .sort((a, b) => parseFloat(b[0]) - parseFloat(a[0]));
+    }
+
+    // Function to calculate groupStep for approximately 30 orders
+    async function calculateGroupStep(symbol, decimals) {
+    try {
+        const response = await fetch(`https://api.binance.com/api/v3/depth?symbol=${symbol}&limit=100`);
+        const data = await response.json();
+        const asks = data.asks.map(([price]) => parseFloat(price));
+        const bids = data.bids.map(([price]) => parseFloat(price));
+
+        const askRange = Math.max(...asks) - Math.min(...asks);
+        const bidRange = Math.max(...bids) - Math.min(...bids);
+        const avgRange = (askRange + bidRange) / 2;
+
+        // Target 30 orders, so divide range by 30
+        let targetStep = avgRange / 30;
+
+        // Round to nearest multiple of tickSize
+        targetStep = Math.round(targetStep / tickSize) * tickSize;
+
+        // Ensure within bounds
+        const minStep = tickSize;
+        const maxStep = tickSize * 1000;
+        return Math.max(minStep, Math.min(maxStep, targetStep));
+    } catch (error) {
+        console.error('Error calculating groupStep:', error);
+        return tickSize * 10; // Fallback to 10x tickSize
+    }
+    }
+
+    async function updateOrderBook(symbol) {
+    try {
+        const decimals = Math.max(2, Math.ceil(-Math.log10(tickSize)));
+        groupStep = await calculateGroupStep(symbol, decimals);
+
+        // Update UI with current groupStep
+        const baAmount = document.querySelector('.ba-amount');
+        if (baAmount) {
+        baAmount.textContent = groupStep.toFixed(decimals);
+        }
+
+        const response = await fetch(`https://api.binance.com/api/v3/depth?symbol=${symbol}&limit=100`);
+        const data = await response.json();
+        let asks = data.asks;
+        let bids = data.bids;
+
+        asks = groupOrders(asks, groupStep);
+        bids = groupOrders(bids, groupStep);
+
+        const tab01List = document.querySelector('.book-tab01 .bli-listing');
+        const tab02List = document.querySelector('.book-tab02 .bli-listing');
+        const sellsList = document.querySelector('.book-tab03 .bli-listing__sells');
+        const buysList = document.querySelector('.book-tab03 .bli-listing__buys');
+
+        if (tab01List) tab01List.innerHTML = '';
+        if (tab02List) tab02List.innerHTML = '';
+        if (sellsList) sellsList.innerHTML = '';
+        if (buysList) buysList.innerHTML = '';
+
+        const allSizes = [...asks, ...bids].map(o => parseFloat(o[1]));
+        const maxSize = Math.max(...allSizes);
+
+        // Display exactly 30 bids
+        bids.slice(0, 30).forEach(order => {
+        const [price, size] = order;
+        const total = (parseFloat(price) * parseFloat(size)).toFixed(2);
+        const layoutWidth = (parseFloat(size) / maxSize * 100).toFixed(2);
+        const layinWidth = (layoutWidth / 2).toFixed(2);
+        const li = createOrderItem('up', price, size, total, layoutWidth, layinWidth, decimals);
+        if (tab01List) tab01List.appendChild(li);
+        if (buysList) buysList.appendChild(li.cloneNode(true));
+        });
+
+        // Display exactly 30 asks (reversed for descending order)
+        asks.slice(0, 30).reverse().forEach(order => {
+        const [price, size] = order;
+        const total = (parseFloat(price) * parseFloat(size)).toFixed(2);
+        const layoutWidth = (parseFloat(size) / maxSize * 100).toFixed(2);
+        const layinWidth = (layoutWidth / 2).toFixed(2);
+        const li = createOrderItem('down', price, size, total, layoutWidth, layinWidth, decimals);
+        if (tab02List) tab02List.appendChild(li);
+        if (sellsList) sellsList.appendChild(li.cloneNode(true));
+        });
+
+        const lastPrice = await fetchLastTradePrice(symbol, decimals);
+        document.querySelectorAll('.tcc-trade-price').forEach(el => {
+        el.textContent = lastPrice;
+        });
+
+        await updateTradingPairData(symbol);
+    } catch (error) {
+        console.error('Error updating order book:', error);
+    }
+    }
+
+    // Initialize and periodically update
+    async function initializeOrderBook(symbol) {
+    tickSize = await getSymbolPrecision(symbol);
+    updateOrderBook(symbol);
+    updateTradingPairData(symbol);
+    setInterval(() => updateOrderBook(symbol), 5000);
+    setInterval(() => updateTradingPairData(symbol), 60000);
+    }
+
+    // Event handlers for order book controls
+    document.addEventListener('DOMContentLoaded', () => {
+    document.querySelectorAll('.recenter-btn, .bt03-btn').forEach(button => {
+        button.addEventListener('click', () => {
+        document.querySelector('.bl-styky').scrollIntoView({ block: 'center', behavior: 'smooth' });
+        });
+    });
+
+    document.querySelector('.ba-minus').addEventListener('click', () => {
+        const decimals = Math.max(2, Math.ceil(-Math.log10(tickSize)));
+        const minStep = tickSize;
+        if (groupStep > minStep) {
+        groupStep = parseFloat((groupStep - tickSize).toFixed(decimals));
+        document.querySelector('.ba-amount').textContent = groupStep.toFixed(decimals);
+        updateOrderBook(symbol);
+        }
+    });
+
+    document.querySelector('.ba-plus').addEventListener('click', () => {
+        const decimals = Math.max(2, Math.ceil(-Math.log10(tickSize)));
+        const maxStep = tickSize * 1000;
+        if (groupStep < maxStep) {
+        groupStep = parseFloat((groupStep + tickSize).toFixed(decimals));
+        document.querySelector('.ba-amount').textContent = groupStep.toFixed(decimals);
+        updateOrderBook(symbol);
+        }
+    });
+    });
+
+    initializeOrderBook(symbol);
+
+    // Form input handlers
+    document.addEventListener('DOMContentLoaded', () => {
+        const priceInput = document.querySelector('#price_input');
+        const quantityInput = document.querySelector('#quantity_input');
+        const totalInput = document.querySelector('#total_input');
+
+        const marketAmountInput = document.querySelector('#market_amount_input');
+        const marketTotalDisplay = document.querySelector('#market_total');
+
+        const currentPriceNum = document.querySelector('#currentPriceNum');
+
+        
+        const marketTotal = document.getElementById('market_total');
+        const marketSlider = document.querySelector('input[name="market_balance_percentage_slider"]');
+        const changerLine = document.querySelector('.tat-tab-article.visible .changer-line');
+        const changeDot = document.querySelector('.tat-tab-article.visible .change-dot');
+        const balanceElement = document.querySelector('.tat-balance');
+
+        function parseNumber(value) {
+            const num = parseFloat(value);
+            return isNaN(num) ? 0 : num;
+        }
+
+        function parsePriceString(priceStr) {
+            if (!priceStr) return 0;
+            const cleaned = priceStr.replace(/,/g, '');
+            return parseFloat(cleaned) || 0;
+        }
+
+        function updateTotal() {
+            const price = parseNumber(priceInput.value);
+            const quantity = parseNumber(quantityInput.value);
+            totalInput.value = (price * quantity).toFixed(8);
+        }
+
+        function updateQuantity() {
+            const price = parseNumber(priceInput.value);
+            const total = parseNumber(totalInput.value);
+            if (price > 0) {
+            quantityInput.value = (total / price).toFixed(8);
+            } else {
+            quantityInput.value = '0';
+            }
+        }
+
+        function getCurrentPrice() {
+            const priceEl = document.querySelector('#currentPriceNum');
+            if (!priceEl) return 0;
+            const priceText = priceEl.textContent.replace(/[^0-9.]+/g, '');
+            return parseFloat(priceText) || 0;
+        }
+
+        function updateMarketTotal() {
+            const marketTab = document.querySelector('.tat__tab02');
+            const marketAmountInput = document.querySelector('#market_amount_input');
+            const marketTotalDisplay = document.querySelector('#market_total');
+            
+            if (!marketTab || !marketAmountInput || !marketTotalDisplay) return;
+
+            if (marketTab.classList.contains('visible')) {
+                const amount = parseFloat(marketAmountInput.value) || 0;
+                const price = getCurrentPrice();
+                const mode = getTradeMode();
+                let totalValue = 0;
+
+                if (mode === 'buy') {
+                    totalValue = amount * price;
+                } else {
+                    totalValue = amount * price;
+                }
+
+                marketTotalDisplay.textContent = `≈ ${totalValue.toFixed(8)} USDT`;
+                $("#market_order_second_currency_amount_input").val(totalValue.toFixed(8));
+            }
+        }
+
+        if (currentPriceNum) {
+            const priceFromSpan = parsePriceString(currentPriceNum.textContent.trim());
+            priceInput.value = priceFromSpan.toFixed(2);
+        }
+
+        priceInput.addEventListener('input', () => {
+            updateTotal();
+            updateMarketTotal();
+        });
+
+        quantityInput.addEventListener('input', () => {
+            updateTotal();
+        });
+
+        totalInput.addEventListener('input', () => {
+            updateQuantity();
+        });
+
+        marketAmountInput.addEventListener('input', updateMarketTotal);
+
+        updateTotal();
+        updateMarketTotal();
+
+        function parseBalance() {
+            // Get balance directly from data attributes instead of text content
+            const balanceElement = document.querySelector('.tat-balance');
+            const mode = getTradeMode();
+            const balance = mode === 'buy' 
+                ? parseFloat(balanceElement.getAttribute('data-buy-balance'))
+                : parseFloat(balanceElement.getAttribute('data-sell-balance'));
+            return isNaN(balance) ? 0 : balance;
+        }
+
+        function getTradeMode() {
+            const buyBtn = document.querySelector('.trade-buy');
+            if (buyBtn.classList.contains('check')) return 'buy';
+            return 'sell';
+        }
+
+        function getBalances() {
+            const buyBalance = parseFloat(balanceElement.getAttribute('data-buy-balance'));
+            const sellBalance = parseFloat(balanceElement.getAttribute('data-sell-balance'));
+            const buyCurrency = balanceElement.getAttribute('data-buy-currency');
+            const sellCurrency = balanceElement.getAttribute('data-sell-currency');
+            return { buyBalance, sellBalance, buyCurrency, sellCurrency };
+        }
+
+        let calculationPrice = 0;
+
+        function updateAmountFromSlider() {
+            const percent = parseInt(marketSlider.value, 10);
+            const mode = getTradeMode();
+            const { buyBalance, sellBalance } = getBalances();
+            calculationPrice = getCurrentPrice() || 1;
+
+            let quantity = 0;
+            let totalValue = 0;
+
+            if (mode === 'buy') {
+                const maxQuantity = buyBalance / calculationPrice;
+                quantity = (maxQuantity * percent) / 100;
+                totalValue = quantity * calculationPrice;
+            } else {
+                quantity = (sellBalance * percent) / 100;
+                totalValue = quantity * calculationPrice;
+            }
+
+            marketAmountInput.value = quantity.toFixed(8);
+            changerLine.style.width = `${percent}%`;
+            changeDot.style.left = `${percent}%`;
+
+            // Update market_order_second_currency_value
+            $("#market_order_second_currency_amount_input").val(totalValue.toFixed(8));
+            
+            // Update display
+            const marketTotal = document.getElementById('market_total');
+            if (marketTotal) {
+                marketTotal.textContent = `≈ ${totalValue.toFixed(8)} USDT`;
+            }
+        }
+
+        marketAmountInput.addEventListener('input', () => {
+            updateMarketTotal();
+
+            const mode = getTradeMode();
+            const { buyBalance, sellBalance } = getBalances();
+            const balanceForCalc = mode === 'buy' ? buyBalance : sellBalance;
+            const amount = parseFloat(marketAmountInput.value) || 0;
+            const percent = balanceForCalc ? (amount / balanceForCalc) * 100 : 0;
+
+            marketSlider.value = percent;
+            changerLine.style.width = `${percent}%`;
+            changeDot.style.left = `${percent}%`;
+        });
+
+        marketSlider.addEventListener('input', () => {
+            updateAmountFromSlider();
+        });
+
+        const observer = new MutationObserver(() => {
+            updateAmountFromSlider();
+        });
+
+        observer.observe(marketSlider, { attributes: true, attributeFilter: ['value'] });
+
+        updateAmountFromSlider();
+
+        const buyBtn = document.querySelector('.trade-buy');
+        const sellBtn = document.querySelector('.trade-sell');
+
+        function onModeChange() {
+            updateAmountFromSlider();
+        }
+
+        buyBtn.addEventListener('click', () => {
+            buyBtn.classList.add('check');
+            sellBtn.classList.remove('check');
+            onModeChange();
+        });
+
+        sellBtn.addEventListener('click', () => {
+            sellBtn.classList.add('check');
+            buyBtn.classList.remove('check');
+            onModeChange();
+        });
+
+        /*
+            Limit order slider
+        */
+        const percentageInput = document.querySelector('input[name="limit_balance_percentage_slider"]');
+
+       
+        function updateBySlider() {
+            const percent = parseFloat(percentageInput.value) || 0;
+            const balance = parseBalance();
+            const price = parseFloat(priceInput.value) || 0;
+            const isSell = document.querySelector('.trade-sell').classList.contains('check');
+
+            if (isSell) {
+                // For sell orders, calculate quantity based on available balance
+                const quantity = (balance * percent) / 100;
+                const newQuantity = isNaN(quantity) ? '0.00000000' : quantity.toFixed(8);
+                if (quantityInput.value !== newQuantity) {
+                    quantityInput.value = newQuantity;
+                    const inputEvent = new Event('input', { bubbles: true });
+                    const changeEvent = new Event('change', { bubbles: true });
+                    quantityInput.dispatchEvent(inputEvent);
+                    quantityInput.dispatchEvent(changeEvent);
+                }
+            } else {
+                // For buy orders, calculate total value based on available balance
+                const total = (balance * percent) / 100;
+                const newTotal = isNaN(total) ? '0.00' : total.toFixed(8);
+                if (totalInput.value !== newTotal) {
+                    totalInput.value = newTotal;
+                    const inputEvent = new Event('input', { bubbles: true });
+                    const changeEvent = new Event('change', { bubbles: true });
+                    totalInput.dispatchEvent(inputEvent);
+                    totalInput.dispatchEvent(changeEvent);
+                }
+            }
+        }
+
+        // Отслеживание изменений от пользователя
+        percentageInput.addEventListener('input', updateBySlider);
+        percentageInput.addEventListener('change', updateBySlider);
+    });
+
+    // Cancel order functionality
+    document.addEventListener('click', function(e) {
+        if (e.target.classList.contains('cancel')) {
+            const orderId = e.target.getAttribute('data-order-id');
+            if (confirm('Are you sure you want to cancel this order?')) {
+                cancelOrder(orderId);
+            }
+        }
+    });
+
+    function cancelOrder(orderId) {
+        fetch('/api/spot/cancel', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({
+                order_id: orderId
+            })
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.status === 'success') {
+                // Remove the order row from the table
+                const orderRow = document.querySelector(`[data-order-id="${orderId}"]`).closest('tr');
+                if (orderRow) {
+                    orderRow.remove();
+                }
+                // Show success message
+                alertify.success('Order cancelled successfully');
+
+                clearGetParams();
+            } else {
+                alertify.error(data.msg || 'Failed to cancel order');
+            }
+        })
+        .catch(error => {
+            console.error('Error:', error);
+            alertify.error('Failed to cancel order');
+        });
+    }
+</script>

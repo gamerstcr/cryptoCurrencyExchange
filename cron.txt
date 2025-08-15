@@ -1,0 +1,3 @@
+
+Minute	Hour	Day of Month	Month	Day of Week	Command	Action
+*	*	*	*	*	curl https://example.com/cronCryptoPrice

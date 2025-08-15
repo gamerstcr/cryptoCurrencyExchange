@@ -1,0 +1,62 @@
+.alert {
+  position: relative;
+  padding: 1rem 1.5rem;
+  margin-bottom: 1rem;
+  border: 1px solid transparent;
+  border-radius: 0.375rem;
+  display: flex;
+  align-items: center;
+  font-size: 1rem;
+  background-color: #fefefe; /* нейтральный светлый фон */
+  color: #333; /* базовый цвет текста */
+  border-color: #ddd; /* светлая рамка */
+}
+
+.alert-danger {
+  background-color: #f8d7da; /* светло-красный фон */
+  color: #842029; /* тёмно-красный текст */
+  border-color: #f5c2c7;
+}
+
+.alert-success {
+  background-color: #d1e7dd; /* светло-зелёный фон */
+  color: #0f5132; /* тёмно-зелёный текст */
+  border-color: #badbcc;
+}
+
+.alert-dismissible {
+  padding-right: 3rem;
+}
+
+.alert .btn-close {
+  position: absolute;
+  top: 0.75rem;
+  right: 1rem;
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  line-height: 1;
+  color: #000;
+  opacity: 0.5;
+  cursor: pointer;
+}
+
+.alert .btn-close:hover {
+  opacity: 0.75;
+}
+
+/* Fade и Show эффекты */
+.fade {
+  transition: opacity 0.15s linear;
+  opacity: 0;
+}
+
+.show {
+  opacity: 1;
+}
+
+/* Иконка внутри alert */
+.alert-inner--icon {
+  margin-right: 0.75rem;
+  font-size: 1.25rem;
+}

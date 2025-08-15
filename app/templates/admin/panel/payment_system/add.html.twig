@@ -1,0 +1,172 @@
+    <style>
+      .imagePreview{
+          width: 100%;
+          height: 180px;
+          background-position: center center;
+          background:url(/image/no-imgs.jpg);
+          background-color:#fff;
+          background-size: cover;
+          background-repeat:no-repeat;
+          display: inline-block;
+          box-shadow:0px -3px 6px 2px rgba(0,0,0,0.2);
+      }
+      .btn-primary{
+          display:block;
+          border-radius:0px;
+          box-shadow:0px 4px 6px 2px rgba(0,0,0,0.2);
+          margin-top:-5px;
+      }
+      .imgUp{
+      margin-bottom:15px;
+      }
+      .del{
+          position: relative;
+          top: -215px;
+          right: -155px;
+          width:30px;
+          height:30px;
+          text-align:center;
+          line-height:30px;
+          background-color:rgba(255,255,255,0.6);
+          cursor:pointer;
+      }
+      .imgAdd{
+          width:30px;
+          height:30px;
+          border-radius:50%;
+          background-color:#4bd7ef;
+          color:#fff;
+          box-shadow:0px 0px 2px 1px rgba(0,0,0,0.2);
+          text-align:center;
+          line-height:30px;
+          margin-top:0px;
+          cursor:pointer;
+          font-size:15px;
+      }
+      .fa-add:before, .fa-plus:before{
+          margin-left: -3px !important;
+      }
+    </style>
+    <form id="withdrawForm" enctype="multipart/form-data">
+      <div class="page-wrapper">
+        <!-- Page header -->
+        <div class="page-header d-print-none">
+          <div class="container-xl">
+            <div class="row g-2 align-items-center">
+              <div class="col">
+                <h2 class="page-title">
+                  Добавление платежной системы
+                </h2>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- Page body -->
+        <div class="page-body">
+          <div class="container-xl">
+            <div class="card"> 
+              <div class="card-body">
+                <div class="mb-3">
+                    <label class="form-label">Статус</label>
+                    <select class="form-select" name="status" id="status">
+                        <option value="true">Активно</option>
+                        <option value="false">Отключено</option>
+                    </select>
+                </div>
+                
+                <div class="mb-3">
+                    <label class="form-label">Логотип (asp 1:1 svg):</label>
+                    <input type="file" name="logo" accept=".svg, .jpeg, .png, .webp" class="form-control col-6">
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Категория:</label>
+                    <select class="form-select" name="category">
+                        <option value="crypto">Crypto</option>
+                        <option value="banks">Banks</option>
+                        <option value="cash">Cash</option>
+                    </select>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Название ПС:</label>
+                    <input type="text" name="name" class="form-control col-6" value="">
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Валидация (PHP regex):</label>
+                    <input type="text" name="regex" class="form-control col-6" value="">
+                </div>
+                
+                <div class="mb-3 mt-2">
+                    <button id="save_product" type="submit" class="btn btn-primary btn__submit">Сохранить</button>
+                </div>
+            </div>
+          </div>
+        </div>
+        <footer class="footer footer-transparent d-print-none">
+          <div class="container-xl">
+            <div class="row text-center align-items-center flex-row-reverse">
+              <div class="col-12 col-lg-auto mt-3 mt-lg-0">
+                <ul class="list-inline list-inline-dots mb-0">
+                  <li class="list-inline-item">
+                    <script>document.write(new Date().getFullYear())</script>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </footer>
+      </div>
+    </form>
+  </div>
+  <script>
+     $(document).ready(function() {
+        $("#withdrawForm").submit(function (e) {
+
+          e.preventDefault();
+
+          tinymce.triggerSave();
+          
+          var form_data = new FormData(this);
+
+        var data = $.ajax("/api/admin/ps/add", {
+          method: "POST",
+          xhrFields: {
+            withCredentials: true,
+          },
+          crossDomain: true,
+          global: true,
+          data: form_data,
+          processData: false,
+          contentType: false,
+          beforeSend: function (data) {
+              $(".btn__submit").html(`<div class="spinner-border text-white" role="status"></div>`);
+          },
+          complete: function () {
+              $(".btn__submit").html('Сохранить');
+              $('html, body').animate({scrollTop: 0}, 'slow');
+          },
+          success: function (data) {
+              if(data["status"] == "success"){
+                  alertify
+                    .successAlert("<h1>"+data["msg"]+"</h1>", function(){
+                      if(data["action"] == "redirect"){
+                        window.location.href = '/admin/panel/users';
+                      }else{
+                        location.reload();
+                      }
+                  });
+              }else if(data["status"] == "error"){
+                  alertify
+                    .errorAlert(data["msg"], function(){});
+              }else{
+                alertify
+                  .errorAlert(data["msg"], function(){});
+              }
+          }
+        }).responseText;
+      });
+      
+    });
+  </script>

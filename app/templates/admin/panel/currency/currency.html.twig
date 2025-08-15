@@ -1,0 +1,231 @@
+    <style>
+      .imagePreview{
+          width: 100%;
+          height: 180px;
+          background-position: center center;
+          background:url(/image/no-imgs.jpg);
+          background-color:#fff;
+          background-size: cover;
+          background-repeat:no-repeat;
+          display: inline-block;
+          box-shadow:0px -3px 6px 2px rgba(0,0,0,0.2);
+      }
+      .btn-primary{
+          display:block;
+          border-radius:0px;
+          box-shadow:0px 4px 6px 2px rgba(0,0,0,0.2);
+          margin-top:-5px;
+      }
+      .imgUp{
+      margin-bottom:15px;
+      }
+      .del{
+          position: relative;
+          top: -215px;
+          right: -155px;
+          width:30px;
+          height:30px;
+          text-align:center;
+          line-height:30px;
+          background-color:rgba(255,255,255,0.6);
+          cursor:pointer;
+      }
+      .imgAdd{
+          width:30px;
+          height:30px;
+          border-radius:50%;
+          background-color:#4bd7ef;
+          color:#fff;
+          box-shadow:0px 0px 2px 1px rgba(0,0,0,0.2);
+          text-align:center;
+          line-height:30px;
+          margin-top:0px;
+          cursor:pointer;
+          font-size:15px;
+      }
+      .fa-add:before, .fa-plus:before{
+          margin-left: -3px !important;
+      }
+      .select2-container--default .select2-selection--single {
+          min-height: 39.3333px; 
+          display: flex;
+          align-items: center;
+          padding-top: 5px; 
+      }
+
+      .select2-container--default .select2-selection--single .select2-selection__rendered {
+          line-height: 1.5; 
+      }
+    </style>
+    <form id="withdrawForm" enctype="multipart/form-data">
+      <div class="page-wrapper">
+        <!-- Page header -->
+        <div class="page-header d-print-none">
+          <div class="container-xl">
+            <div class="row g-2 align-items-center">
+              <div class="col">
+                <h2 class="page-title">
+                  Редактирование валюты №{{currency.id}} код: ({{currency.code}}) наименование: {{currency.name}}
+                </h2>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- Page body -->
+        <div class="page-body">
+          <div class="container-xl">
+            <div class="card">
+              <div class="card-body">
+                <div class="mb-3">
+                    <label class="form-label">Действие</label>
+                    <select class="form-select" name="action" id="action">
+                        <option value="0" selected="">Обновить</option>
+                        <option value="1">Удалить</option>
+                    </select>
+                </div>
+                <div class="mb-3">
+                  <label class="form-label">Статус</label>
+                  <select class="form-select" name="status" id="status">
+                      <option value="true" {% if currency.status == "true" %}selected{% endif %}>Активно</option>
+                      <option value="false" {% if currency.status == "false" %}selected{% endif %}>Отключено</option>
+                  </select>
+                </div>
+                <div class="mb-3">
+                  <label class="form-label">Платежная система:</label>
+                  <select class="form-select select2" name="payment_system" id="payment_system">
+                      <option value="">Выберите платежную систему</option>
+                      <!-- Опции будут добавлены динамически с помощью JavaScript -->
+                  </select>
+                </div>
+                <div class="mb-3">
+                  <label class="form-label">Источник курса:</label>
+                  <select class="form-select select2" name="price" id="tickers">
+                      <option value="">Выберите тикер</option>
+                  </select>
+                </div>
+                <div class="mb-3">
+                      <label class="form-label">Порядок сортировки:</label>
+                      <input type="text" name="order" class="form-control col-6" value="{{currency.order}}">
+                  </div>
+                <div class="mb-3">
+                    <label class="form-label">Код валюты:</label>
+                    <input type="text" name="code" class="form-control col-6" value="{{currency.code}}">
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Название валюты:</label>
+                    <input type="text" name="name" class="form-control col-6" value="{{currency.name}}">
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Технический заголовок (не обязательно):</label>
+                    <input type="text" name="tech_name" class="form-control col-6" value="{{currency.tech_name}}">
+                </div>
+                <div class="mb-3">
+                      <label class="form-label">Мин сумма обмена в исходной валюте:</label>
+                      <input type="number" name="min" class="form-control col-6" value="{{currency.min}}" min="0.00000001" step="0.00000001">
+                  </div>
+                <div class="mb-3">
+                    <label class="form-label">Резерв валюты:</label>
+                    <input type="number" name="reserve" class="form-control col-6" value="{{currency.reserve}}" min="0" step="0.01">
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Знаки после запятой:</label>
+                    <input type="number" name="decimals" class="form-control col-6" value="{{currency.decimals}}" min="0" max="10">
+                </div>
+                <div class="mb-3 mt-2">
+                    <button id="save_product" type="submit" class="btn btn-primary btn__submit">Сохранить</button>
+                </div>
+            </div>
+          </div>
+        </div>
+        <footer class="footer footer-transparent d-print-none">
+          <div class="container-xl">
+            <div class="row text-center align-items-center flex-row-reverse">
+              <div class="col-12 col-lg-auto mt-3 mt-lg-0">
+                <ul class="list-inline list-inline-dots mb-0">
+                  <li class="list-inline-item">
+                    <script>document.write(new Date().getFullYear())</script>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </footer>
+      </div>
+    </form>
+  </div>
+  <!-- Select2 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-beta.1/dist/css/select2.min.css" rel="stylesheet" />
+
+  <!-- Select2 JS -->
+  <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-beta.1/dist/js/select2.min.js"></script>
+
+  <script>
+     $(document).ready(function() {
+        $("#withdrawForm").submit(function (e) {
+
+          e.preventDefault();
+
+          tinymce.triggerSave();
+          
+          var form_data = new FormData(this);
+
+        var data = $.ajax("/api/admin/panel/currency/edit/{{currency.id}}", {
+          method: "POST",
+          xhrFields: {
+            withCredentials: true,
+          },
+          crossDomain: true,
+          global: true,
+          data: form_data,
+          processData: false,
+          contentType: false,
+          beforeSend: function (data) {
+              $(".btn__submit").html(`<div class="spinner-border text-white" role="status"></div>`);
+          },
+          complete: function () {
+              $(".btn__submit").html('Сохранить');
+              $('html, body').animate({scrollTop: 0}, 'slow');
+          },
+          success: function (data) {
+              if(data["status"] == "success"){
+                  alertify
+                    .successAlert("<h1>"+data["msg"]+"</h1>", function(){
+                      if(data["action"] == "redirect"){
+                        window.location.href = '/admin/panel/users';
+                      }else{
+                        location.reload();
+                      }
+                  });
+              }else if(data["status"] == "error"){
+                  alertify
+                    .errorAlert(data["msg"], function(){});
+              }else{
+                alertify
+                  .errorAlert(data["msg"], function(){});
+              }
+          }
+        }).responseText;
+      });
+
+      var paymentsystems = {{ paymentsystems|json_encode|raw }};
+
+      $('#payment_system').select2({
+          data: paymentsystems,
+          placeholder: 'Выберите платежную систему',
+          allowClear: true
+      });
+
+      $('#payment_system').val("{{ currency.payment_system }}").trigger('change');
+
+      var tickers = {{ tickers|json_encode|raw }};
+
+      $('#tickers').select2({
+          data: tickers,
+          placeholder: 'Выберите платежную систему',
+          allowClear: true
+      });
+
+      $('#tickers').val("{{ currency.price }}").trigger('change');
+      
+    });
+  </script>

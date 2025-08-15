@@ -1,0 +1,319 @@
+<!-- Модалка депозит -->
+<div class="modal__container modal-deposit">
+   <div class="modal__body">
+      <div class="modal-select-crypto">
+         <div class="msc__body">
+            <div class="mscb-header">
+               <i class="mscb-back">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-left">
+                     <path d="m12 19-7-7 7-7"></path>
+                     <path d="M19 12H5"></path>
+                  </svg>
+               </i>
+               <h2>Select a token</h2>
+            </div>
+            <div class="mscb-search">
+               <button class="mscb-btn">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-search text-base-icon h-4 w-4">
+                     <circle cx="11" cy="11" r="8"></circle>
+                     <path d="m21 21-4.3-4.3"></path>
+                  </svg>
+               </button>
+               <input type="text" value="" placeholder="Search token" />
+            </div>
+            <ul class="msc-search-list">
+               {% for currency in currencies %}
+                <li class="open-deposit"
+                    data-coin="{{ currency.code }}"
+                    data-networks='{{ currency.networks|json_encode|raw }}'>
+                    <div class="mscs-crypto">
+                        <img src="/images/cryptocoins/{{ currency.code }}.svg" alt="" />
+                        <div class="mscs-c-name"> {{ currency.name }} <small>{{ currency.code }}</small>
+                        </div>
+                    </div>
+                    <div class="mscs-balance">
+                        {{ balances_data.balances[currency.code] }} 
+                        <small>${% if balances_data.balances_eq_usdt[currency.code] > 0 %}{{ balances_data.balances_eq_usdt[currency.code]|number_format(2, ',', '') }}{% else %}0,00{% endif %} USD</small>
+                    </div>
+                </li>
+               {% endfor %}
+            </ul>
+         </div>
+      </div>
+      <div class="modal__inner">
+         <div class="modal__header">
+            <h2>Deposit</h2>
+            <div class="modal__tabs">
+               <button class="external select">External</button>
+               {# <button class="subaccounts">Subaccounts</button> #}
+            </div>
+         </div>
+         <div class="external-tab visible">
+            <div class="modal-item-cell">
+               <div class="mic__top">
+                  <span class="mic__label">Asset</span>
+               </div>
+               <div class="mic__body">
+                  <div class="mic-select-crypto fullsize">
+                     <img src="/images/cryptocoins/usdt.webp" alt="" /> Loading...
+                  </div>
+               </div>
+            </div>
+            <div class="modal-item-cell">
+               <div class="mic__top">
+                  <span class="mic__label">Network</span>
+               </div>
+               <div class="mic__body">
+                  <div class="mic__selected">
+                     <span>Loading...</span>
+                  </div>
+                  <ul class="mic-drop-list">
+                     <li>Loading...</li>
+                     <li>Loading...</li>
+                  </ul>
+               </div>
+            </div>
+            <div class="qurecode-table">
+               <div class="qr-info text-center"></div>
+               <div class="qure-img">
+                  <img src="/images/qurecode.png" alt="" />
+               </div>
+               <div class="qr-adress">
+                  <em></em> Loading... <em></em>
+               </div>
+               <div class="qr-memo text-center"></div>
+            </div>
+            <div class="attention-cell">
+               <p>Loading...</p>
+            </div>
+            <div class="modal-item-cell">
+               <button class="modal-action copy-adress">Copy address</button>
+            </div>
+         </div>
+         <div class="subaccounts-tab">
+            <div class="modal-item-cell">
+               <div class="mic__top">
+                  <span class="mic__label">Amount</span>
+                  <span class="mic__right">Transferable: 9.5 USDT</span>
+               </div>
+               <div class="mic__body">
+                  <input type="number" value="9.5" placeholder="">
+                  <div class="mic-select-crypto">
+                     <img src="/images/cryptocoins/usdt.webp" alt=""> USDT
+                  </div>
+               </div>
+            </div>
+            <div class="modal-item-cell">
+               <div class="mic__top">
+                  <span class="mic__label">From</span>
+                  <span class="mic__right">Add memo</span>
+               </div>
+               <div class="mic__body">
+                  <div class="mic__selected">
+                     <span>Main</span>
+                     <span class="mic__amount">9.5 USDT</span>
+                  </div>
+                  <ul class="mic-drop-list">
+                     <li>Main <span class="mic__amount">9.5 USDT</span>
+                     </li>
+                     <li>Test <span class="mic__amount">0 USDT</span>
+                     </li>
+                  </ul>
+               </div>
+            </div>
+            <div class="modal-item-cell">
+               <div class="mic__top">
+                  <span class="mic__label">To</span>
+               </div>
+               <div class="mic__body">
+                  <div class="mic__selected">
+                     <span>Main</span>
+                     <span class="mic__amount">9.5 USDT</span>
+                  </div>
+                  <ul class="mic-drop-list">
+                     <li>Main <span class="mic__amount">9.5 USDT</span>
+                     </li>
+                     <li>Test <span class="mic__amount">0 USDT</span>
+                     </li>
+                  </ul>
+               </div>
+            </div>
+            <div class="modal-item-cell">
+               <button class="modal-action">Continue</button>
+            </div>
+         </div>
+      </div>
+   </div>
+</div>
+
+<script>
+    function openDepositModal(coinSymbol, networksObj = {}) {
+     const modal = document.querySelector('.modal__container.modal-deposit');
+     if (!modal) return;
+
+     $('.modal').addClass('visible');
+     $('.modal-deposit').addClass('visible');
+
+     const externalAsset = modal.querySelector('.external-tab .mic-select-crypto.fullsize');
+     if (externalAsset) {
+         externalAsset.innerHTML = `<img src="/images/cryptocoins/${coinSymbol}.svg" alt="" /> ${coinSymbol}`;
+     }
+
+     const subaccountAssets = modal.querySelectorAll('.subaccounts-tab .mic-select-crypto');
+     subaccountAssets.forEach(el => {
+         el.innerHTML = `<img src="/images/cryptocoins/${coinSymbol}.svg" alt="" /> ${coinSymbol}`;
+     });
+
+     const amountLabels = modal.querySelectorAll('.mic__right, .mic__amount');
+     amountLabels.forEach(label => {
+         label.textContent = label.textContent.replace(/[\d.,]+\s+\w+/, (match) => {
+             const amount = match.split(' ')[0];
+             return `${amount} ${coinSymbol}`;
+         });
+     });
+
+     const networkList = modal.querySelector('.external-tab .mic-drop-list');
+     const networkSelected = modal.querySelector('.external-tab .mic__selected span');
+     const qrCodeImg = modal.querySelector('.external-tab .qure-img img');
+     const addressBlock = modal.querySelector('.external-tab .qr-adress');
+     const memoBlock = modal.querySelector('.external-tab .qr-memo');
+     const infoBlock = modal.querySelector('.external-tab .qr-info');
+     const attentionText = modal.querySelector('.external-tab .attention-cell p');
+
+     // Функция запроса адреса и QR
+     async function fetchAddressAndQR(networkKey) {
+         try {
+             const response = await fetch('/api/getDepositAddress', {
+                 method: 'POST',
+                 headers: {
+                     'Content-Type': 'application/json'
+                 },
+                 body: JSON.stringify({
+                     coin: coinSymbol,
+                     network: networkKey
+                 })
+             });
+             const data = await response.json();
+
+             if (data.address && addressBlock) {
+                 const addr = data.address;
+                 const first = addr.slice(0, 4);
+                 const last = addr.slice(-4);
+                 const middle = addr.slice(4, -4);
+                 addressBlock.innerHTML = `<em>${first}</em>${middle}<em>${last}</em>`;
+             }
+
+             if (data.dest_tag && memoBlock) {
+                 memoBlock.innerHTML = `<b class="secondary-txt-color">MEMO:</b><br><br><em>${data.dest_tag}</em><br><br><b class="text-danger">*Please provide MEMO or you will lose your coins</b>`;
+             } else {
+                 memoBlock.innerHTML = ``;
+             }
+
+             if (data.qr && qrCodeImg) {
+                 qrCodeImg.src = data.qr;
+             }
+
+             if (data.min_receive && infoBlock) {
+                 infoBlock.innerHTML = `<b class="text-danger">Min deposit: ${data.min_receive} ${coinSymbol}</b>`;
+             } else {
+                 infoBlock.innerHTML = ``;
+             }
+
+             // Обновление текста с названием монеты и сети
+             if (attentionText) {
+                 const networkName = networksObj[networkKey] || networkKey;
+                 attentionText.textContent = `This address is for ${coinSymbol} on ${networkName} only. Do not send any other crypto, or it may be lost and unretrievable.`;
+             }
+
+         } catch (err) {
+             console.error('Error fetching deposit info:', err);
+         }
+     }
+
+     if (networkList && networkSelected) {
+         networkList.innerHTML = '';
+
+         const entries = Object.entries(networksObj);
+         entries.forEach(([key, label]) => {
+             const li = document.createElement('li');
+             li.textContent = label;
+             li.dataset.key = key;
+
+             li.addEventListener('click', () => {
+                 networkSelected.textContent = label;
+                 networkSelected.dataset.key = key;
+                 fetchAddressAndQR(key);
+             });
+
+             networkList.appendChild(li);
+         });
+
+         if (entries.length > 0) {
+             const currentLabel = networkSelected?.textContent?.trim();
+             let matchedEntry = entries.find(([_, label]) => label === currentLabel);
+
+             if (!matchedEntry) {
+                 matchedEntry = entries[0];
+             }
+
+             const [selectedKey, selectedLabel] = matchedEntry;
+             networkSelected.textContent = selectedLabel;
+             networkSelected.dataset.key = selectedKey;
+             fetchAddressAndQR(selectedKey);
+         }
+     }
+
+     modal.scrollIntoView({
+         behavior: 'smooth'
+     });
+ }
+
+
+
+
+ document.querySelectorAll('.open-deposit').forEach(el => {
+     el.addEventListener('click', function() {
+         const coin = this.dataset.coin;
+         const networks = JSON.parse(this.dataset.networks);
+         openDepositModal(coin, networks);
+         $(this).closest(".modal__body").removeClass("visible-crypto");
+     });
+ });
+
+ document.addEventListener('DOMContentLoaded', function() {
+     const copyBtn = document.querySelector('.copy-adress');
+
+     if (copyBtn) {
+        copyBtn.addEventListener('click', async function() {
+            const addressBlock = document.querySelector('.qr-adress');
+            if (!addressBlock) return;
+
+            // Собираем весь текст внутри блока, включая <em>
+            const text = Array.from(addressBlock.childNodes)
+                .map(node => node.textContent.trim())
+                .join('');
+
+            try {
+                await navigator.clipboard.writeText(text);
+
+                const originalText = copyBtn.textContent;
+                copyBtn.textContent = 'Copied!';
+
+                setTimeout(() => {
+                    copyBtn.textContent = originalText;
+                }, 2000);
+            } catch (err) {
+                console.error('Clipboard write failed:', err);
+            }
+        });
+    }
+
+    {% if get.modal == "deposit" %}
+        openDepositModal("USDT", {{ currencies[3].networks|json_encode|raw }});
+    {% endif %}
+
+    {% if get.modal == "withdraw" %}
+        openWithdrawModal("USDT", {{ currencies[3].networks|json_encode|raw }});
+    {% endif %}
+ });
+</script>

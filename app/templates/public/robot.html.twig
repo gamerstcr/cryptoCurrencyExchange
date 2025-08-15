@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="ru">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Trade Generator</title>
+        <!-- Подключение Bootstrap 5 CDN -->
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+        <style>
+            .form-container {
+                background-color: #f8f9fa;
+                padding: 20px;
+                border-radius: 10px;
+                margin-bottom: 20px;
+            }
+            .currency-checkbox {
+                display: inline-block;
+                margin: 5px;
+                padding: 5px 10px;
+                border: 1px solid #ddd;
+                border-radius: 5px;
+                cursor: pointer;
+                transition: background-color 0.2s;
+            }
+            .currency-checkbox:hover {
+                background-color: #f0f0f0;
+            }
+            .currency-checkbox input {
+                margin-right: 5px;
+                cursor: pointer;
+            }
+            .currency-checkbox label {
+                margin: 0;
+                cursor: pointer;
+                user-select: none;
+            }
+            .currency-list {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 5px;
+            }
+        </style>
+    </head>
+    <body>
+        <div class="container mt-5">
+            <h2>Настройки торговли</h2>
+            <form action="/genTrades" method="GET" class="form-container">
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <label class="form-label">Тип счета:</label>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="demo" value="1" id="demo" {% if formData.demo %}checked{% endif %}>
+                            <label class="form-check-label" for="demo">Демо</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="demo" value="0" id="real" {% if not formData.demo %}checked{% endif %}>
+                            <label class="form-check-label" for="real">Реальный</label>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <label for="startAmount" class="form-label">Стартовая сумма (USDT):</label>
+                        <input type="number" class="form-control" id="startAmount" name="startAmount" min="500" value="{{ formData.startAmount }}" required>
+                    </div>
+                </div>
+
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <label for="leverage" class="form-label">Торговое плечо:</label>
+                        <select class="form-select" id="leverage" name="leverage">
+                            <option value="5" {% if formData.leverage == 5 %}selected{% endif %}>5x</option>
+                            <option value="10" {% if formData.leverage == 10 %}selected{% endif %}>10x</option>
+                            <option value="20" {% if formData.leverage == 20 %}selected{% endif %}>20x</option>
+                            <option value="50" {% if formData.leverage == 50 %}selected{% endif %}>50x</option>
+                            <option value="100" {% if formData.leverage == 100 %}selected{% endif %}>100x</option>
+                        </select>
+                    </div>
+                    <div class="col-md-6">
+                        <label for="minTradeAmount" class="form-label">Минимальная ставка (USDT):</label>
+                        <input type="number" class="form-control" id="minTradeAmount" name="minTradeAmount" min="1" value="{{ formData.minTradeAmount }}" required>
+                        <div class="form-text">Минимальная сумма для одной сделки</div>
+                    </div>
+                </div>
+
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <label for="tradesCount" class="form-label">Количество сделок:</label>
+                        <input type="number" class="form-control" id="tradesCount" name="tradesCount" min="1" max="100" value="{{ formData.tradesCount }}" required>
+                        <div class="form-text">Максимальное количество сделок: 100</div>
+                    </div>
+                    <div class="col-md-6">
+                        <label for="maxTradeAmount" class="form-label">Максимальная ставка (USDT):</label>
+                        <input type="number" class="form-control" id="maxTradeAmount" name="maxTradeAmount" min="1" value="{{ formData.maxTradeAmount }}" required>
+                        <div class="form-text">Максимальная сумма для одной сделки</div>
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Выберите торговые пары:</label>
+                    <div class="mb-2">
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="selectAllPairs" {% if formData.pairs|length == 0 or formData.pairs|length == formData.selectedPairs|length %}checked{% endif %}>
+                            <label class="form-check-label" for="selectAllPairs">Выбрать все</label>
+                        </div>
+                    </div>
+                    <div class="currency-list">
+                        {% for pair in formData.selectedPairs %}
+                            {% set currency = pair|replace({'usdt': ''})|upper %}
+                            <label class="currency-checkbox">
+                                <input type="checkbox" name="pairs[]" value="{{ pair }}" id="pair_{{ pair }}" {% if pair in formData.pairs or formData.pairs|length == 0 %}checked{% endif %}>
+                                {{ currency }}
+                            </label>
+                        {% endfor %}
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-primary">Сгенерировать сделки</button>
+            </form>
+
+            <h2>Trades</h2>
+            <table class="table table-striped table-bordered">
+                <thead>
+                    <tr>
+                        <th>Icon</th>
+                        <th>Currency / Trade</th>
+                        <th>Type</th>
+                        <th>Status</th>
+                        <th>Investment</th>
+                        <th>Starting balance</th>
+                        <th>Ending balance</th>
+                        <th>Opening price / Closing price</th>
+                        <th>Start date / End date</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for trade in trades %}
+                        <tr>
+                            <td>
+                                <img src="https://cdnexchange.ymca.one/{{trade.currency}}.png" width="25" height="25" loading="lazy">
+                            </td>
+                            <td class="text-center">
+                                Trade #{{trade.id}} {{trade.type}}<br>
+                                <b>{{trade.currency}}</b><br>
+                                {{trade.datetime}}
+                            </td>
+                            <td class="text-center">
+                                <b class="{% if trade.type == "short" %}text-success{% else %}text-danger{% endif %}">{{trade.type}} x{{trade.leverage}}</b>
+                            </td>
+                            <td class="text-center">
+                                <b class="{% if trade.status == "win" %}text-success{% else %}text-danger{% endif %}">{{trade.status}}</b>
+                            </td>
+                            <td class="text-center">
+                                {{trade.investment}}<br>
+                                {{trade.in_currency_amount}} <b>{{trade.currency}}</b>
+                            </td>
+                            <td class="text-center">
+                                {{trade.starting_balance}}
+                            </td>
+                            <td class="text-center">
+                                {{trade.ending_balance}}
+                            </td class="text-center">
+                            <td class="text-center">
+                                {{trade.opening_price}}<br>/<br>{{trade.closing_price}}
+                            </td>
+                            <td class="text-center">
+                                {{trade.start_date}}<br>/<br>{{trade.end_date}}
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        <!-- Подключение Bootstrap 5 JS и Popper.js через CDN -->
+        <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.6/dist/umd/popper.min.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.min.js"></script>
+        <script>
+            // Функция для выбора/снятия всех чекбоксов
+            document.getElementById('selectAllPairs').addEventListener('change', function() {
+                const checkboxes = document.querySelectorAll('input[name="pairs[]"]');
+                checkboxes.forEach(checkbox => {
+                    checkbox.checked = this.checked;
+                });
+            });
+
+            // Функция для проверки состояния чекбокса "Выбрать все"
+            function checkSelectAll() {
+                const checkboxes = document.querySelectorAll('input[name="pairs[]"]');
+                const selectAll = document.getElementById('selectAllPairs');
+                const allChecked = Array.from(checkboxes).every(checkbox => checkbox.checked);
+                selectAll.checked = allChecked;
+            }
+
+            // Добавляем обработчики для всех чекбоксов
+            document.querySelectorAll('input[name="pairs[]"]').forEach(checkbox => {
+                checkbox.addEventListener('change', checkSelectAll);
+            });
+        </script>
+    </body>
+</html>

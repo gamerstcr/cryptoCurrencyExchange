@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>{{ title }}</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, minimum-scale=1, user-scalable=no">
+    <meta name="keywords" content="" />
+    <meta name="description" content="" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="format-detection" content="telephone=no" />
+    <meta name="format-detection" content="address=no" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-touch-fullscreen" content="yes" />
+    
+    <link rel="apple-touch-icon" sizes="57x57" href="/images/favicons/apple-icon-57x57.png">
+    <link rel="apple-touch-icon" sizes="60x60" href="/images/favicons/apple-icon-60x60.png">
+    <link rel="apple-touch-icon" sizes="72x72" href="/images/favicons/apple-icon-72x72.png">
+    <link rel="apple-touch-icon" sizes="76x76" href="/images/favicons/apple-icon-76x76.png">
+    <link rel="apple-touch-icon" sizes="114x114" href="/images/favicons/apple-icon-114x114.png">
+    <link rel="apple-touch-icon" sizes="120x120" href="/images/favicons/apple-icon-120x120.png">
+    <link rel="apple-touch-icon" sizes="144x144" href="/images/favicons/apple-icon-144x144.png">
+    <link rel="apple-touch-icon" sizes="152x152" href="/images/favicons/apple-icon-152x152.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/images/favicons/apple-icon-180x180.png">
+    <link rel="icon" type="image/png" sizes="192x192"  href="/images/favicons/android-icon-192x192.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/images/favicons/images/favicons-32x32.png">
+    <link rel="icon" type="image/png" sizes="96x96" href="/images/favicons/images/favicons-96x96.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/images/favicons/images/favicons-16x16.png">
+    <link rel="manifest" href="/images/favicons/manifest.json">
+    <meta name="msapplication-TileColor" content="#ffffff">
+    <meta name="msapplication-TileImage" content="/images/favicons/ms-icon-144x144.png">
+    <meta name="theme-color" content="#ffffff">
+
+    <link rel="stylesheet" href="css/base.css?321">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
+
+    {% include '/auth/translatorHeader.html.twig' %}
+  </head>
+  <body >
+    <div class="full__size">
+      {% if user.id %}
+        {% include '/headers/authorized.html.twig' %}
+      {% else %}
+        {% include '/headers/default.html.twig' %}
+      {% endif %}
+    </div>
+    
+    <div class="article__section">
+      <div class="slider-wrapper">
+        <ul class="slider">
+          {# <li>
+            <div class="cover-slide">
+              <div class="slider-container">
+                <div class="slider-article">
+                  <h1>Refer and Earn</h1>
+                  <p>Refer a friend and earn a percentage of their trading fees.</p>
+                  <div class="slide-link">
+                    <a href="#">Manage Referrals</a>
+                  </div>
+                </div>
+              </div>
+              <img src="images/home-banner-refer.webp" alt="" />
+            </div>
+          </li> #}
+          <li>
+            <div class="cover-slide">
+              <div class="slider-container">
+                <div class="slider-article">
+                  <h1>Got USDT?</h1>
+                  <p>Convert to USDC with 0 fees and start trading on Backpack!</p>
+                  <div class="slide-link">
+                    <a href="#">Trade USDT</a>
+                  </div>
+                </div>
+              </div>
+              <img src="images/home-banner-usdt.webp" alt="" />
+            </div>
+          </li>
+          <li>
+            <div class="cover-slide">
+              <div class="slider-container">
+                <div class="slider-article">
+                  <h1>Welcome to Season 1</h1>
+                  <p>Trade on Backpack to earn points and increase your rank.</p>
+                  <div class="slide-link">
+                    <a href="#">View Points</a>
+                  </div>
+                </div>
+              </div>
+              <img src="images/home-banner-season-new.webp" alt="" />
+            </div>
+          </li>
+        </ul>
+      </div>
+      <div class="widget__cover">
+        <div class="widget__column">
+          <h2>New</h2>
+          <ul class="widget-short-list" id="new-list">
+            <li></li>
+          </ul>
+        </div>
+        <div class="widget__column">
+          <h2>Top Gainers</h2>
+          <ul class="widget-short-list" id="gainers-list">
+            <li></li>
+          </ul>
+        </div>
+        <div class="widget__column">
+          <h2>Popular</h2>
+          <ul class="widget-short-list" id="top-list">
+            <li></li>
+          </ul>
+        </div>
+      </div>
+      <div class="main-article">
+        <div class="tabs__row">
+          <button class="tab-item-btn active" data-type="tab01">Spot</button>
+          {# <button class="tab-item-btn" data-type="tab02">Futures</button> #}
+          {# <button class="tab-item-btn" data-type="tab03">Lending</button> #}
+        </div>
+        <div class="tabs__container">
+          <div class="tab-article visible" data-type="tab01">
+            <div class="view-area">
+              <table>
+                <thead>
+                  <tr>
+                    <th>
+                      <div class="table-head-cell">Name</div>
+                    </th>
+                    <th class="wd17p">
+                      <div class="table-head-cell align-right">Price</div>
+                    </th>
+                    <th class="wd17p">
+                      <div class="table-head-cell align-right">24h Volume</div>
+                    </th>
+                    <th class="wd17p">
+                      <div class="table-head-cell align-right">Open Interest</div>
+                    </th>
+                    <th class="wd17p">
+                      <div class="table-head-cell align-right">24h Change</div>
+                    </th>
+                    <th class="wd17p">
+                      <div class="table-head-cell align-right">Last 7 Days</div>
+                    </th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {% for trading_pair in trading_pairs %}
+                    <tr onclick="window.location.href='/trade/{{ trading_pair }}'" style="cursor: pointer;">
+                      <th>
+                        <div class="mt__cell">
+                          <div class="mt__crypto">
+                            <img src="/images/cryptocoins/{{ trading_pair|split('_')[0]|upper }}.svg" alt="{{ trading_pair|split('_')[0]|upper }}.svg" />
+                            <div class="crypto-info"><small>{{ trading_pair|split('_')[0]|upper }}/{{ trading_pair|split('_')[1]|upper }}</small>
+                            </div>
+                          </div>
+                        </div>
+                      </th>
+                      <th class="wd17p">
+                        <div class="mt__cell align-right">${{trading_pairs_data[trading_pair]["price_usd"]}}</div>
+                      </th>
+                      <th class="wd17p">
+                        <div class="mt__cell align-right">$3.9M</div>
+                      </th>
+                      <th class="wd17p">
+                        <div class="mt__cell align-right">$1.7T</div>
+                      </th>
+                      <th class="wd17p">
+                        <div class="mt__cell align-right {% if trading_pairs_data[trading_pair]["percent_change"] < 0 %}down{% else %}up{% endif %}">{% if trading_pairs_data[trading_pair]["percent_change"] >= 0 %}+{% endif %}{{trading_pairs_data[trading_pair]["percent_change"]}}%</div>
+                      </th>
+                      <th class="wd17p">
+                        <div class="mt__cell align-right">
+                          <svg width="101" height="21" viewBox="0 0 101 21" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <g clip-path="url(#clip0_1_1318)">
+                              <path d="M1.5 14.0988C2.667 14.0618 3.833 14.0258 5 13.8798C6.167 13.7338 7.333 12.6368 8.5 12.4688C9.667 12.2998 10.833 12.2158 12 12.2158C13.167 12.2158 14.333 16.2568 15.5 17.4838C16.667 18.7098 17.833 19.5748 19 19.5748C20.167 19.5748 21.333 18.7528 22.5 18.7528C23.667 18.7528 24.833 19.6838 26 19.6838C27.167 19.6838 28.333 8.40684 29.5 7.85284C30.667 7.29884 31.833 7.02184 33 7.02184C34.167 7.02184 35.333 7.70084 36.5 7.94884C37.667 8.19784 38.833 8.13684 40 8.51184C41.167 8.88784 42.333 13.5298 43.5 13.5298C44.667 13.5298 45.833 13.3578 47 13.0128C48.167 12.6688 49.333 11.4588 50.5 10.6228C51.667 9.78584 52.833 9.01584 54 7.99584C55.167 6.97684 56.333 4.50384 57.5 4.50384C58.667 4.50384 59.833 5.28884 61 5.43184C62.167 5.57384 63.333 5.64484 64.5 5.64484C65.667 5.64484 66.833 5.50484 68 5.22584C69.167 4.94684 70.333 3.37184 71.5 2.78084C72.667 2.19084 73.833 1.68384 75 1.68384C76.167 1.68384 77.333 3.23484 78.5 3.24784C79.667 3.25984 80.833 3.26584 82 3.26584C83.167 3.26584 84.333 2.71484 85.5 2.71484C86.667 2.71484 87.833 4.80184 89 4.80184C90.167 4.80184 91.333 3.55084 92.5 3.15484C93.667 2.75884 94.833 2.42684 96 2.42684C97.167 2.42684 98.333 2.45484 99.5 2.48284" stroke="#00C278" stroke-width="2" />
+                            </g>
+                            <defs>
+                              <clipPath id="clip0_1_1318">
+                                <rect width="100" height="20" fill="white" transform="translate(0.5 0.683838)" />
+                              </clipPath>
+                            </defs>
+                          </svg>
+                        </div>
+                      </th>
+                    </tr>
+                  {% endfor %}
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="tab-article" data-type="tab02">
+            <div class="view-area">
+              <table>
+                <thead>
+                  <tr>
+                    <th>
+                      <div class="table-head-cell">Name</div>
+                    </th>
+                    <th class="wd17p">
+                      <div class="table-head-cell align-right">Price</div>
+                    </th>
+                    <th class="wd17p">
+                      <div class="table-head-cell align-right">24h Volume</div>
+                    </th>
+                    <th class="wd17p">
+                      <div class="table-head-cell align-right">Open Interest</div>
+                    </th>
+                    <th class="wd17p">
+                      <div class="table-head-cell align-right">24h Change</div>
+                    </th>
+                    <th class="wd17p">
+                      <div class="table-head-cell align-right">Last 7 Days</div>
+                    </th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th>
+                      <div class="mt__cell">
+                        <div class="mt__crypto">
+                          <img src="images/cryptocoins/ada.webp" alt="" />
+                          <div class="crypto-info">ADA-PERP</div>
+                        </div>
+                      </div>
+                    </th>
+                    <th class="wd17p">
+                      <div class="mt__cell align-right">$0.7057</div>
+                    </th>
+                    <th class="wd17p">
+                      <div class="mt__cell align-right">$988.3K</div>
+                    </th>
+                    <th class="wd17p">
+                      <div class="mt__cell align-right">$259.5K</div>
+                    </th>
+                    <th class="wd17p">
+                      <div class="mt__cell align-right up">+0.32 %</div>
+                    </th>
+                    <th class="wd17p">
+                      <div class="mt__cell align-right">
+                        <svg class="recharts-surface" width="100" height="20" viewBox="0 0 100 20">
+                          <title></title>
+                          <desc></desc>
+                          <defs>
+                            <clipPath id="recharts4754-clip">
+                              <rect x="1" y="1" height="18" width="98"></rect>
+                            </clipPath>
+                          </defs>
+                          <g class="recharts-layer recharts-line">
+                            <path stroke="#00c278" stroke-width="2" width="98" height="18" fill="none" class="recharts-curve recharts-line-curve" d="M1,19C2.21,18.114,3.42,17.229,4.63,16.597C5.84,15.965,7.049,15.207,8.259,15.207C9.469,15.207,10.679,15.354,11.889,15.354C13.099,15.354,14.309,13.703,15.519,13.703C16.728,13.703,17.938,15.501,19.148,15.632C20.358,15.763,21.568,15.828,22.778,15.828C23.988,15.828,25.198,15.768,26.407,15.649C27.617,15.529,28.827,14.128,30.037,14.03C31.247,13.932,32.457,13.981,33.667,13.883C34.877,13.785,36.086,13.065,37.296,13.065C38.506,13.065,39.716,13.706,40.926,13.899C42.136,14.093,43.346,14.226,44.556,14.226C45.765,14.226,46.975,13.896,48.185,13.719C49.395,13.542,50.605,13.163,51.815,13.163C53.025,13.163,54.235,15.992,55.444,15.992C56.654,15.992,57.864,15.826,59.074,15.649C60.284,15.471,61.494,15.409,62.704,14.929C63.914,14.45,65.123,11.365,66.333,11.365C67.543,11.365,68.753,11.545,69.963,11.905C71.173,12.264,72.383,14.896,73.593,14.896C74.802,14.896,76.012,14.414,77.222,14.275C78.432,14.136,79.642,14.204,80.852,14.063C82.062,13.921,83.272,12.64,84.481,11.757C85.691,10.875,86.901,9.853,88.111,8.766C89.321,7.678,90.531,6.202,91.741,5.234C92.951,4.267,94.16,3.668,95.37,2.962C96.58,2.256,97.79,1.628,99,1"></path>
+                            <g class="recharts-layer"></g>
+                          </g>
+                        </svg>
+                      </div>
+                    </th>
+                  </tr>
+                  <tr>
+                    <th>
+                      <div class="mt__cell">
+                        <div class="mt__crypto">
+                          <img src="images/cryptocoins/kaito.webp" alt="" />
+                          <div class="crypto-info">KAITO-PERP</div>
+                        </div>
+                      </div>
+                    </th>
+                    <th class="wd17p">
+                      <div class="mt__cell align-right">$0.9017</div>
+                    </th>
+                    <th class="wd17p">
+                      <div class="mt__cell align-right">$641.5K</div>
+                    </th>
+                    <th class="wd17p">
+                      <div class="mt__cell align-right">$265.2K</div>
+                    </th>
+                    <th class="wd17p">
+                      <div class="mt__cell align-right up">+15.20 %</div>
+                    </th>
+                    <th class="wd17p">
+                      <div class="mt__cell align-right">
+                        <svg class="recharts-surface" width="100" height="20" viewBox="0 0 100 20">
+                          <title></title>
+                          <desc></desc>
+                          <defs>
+                            <clipPath id="recharts4757-clip">
+                              <rect x="1" y="1" height="18" width="98"></rect>
+                            </clipPath>
+                          </defs>
+                          <g class="recharts-layer recharts-line">
+                            <path stroke="#00c278" stroke-width="2" width="98" height="18" fill="none" class="recharts-curve recharts-line-curve" d="M1,19C2.21,18.411,3.42,17.821,4.63,17.51C5.84,17.199,7.049,17.044,8.259,17.044C9.469,17.044,10.679,17.829,11.889,17.829C13.099,17.829,14.309,17.093,15.519,17.093C16.728,17.093,17.938,17.24,19.148,17.24C20.358,17.24,21.568,16.16,22.778,16.16C23.988,16.16,25.198,16.495,26.407,16.495C27.617,16.495,28.827,15.723,30.037,15.538C31.247,15.352,32.457,15.445,33.667,15.259C34.877,15.074,36.086,14.329,37.296,14.318C38.506,14.307,39.716,14.312,40.926,14.302C42.136,14.291,43.346,14.164,44.556,13.933C45.765,13.703,46.975,13.39,48.185,12.918C49.395,12.446,50.605,11.101,51.815,11.101C53.025,11.101,54.235,13.156,55.444,13.156C56.654,13.156,57.864,12.997,59.074,12.681C60.284,12.364,61.494,10.872,62.704,10.872C63.914,10.872,65.123,11.797,66.333,11.797C67.543,11.797,68.753,11.611,69.963,11.387C71.173,11.164,72.383,10.454,73.593,10.454C74.802,10.454,76.012,10.72,77.222,10.929C78.432,11.138,79.642,11.707,80.852,11.707C82.062,11.707,83.272,10.962,84.481,10.192C85.691,9.423,86.901,7.92,88.111,7.09C89.321,6.261,90.531,6.052,91.741,5.216C92.951,4.379,94.16,2.775,95.37,2.072C96.58,1.37,97.79,1.185,99,1"></path>
+                            <g class="recharts-layer"></g>
+                          </g>
+                        </svg>
+                      </div>
+                    </th>
+                  </tr>
+                  <tr>
+                    <th>
+                      <div class="mt__cell">
+                        <div class="mt__crypto">
+                          <img src="images/cryptocoins/link.svg" alt="" />
+                          <div class="crypto-info">LINK-PERP</div>
+                        </div>
+                      </div>
+                    </th>
+                    <th class="wd17p">
+                      <div class="mt__cell align-right">$15.083</div>
+                    </th>
+                    <th class="wd17p">
+                      <div class="mt__cell align-right">$916.9K</div>
+                    </th>
+                    <th class="wd17p">
+                      <div class="mt__cell align-right">$296.4K</div>
+                    </th>
+                    <th class="wd17p">
+                      <div class="mt__cell align-right up">+11.87 %</div>
+                    </th>
+                    <th class="wd17p">
+                      <div class="mt__cell align-right">
+                        <svg class="recharts-surface" width="100" height="20" viewBox="0 0 100 20">
+                          <title></title>
+                          <desc></desc>
+                          <defs>
+                            <clipPath id="recharts4760-clip">
+                              <rect x="1" y="1" height="18" width="98"></rect>
+                            </clipPath>
+                          </defs>
+                          <g class="recharts-layer recharts-line">
+                            <path stroke="#00c278" stroke-width="2" width="98" height="18" fill="none" class="recharts-curve recharts-line-curve" d="M1,19C2.21,18.153,3.42,17.307,4.63,16.704C5.84,16.102,7.049,15.385,8.259,15.385C9.469,15.385,10.679,16.19,11.889,16.19C13.099,16.19,14.309,15.003,15.519,15.003C16.728,15.003,17.938,15.728,19.148,15.728C20.358,15.728,21.568,15.077,22.778,15.077C23.988,15.077,25.198,15.119,26.407,15.134C27.617,15.149,28.827,15.145,30.037,15.168C31.247,15.191,32.457,15.471,33.667,15.471C34.877,15.471,36.086,13.82,37.296,13.82C38.506,13.82,39.716,14.391,40.926,14.391C42.136,14.391,43.346,13.718,44.556,13.592C45.765,13.466,46.975,13.529,48.185,13.404C49.395,13.278,50.605,12.684,51.815,12.684C53.025,12.684,54.235,13.501,55.444,13.501C56.654,13.501,57.864,12.303,59.074,11.947C60.284,11.591,61.494,11.71,62.704,11.365C63.914,11.019,65.123,9.874,66.333,9.874C67.543,9.874,68.753,10.057,69.963,10.423C71.173,10.788,72.383,12.781,73.593,12.781C74.802,12.781,76.012,12.473,77.222,12.404C78.432,12.336,79.642,12.37,80.852,12.301C82.062,12.233,83.272,11.159,84.481,10.468C85.691,9.777,86.901,8.822,88.111,8.155C89.321,7.489,90.531,7.104,91.741,6.471C92.951,5.838,94.16,5.27,95.37,4.358C96.58,3.446,97.79,2.223,99,1"></path>
+                            <g class="recharts-layer"></g>
+                          </g>
+                        </svg>
+                      </div>
+                    </th>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="tab-article" data-type="tab03">
+            <div class="view-area">
+              <table>
+                <thead>
+                  <tr>
+                    <th>
+                      <div class="table-head-cell">Name</div>
+                    </th>
+                    <th class="wd17p">
+                      <div class="table-head-cell align-right">Lend APY</div>
+                    </th>
+                    <th class="wd17p">
+                      <div class="table-head-cell align-right">Borrow APY</div>
+                    </th>
+                    <th class="wd17p">
+                      <div class="table-head-cell align-right">Total Lent</div>
+                    </th>
+                    <th class="wd17p">
+                      <div class="table-head-cell align-right">Total Borrowed</div>
+                    </th>
+                    <th class="wd17p">
+                      <div class="table-head-cell align-right">Utilization</div>
+                    </th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th>
+                      <div class="mt__cell">
+                        <div class="mt__crypto">
+                          <img src="images/cryptocoins/eth.webp" alt="" />
+                          <div class="crypto-info">Ethereum <small>ETH</small>
+                          </div>
+                        </div>
+                      </div>
+                    </th>
+                    <th class="wd17p">
+                      <div class="mt__cell align-right up">2.27 %</div>
+                    </th>
+                    <th class="wd17p">
+                      <div class="mt__cell align-right down">5.21 %</div>
+                    </th>
+                    <th class="wd17p">
+                      <div class="mt__cell align-right">2.6K</div>
+                    </th>
+                    <th class="wd17p">
+                      <div class="mt__cell align-right">1.3K</div>
+                    </th>
+                    <th class="wd17p">
+                      <div class="mt__cell align-right">51.35 %</div>
+                    </th>
+                  </tr>
+                  <tr>
+                    <th>
+                      <div class="mt__cell">
+                        <div class="mt__crypto">
+                          <img src="images/cryptocoins/sol.webp" alt="" />
+                          <div class="crypto-info">Solana <small>SOL</small>
+                          </div>
+                        </div>
+                      </div>
+                    </th>
+                    <th class="wd17p">
+                      <div class="mt__cell align-right up">2.05 %</div>
+                    </th>
+                    <th class="wd17p">
+                      <div class="mt__cell align-right down">5.41 %</div>
+                    </th>
+                    <th class="wd17p">
+                      <div class="mt__cell align-right">79.2K</div>
+                    </th>
+                    <th class="wd17p">
+                      <div class="mt__cell align-right">35.3K</div>
+                    </th>
+                    <th class="wd17p">
+                      <div class="mt__cell align-right">44.60 %</div>
+                    </th>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <footer>
+      <div class="footer__article">
+        <div class="f-column_left">
+          <div class="logotype">Exchange</div>
+          <div class="f-bottom">
+            <span class="copyright">Exchange © 2025</span>
+            <div class="f-nav">
+              <a href="#">Legal</a>
+              <a href="#">Privacy</a>
+            </div>
+          </div>
+        </div>
+        <div class="f-column_right">
+          <div class="fcr__nav-col">
+            <div class="frc__nav-title">Company</div>
+            <nav class="frc__nav-list">
+              <a href="#">About</a>
+              <a href="#">Careers</a>
+              <a href="#">Contact</a>
+            </nav>
+          </div>
+          <div class="fcr__nav-col">
+            <div class="frc__nav-title">Help & Support</div>
+            <nav class="frc__nav-list">
+              <a href="#">Learn</a>
+              <a href="#">Guide <a href="#">Support</a>
+                <a href="#">Documentation</a>
+            </nav>
+          </div>
+          <div class="social-list">
+            <a href="#">
+              <svg>
+                <use xlink:href="images/icons.svg#twiter"></use>
+              </svg>
+            </a>
+            <a href="#">
+              <svg>
+                <use xlink:href="images/icons.svg#discord"></use>
+              </svg>
+            </a>
+            <a href="#">
+              <svg>
+                <use xlink:href="images/icons.svg#in"></use>
+              </svg>
+            </a>
+            <a href="#">
+              <svg>
+                <use xlink:href="images/icons.svg#redit"></use>
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </footer>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="js/slick.min.js"></script>
+    <script>
+      function initSearchDropToggle() {
+        const $searchFormInput = $('.search__form input');
+        const $searchDrop = $('.search__drop');
+        // Показать при клике на input
+        $searchFormInput.on('click', function(e) {
+          e.stopPropagation(); // Предотвращаем всплытие, чтобы не сработал document.click
+          $searchDrop.addClass('visible');
+        });
+        // Скрыть при клике в любом месте документа, кроме .search__form
+        $(document).on('click', function(e) {
+          if (!$(e.target).closest('.search__form').length) {
+            $searchDrop.removeClass('visible');
+          }
+        });
+        // Предотвращаем закрытие при клике внутри .search__drop
+        $searchDrop.on('click', function(e) {
+          e.stopPropagation();
+        });
+      }
+      // Инициализация при загрузке страницы
+      $(document).ready(function() {
+        initSearchDropToggle();
+      });
+
+      function initSearchDropTabs() {
+        // Обработчик клика на кнопки табов
+        $('.sd-tab').on('click', function() {
+          // Снимаем active со всех кнопок
+          $('.sd-tab').removeClass('active');
+          // Добавляем active текущей кнопке
+          $(this).addClass('active');
+          // Получаем data-type выбранной кнопки (tab01, tab02, tab03)
+          const tabType = $(this).data('type');
+          // Скрываем все табы
+          $('.sd__tab-container').removeClass('visible');
+          // Показываем только нужный таб
+          $(`.sd__tab-container[data-type="${tabType}"]`).addClass('visible');
+        });
+      }
+      // Инициализация при загрузке страницы
+      $(document).ready(function() {
+        initSearchDropTabs();
+      });
+      $('.nav-item.drop-nav').on('click', function() {
+        $(this).toggleClass('visible');
+      });
+      $('.add-fav').on('click', function() {
+        $(this).toggleClass('check');
+      });
+      $('#mobile-nav').on('click', function() {
+        $('body').toggleClass('viewNav');
+      });
+      $('.nav-item.drop-nav').on('click', function() {
+        $('.sub-nav-list').toggleClass('visible');
+      });
+
+      function handleSearchBarPosition() {
+        const $searchBar = $('.search__bar');
+        const $navigation = $('.navigation');
+        const originalParent = $searchBar.parent(); // Запоминаем исходного родителя
+        function checkScreenSize() {
+          if ($(window).width() <= 960) {
+            // Если экран <= 960px, переносим в .navigation
+            if (!$searchBar.parent().is($navigation)) {
+              $searchBar.prependTo($navigation);
+            }
+          } else {
+            // Если экран > 960px, возвращаем на место
+            if (!$searchBar.parent().is(originalParent)) {
+              $searchBar.appendTo(originalParent);
+            }
+          }
+        }
+        // Проверяем при загрузке
+        checkScreenSize();
+        // Проверяем при ресайзе
+        $(window).on('resize', checkScreenSize);
+      }
+      // Инициализация при загрузке страницы
+      $(document).ready(function() {
+        handleSearchBarPosition();
+      });
+
+      function initTabs() {
+        $('.tab-item-btn').on('click', function() {
+          // Удаляем класс active у всех кнопок
+          $('.tab-item-btn').removeClass('active');
+          // Добавляем класс active только текущей кнопке
+          $(this).addClass('active');
+          // Получаем тип таба из data-атрибута
+          const tabType = $(this).data('type');
+          // Скрываем все табы
+          $('.tab-article').removeClass('visible');
+          // Показываем только нужный таб
+          $(`.tab-article[data-type="${tabType}"]`).addClass('visible');
+        });
+      }
+      // Инициализация табов при загрузке документа
+      $(document).ready(function() {
+        initTabs();
+      });
+      $('.slider').slick({
+        dots: true,
+        infinite: true,
+        speed: 500,
+        fade: true,
+        cssEase: 'linear'
+      });
+      async function loadTrendingCoins() {
+        try {
+          // Получение списка трендовых монет
+          const trendingResponse = await fetch('https://api.coingecko.com/api/v3/search/trending');
+          const trendingData = await trendingResponse.json();
+          const top5Coins = trendingData.coins.slice(0, 5).map(coin => coin.item.id);
+          // Получение рыночных данных для топ-5 монет
+          const marketResponse = await fetch(`https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&ids=${top5Coins.join(',')}`);
+          const marketData = await marketResponse.json();
+          const newList = document.getElementById('new-list');
+          newList.innerHTML = ''; // Очистка списка перед добавлением новых элементов
+          marketData.forEach(coin => {
+            const li = document.createElement('li');
+            li.innerHTML = `
+          
+										<span>
+											<img src="${coin.image}" alt="${coin.name}" class="img-coin">
+												<strong>${coin.name}</strong>
+											</span>
+											<span class="price-coin">$${coin.current_price.toFixed(4)}</span>
+											<span class="change-coin" style="color: ${coin.price_change_percentage_24h >= 0 ? '#00D361' : '#FF4E4E'};">
+            ${coin.price_change_percentage_24h >= 0 ? '+' : ''}${coin.price_change_percentage_24h.toFixed(2)}%
+          </span>
+        `;
+            newList.appendChild(li);
+          });
+        } catch (error) {
+          console.error('Ошибка при загрузке данных:', error);
+        }
+      }
+      // Вызов функции при загрузке страницы
+      document.addEventListener('DOMContentLoaded', loadTrendingCoins);
+      async function loadTopGainers() {
+        try {
+          // Получение рыночных данных для топ-5 монет с наибольшим ростом
+          const response = await fetch('https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&order=price_change_percentage_24h_desc&per_page=5&page=1');
+          const data = await response.json();
+          const gainersList = document.getElementById('gainers-list');
+          gainersList.innerHTML = ''; // Очистка списка перед добавлением новых элементов
+          data.forEach(coin => {
+            const li = document.createElement('li');
+            li.innerHTML = `
+          
+											<span>
+												<img src="${coin.image}" alt="${coin.name}" class="img-coin">
+													<strong>${coin.name}</strong>
+												</span>
+												<span class="price-coin">$${coin.current_price.toFixed(4)}</span>
+												<span class="change-coin" style="color: ${coin.price_change_percentage_24h >= 0 ? '#00D361' : '#FF4E4E'};">
+            ${coin.price_change_percentage_24h >= 0 ? '+' : ''}${coin.price_change_percentage_24h.toFixed(2)}%
+          </span>
+        `;
+            gainersList.appendChild(li);
+          });
+        } catch (error) {
+          console.error('Ошибка при загрузке данных:', error);
+        }
+      }
+      // Вызов функции при загрузке страницы
+      document.addEventListener('DOMContentLoaded', loadTopGainers);
+      async function loadPopularCoins() {
+        try {
+          // Получение списка трендовых монет
+          const trendingResponse = await fetch('https://api.coingecko.com/api/v3/search/trending');
+          const trendingData = await trendingResponse.json();
+          const top5Coins = trendingData.coins.slice(0, 5).map(coin => coin.item.id);
+          // Получение рыночных данных для топ-5 монет
+          const marketResponse = await fetch(`https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&ids=${top5Coins.join(',')}`);
+          const marketData = await marketResponse.json();
+          const topList = document.getElementById('top-list');
+          topList.innerHTML = ''; // Очистка списка перед добавлением новых элементов
+          marketData.forEach(coin => {
+            const li = document.createElement('li');
+            li.innerHTML = `
+          
+												<span>
+													<img src="${coin.image}" alt="${coin.name}" class="img-coin">
+														<strong>${coin.name}</strong>
+													</span>
+													<span class="price-coin">$${coin.current_price.toFixed(4)}</span>
+													<span class="change-coin" style="color: ${coin.price_change_percentage_24h >= 0 ? '#00D361' : '#FF4E4E'};">
+            ${coin.price_change_percentage_24h >= 0 ? '+' : ''}${coin.price_change_percentage_24h.toFixed(2)}%
+          </span>
+        `;
+            topList.appendChild(li);
+          });
+        } catch (error) {
+          console.error('Ошибка при загрузке данных:', error);
+        }
+      }
+      // Вызов функции при загрузке страницы
+      document.addEventListener('DOMContentLoaded', loadPopularCoins);
+    </script>
+
+     <script type="text/javascript" src="/js/translator.js" defer></script>
+  </body>
+</html>

@@ -1,0 +1,349 @@
+<style>
+    .nav-active a{
+        color: #f4f4f6;
+    }
+</style>
+<header class="main__header">
+    <div class="header__container">
+    <a href="/" class="logotype">Exchange</a>
+    <button id="mobile-nav" arial-label="mobile btn"></button>
+    <nav class="navigation">
+        <ul class="main-nav">
+            <li class="nav-item {% if path == "/" %}nav-active{% endif %}">
+                <a href="/">Markets</a>
+            </li>
+            <li class="nav-item {% if '/trade/' in path %}nav-active{% endif %}">
+                <a href="/trade/BTC_USDT">Spot</a>
+            </li>
+            {# 
+            <li class="nav-item">
+                <a href="#">Futures</a>
+            </li> #} {# 
+            <li class="nav-item">
+                <a href="#">Lend</a>
+            </li> #}
+            <li class="nav-item drop-nav">
+                <span>More</span>
+                <ul class="sub-nav-list">
+                <li>
+                    <a href="#">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-graduation-cap">
+                        <path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"></path>
+                        <path d="M22 10v6"></path>
+                        <path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"></path>
+                    </svg>
+                    <div class="sub-details">
+                        <div class="sub-nav-title">Learn</div>
+                        <p>Tutorials and crypto knowledge</p>
+                    </div>
+                    </a>
+                </li>
+                <li>
+                    <a href="#">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-circle-help">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+                        <path d="M12 17h.01"></path>
+                    </svg>
+                    <div class="sub-details">
+                        <div class="sub-nav-title">Support</div>
+                        <p>Find answers & get help</p>
+                    </div>
+                    </a>
+                </li>
+                <li>
+                    <a href="#">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-compass">
+                        <path d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z"></path>
+                        <circle cx="12" cy="12" r="10"></circle>
+                    </svg>
+                    <div class="sub-details">
+                        <div class="sub-nav-title">Guide</div>
+                        <p>Backpack trading docs</p>
+                    </div>
+                    </a>
+                </li>
+                <li>
+                    <a href="#">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-book-open">
+                        <path d="M12 7v14"></path>
+                        <path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"></path>
+                    </svg>
+                    <div class="sub-details">
+                        <div class="sub-nav-title">Documentation</div>
+                        <p>API documentation</p>
+                    </div>
+                    </a>
+                </li>
+                <li>
+                    <a href="#">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-download">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                        <polyline points="7 10 12 15 17 10"></polyline>
+                        <line x1="12" x2="12" y1="15" y2="3"></line>
+                    </svg>
+                    <div class="sub-details">
+                        <div class="sub-nav-title">Download</div>
+                        <p>Apps and browser extensions</p>
+                    </div>
+                    </a>
+                </li>
+                <li>
+                    <a href="#">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-shirt">
+                        <path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"></path>
+                    </svg>
+                    <div class="sub-details">
+                        <div class="sub-nav-title">Merch</div>
+                        <p>Buy limited-edition drops</p>
+                    </div>
+                    </a>
+                </li>
+                <li>
+                    <a href="#">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-handshake">
+                        <path d="m11 17 2 2a1 1 0 1 0 3-3"></path>
+                        <path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4"></path>
+                        <path d="m21 3 1 11h-2"></path>
+                        <path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3"></path>
+                        <path d="M3 4h8"></path>
+                    </svg>
+                    <div class="sub-details">
+                        <div class="sub-nav-title">Affiliate Program</div>
+                        <p>Referrals and more</p>
+                    </div>
+                    </a>
+                </li>
+                <li>
+                    <a href="#">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chart-candlestick">
+                        <path d="M9 5v4"></path>
+                        <rect width="4" height="6" x="7" y="9" rx="1"></rect>
+                        <path d="M9 15v2"></path>
+                        <path d="M17 3v2"></path>
+                        <rect width="4" height="8" x="15" y="5" rx="1"></rect>
+                        <path d="M17 13v3"></path>
+                        <path d="M3 3v16a2 2 0 0 0 2 2h16"></path>
+                    </svg>
+                    <div class="sub-details">
+                        <div class="sub-nav-title">Market Info</div>
+                        <p>Compare funding rates</p>
+                    </div>
+                    </a>
+                </li>
+            </ul>
+        </li>
+        </ul>
+    </nav>
+    <div class="search__bar">
+        <div class="search__form">
+        <button id="search__bth">
+            <svg>
+                <use xlink:href="/images/icons.svg#search"></use>
+            </svg>
+        </button>
+        <input type="text" value="" placeholder="Search markets" class="search-content" />
+        <div class="search__drop">
+            <div class="sd__header">
+            <div class="sd-tabs">
+                <button class="sd-tab active" data-type="tab01">Spot</button> 
+                {# <button class="sd-tab" data-type="tab02">Futures</button> #} 
+                {# <button class="sd-tab" data-type="tab03">Lending</button> #}
+            </div>
+            <div class="sd__favorite">
+                <button id="fav-btn">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12.0006 18.26L4.94715 22.2082L6.52248 14.2799L0.587891 8.7918L8.61493 7.84006L12.0006 0.5L15.3862 7.84006L23.4132 8.7918L17.4787 14.2799L19.054 22.2082L12.0006 18.26ZM12.0006 15.968L16.2473 18.3451L15.2988 13.5717L18.8719 10.2674L14.039 9.69434L12.0006 5.27502L9.96214 9.69434L5.12921 10.2674L8.70231 13.5717L7.75383 18.3451L12.0006 15.968Z"></path>
+                    </svg>
+                </button>
+            </div>
+            </div>
+            <div class="sd__body">
+            <div class="sd__tab-container visible" data-type="tab01">
+                <ul class="crypto-short-list">
+                    {% for trading_pair in trading_pairs %}
+                        <li onclick="window.location.href='/trade/{{ trading_pair }}'" style="cursor: pointer;">
+                            <div class="chl__body">
+                            <div class="chilb__left">
+                                <img src="/images/cryptocoins/{{ trading_pair|split('_')[0]|upper }}.svg" alt="" />
+                                <span>{{ trading_pair|split('_')[0]|upper }} <em>/{{ trading_pair|split('_')[1]|upper }}</em></span>
+                            </div>
+                            <div class="chilb__right">
+                                <div class="crpt__info">
+                                <span>${{trading_pairs_data[trading_pair]["price_usd"]}}</span>
+                                <span class="{% if trading_pairs_data[trading_pair]["percent_change"] < 0 %}down{% else %}up{% endif %}">
+                                    {% if trading_pairs_data[trading_pair]["percent_change"] >= 0 %}+{% endif %}{{trading_pairs_data[trading_pair]["percent_change"]}}%
+                                </span>
+                                </div>
+                                <button class="add-fav check"></button>
+                            </div>
+                            </div>
+                        </li>
+                    {% endfor %}
+                </ul>
+            </div>
+            <div class="sd__tab-container" data-type="tab02">
+                <ul class="crypto-short-list">
+                <li>
+                    <div class="chl__body">
+                    <div class="chilb__left">
+                        <img src="/images/cryptocoins/btc.png" alt="" />
+                        <span>BTC/PERP</span>
+                    </div>
+                    <div class="chilb__right">
+                        <div class="crpt__info">
+                        <span>93.77</span>
+                        <span class="up">+5.38%</span>
+                        </div>
+                        <button class="add-fav check"></button>
+                    </div>
+                    </div>
+                </li>
+                <li>
+                    <div class="chl__body">
+                    <div class="chilb__left">
+                        <img src="/images/cryptocoins/sol.webp" alt="" />
+                        <span>SOL/PERP</span>
+                    </div>
+                    <div class="chilb__right">
+                        <div class="crpt__info">
+                        <span>152.27</span>
+                        <span class="up">+7.69%</span>
+                        </div>
+                        <button class="add-fav check"></button>
+                    </div>
+                    </div>
+                </li>
+                <li>
+                    <div class="chl__body">
+                    <div class="chilb__left">
+                        <img src="/images/cryptocoins/eth.webp" alt="" />
+                        <span>ETH/PERP</span>
+                    </div>
+                    <div class="chilb__right">
+                        <div class="crpt__info">
+                        <span>1,811.66</span>
+                        <span class="up">+10.00%</span>
+                        </div>
+                        <button class="add-fav"></button>
+                    </div>
+                    </div>
+                </li>
+                </ul>
+            </div>
+            <div class="sd__tab-container" data-type="tab03"> 
+                <ul class="crypto-short-list">
+                <li>
+                    <div class="chl__body">
+                    <div class="chilb__left">
+                        <img src="/images/cryptocoins/eth.webp" alt="" />
+                        <span>ETH</span>
+                    </div>
+                    <div class="chilb__right">
+                        <div class="crpt__info">
+                        <span class="up">2.27%</span>
+                        <span class="down">5.38%</span>
+                        </div>
+                    </div>
+                    </div>
+                </li>
+                </ul>
+            </div>
+            </div>
+        </div>
+        </div>
+    </div>
+    <div class="logged-user-nav">
+        <div class="lun__action">
+            {% if path == "/user/portfolio" %}
+                <button class="ptable-deposit" onclick='openDepositModal("USDT", {{ currencies[3].networks|json_encode|raw }})'>Deposit</button>
+            {% else %}
+                <a href="/user/portfolio?modal=deposit">
+                    <button class="ptable-deposit">Deposit</button>
+                </a>
+            {% endif %}
+            {% if path == "/user/portfolio" %}
+                <button class="ptable-withdraw" onclick='openWithdrawModal("USDT", {{ currencies[3].networks|json_encode|raw }})'>Withdraw</button>
+            {% else %}
+                <a href="/user/portfolio?modal=withdraw">
+                    <button class="ptable-withdraw">Withdraw</button>
+                </a>
+            {% endif %}
+        </div>
+        <div class="user-nav-bar">
+        <a href="/user/portfolio" {% if path == "/user/portfolio" %}class="select"{% endif %}>
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chart-pie h-5 w-5 text-high-emphasis">
+                <path d="M21 12c.552 0 1.005-.449.95-.998a10 10 0 0 0-8.953-8.951c-.55-.055-.998.398-.998.95v8a1 1 0 0 0 1 1z"></path>
+                <path d="M21.21 15.89A10 10 0 1 1 8 2.83"></path>
+            </svg>
+        </a>
+        {# <a href="#">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-sparkle h-5 w-5 text-base-icon">
+                <path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"></path>
+            </svg>
+        </a> #}
+        <a href="/user/settings">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-settings h-5 w-5 text-base-icon">
+                <path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"></path>
+                <circle cx="12" cy="12" r="3"></circle>
+            </svg>
+        </a>
+        <div class="user-menu">
+            <span class="user-name">M</span>
+            <div class="user__drop-nav">
+            <ul class="user-nav-list">
+                <li>
+                <a href="/user/settings" class="nav-profile">
+                    <i></i>
+                    <div class="np-btn">
+                    <div class="np-name">Coin Exchange</div>
+                    <div class="np-email">{% if userSettings.mask_balance %}********{% else %}{{user.email}}{% endif %}</div>
+                    </div>
+                </a>
+                </li>
+                <li>
+                <div class="user-account-cell">
+                    <h2>Accounts</h2>
+                    <ul class="ps-list">
+                    <li class="select">
+                        <button class="ps-button">
+                        <div class="ps-info">
+                            <div class="psi-name">m</div>
+                            <div class="psi-short">
+                            <span class="psi-n">Main</span>
+                            <span class="psi-balance make-hide">$0.00</span>
+                            </div>
+                        </div>
+                        <div class="ps-action more"></div>
+                        </button>
+                    </li>
+                    <!--
+                    <li>
+                        <button class="ps-button add">
+                            <div class="ps-add">
+                                <div class="ps-plus"></div> Add Subaccount
+                            </div>
+                        </button>
+                    </li>
+                    -->
+                    </ul>
+                </div>
+                </li>
+                <li>
+                <a href="/user/logout" class="logout">
+                    <i></i>Log out </a>
+                </li>
+
+                {% if session.admin.admin %}
+                    <a href="/admin/back" class="logout" style="color: red;">
+                        |-> В админку </a>
+                    </li>
+                {% endif %}
+            </ul>
+            </div>
+        </div>
+        </div>
+    </div>
+    </div>
+</header>
+<div id="google_translate_element"></div>
